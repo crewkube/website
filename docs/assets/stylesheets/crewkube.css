@@ -50,3 +50,59 @@
 .md-typeset .grid.cards > ul > li {
   border-top: 3px solid var(--ck-mint);
 }
+
+/* Light mode: white header like crewkube.com, so the logo keeps its true colors. */
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #f4f6fb;
+  --md-primary-fg-color--dark: #dfe3ee;
+  --md-primary-bg-color: var(--ck-navy);
+  --md-primary-bg-color--light: rgba(11, 26, 74, 0.7);
+}
+
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+  border-bottom: 1px solid #dfe3ee;
+}
+
+[data-md-color-scheme="default"] .md-header {
+  box-shadow: none;
+}
+
+/* Bigger logo icon in the header and the mobile menu. */
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img {
+  height: 1.8rem;
+}
+
+/* Two-color "crewkube" wordmark instead of the plain site name. */
+.md-header__topic:first-child .md-ellipsis {
+  font-size: 0;
+}
+
+.md-header__topic:first-child .md-ellipsis::before,
+.md-header__topic:first-child .md-ellipsis::after {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.md-header__topic:first-child .md-ellipsis::before {
+  content: "crew";
+  content: "crew" / "";
+  color: var(--ck-navy);
+}
+
+.md-header__topic:first-child .md-ellipsis::after {
+  content: "kube";
+  content: "kube" / "";
+  color: var(--ck-blue);
+}
+
+[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::before {
+  color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::after {
+  color: #6f8dff;
+}
