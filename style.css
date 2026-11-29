@@ -41,7 +41,7 @@ a { color: var(--blue); }
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; }
 .crew { color: var(--navy); }
 .kube { color: var(--blue); }
 @media (prefers-color-scheme: dark) { .kube { color: #6f8dff; } }
