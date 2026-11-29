@@ -99,3 +99,8 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .legal h1 { font-size: 36px; }
 .legal h2 { font-size: 22px; margin-top: 40px; }
 .footer p { margin: 0 0 8px; }
+
+.cta { margin: 28px 0 0; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 10px 20px; border-radius: 8px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+.btn:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
