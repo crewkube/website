@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
+  <title id="t">Crewkube architecture</title>
+  <desc id="d">GitOps or kubectl applies Agent and Application resources. The Crewkube operator reconciles them into agent workloads and Services. A client or workflow engine calls an agent, which calls a peer agent, an HTTP service or MCP tool server, and a model provider.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a94a8"/>
+    </marker>
+  </defs>
+
+  <g stroke="#8a94a8" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <path d="M380 54 V88"/>
+    <path d="M380 134 V168"/>
+    <path d="M380 214 V268"/>
+    <path d="M450 214 L620 268"/>
+    <path d="M240 292 H268"/>
+    <path d="M490 292 H518"/>
+    <path d="M340 314 L270 378"/>
+    <path d="M420 314 L510 378"/>
+  </g>
+
+  <g fill="#5a6478" font-size="12">
+    <text x="388" y="246">reconciles</text>
+    <text x="548" y="232">reconciles</text>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="270" y="10" width="220" height="44" rx="8" fill="#eef2ff" stroke="#c5cff0"/>
+    <rect x="270" y="90" width="220" height="44" rx="8" fill="#eef2ff" stroke="#c5cff0"/>
+    <rect x="270" y="170" width="220" height="44" rx="8" fill="#0035fa" stroke="#0035fa"/>
+    <rect x="20" y="270" width="220" height="44" rx="8" fill="#eef2ff" stroke="#c5cff0"/>
+    <rect x="270" y="270" width="220" height="44" rx="8" fill="#e3fcf2" stroke="#0ee699"/>
+    <rect x="520" y="270" width="220" height="44" rx="8" fill="#e3fcf2" stroke="#0ee699"/>
+    <rect x="150" y="380" width="220" height="44" rx="8" fill="#eef2ff" stroke="#c5cff0"/>
+    <rect x="410" y="380" width="220" height="44" rx="8" fill="#eef2ff" stroke="#c5cff0"/>
+  </g>
+
+  <g fill="#0b1a4a" text-anchor="middle">
+    <text x="380" y="37">GitOps or kubectl</text>
+    <text x="380" y="117">Agent and Application resources</text>
+    <text x="380" y="197" fill="#ffffff" font-weight="700">Crewkube operator</text>
+    <text x="130" y="297">Client or workflow engine</text>
+    <text x="380" y="297" font-weight="600">Agent workload + Service</text>
+    <text x="630" y="297" font-weight="600">Peer agent workload + Service</text>
+    <text x="260" y="407">HTTP service or MCP tool server</text>
+    <text x="520" y="407">Model provider</text>
+  </g>
+</svg>

@@ -1,0 +1,139 @@
+/* Crewkube brand colors, taken from the logo. */
+:root {
+  --ck-blue: #0035fa;
+  --ck-mint: #0ee699;
+  --ck-navy: #0b1a4a;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--ck-navy);
+  --md-primary-fg-color--light: #1c2f6e;
+  --md-primary-fg-color--dark: #060f2e;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--ck-blue);
+  --md-accent-fg-color--transparent: rgba(0, 53, 250, 0.1);
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+/* Links in brand blue; lighter blue on dark backgrounds for contrast. */
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: var(--ck-blue);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #6f8dff;
+  --md-accent-fg-color: #6f8dff;
+  --md-accent-fg-color--transparent: rgba(111, 141, 255, 0.1);
+}
+
+/* Mint underline marks the active tab, echoing the logo's second color. */
+.md-tabs__item--active .md-tabs__link {
+  box-shadow: inset 0 -3px 0 var(--ck-mint);
+}
+
+/* Home page hero and cards. */
+.ck-hero h1 {
+  font-weight: 800;
+  margin-bottom: 0.4em;
+}
+
+.ck-hero p {
+  font-size: 1.1em;
+  max-width: 42em;
+}
+
+.md-typeset .grid.cards > ul > li {
+  border-top: 3px solid var(--ck-mint);
+}
+
+/* Light mode: white header like crewkube.com, so the logo keeps its true colors. */
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #f4f6fb;
+  --md-primary-fg-color--dark: #dfe3ee;
+  --md-primary-bg-color: var(--ck-navy);
+  --md-primary-bg-color--light: rgba(11, 26, 74, 0.7);
+}
+
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+  border-bottom: 1px solid #dfe3ee;
+}
+
+[data-md-color-scheme="default"] .md-header {
+  box-shadow: none;
+}
+
+/* Bigger logo icon in the header and the mobile menu. */
+.md-header__button.md-logo img,
+.md-nav__button.md-logo img {
+  height: 1.8rem;
+}
+
+/* Two-color "crewkube" wordmark instead of the plain site name. */
+.md-header__topic:first-child .md-ellipsis {
+  font-size: 0;
+}
+
+.md-header__topic:first-child .md-ellipsis::before,
+.md-header__topic:first-child .md-ellipsis::after {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.md-header__topic:first-child .md-ellipsis::before {
+  content: "crew";
+  content: "crew" / "";
+  color: var(--ck-navy);
+}
+
+.md-header__topic:first-child .md-ellipsis::after {
+  content: "kube";
+  content: "kube" / "";
+  color: var(--ck-blue);
+}
+
+[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::before {
+  color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::after {
+  color: #6f8dff;
+}
+
+/* Landing page hero. */
+.ck-hero {
+  padding: 1.5rem 0 1rem;
+}
+
+.md-typeset .ck-hero h1 {
+  font-size: 2.6em;
+  line-height: 1.15;
+  color: var(--ck-navy);
+  max-width: 18em;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .ck-hero h1 {
+  color: #ffffff;
+}
+
+.ck-badge {
+  display: inline-block;
+  padding: 0.2em 0.8em;
+  border-radius: 999px;
+  background: rgba(14, 230, 153, 0.2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.md-typeset .md-button--primary {
+  background-color: var(--ck-blue);
+  border-color: var(--ck-blue);
+  color: #ffffff;
+}
