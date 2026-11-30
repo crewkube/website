@@ -244,6 +244,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -409,6 +413,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -638,14 +646,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../harness/" class="md-nav__link">
+      <a href="../skills/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Harness and runtime contract
+  Skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runner and runtime contract
 
     
   </span>
@@ -973,6 +1035,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1014,15 +1080,19 @@
 <tbody>
 <tr>
 <td><code>instructions</code></td>
-<td>What the agent does and how: the system prompt handed to the harness.</td>
+<td>What the agent does and how: the system prompt handed to the runner.</td>
 </tr>
 <tr>
 <td><code>model</code></td>
-<td>Provider, model name, optional endpoint (for a gateway), and optional credential reference. The harness owns the model call.</td>
+<td>Provider, model name, optional endpoint (for a gateway), and optional credential reference. The runner owns the model call.</td>
 </tr>
 <tr>
-<td><code>harness</code></td>
-<td>Runner image, adapter name, runtime contract version, adapter-specific configuration, and optional skill sources.</td>
+<td><code>runner</code></td>
+<td>Optional. Harness name (default <code>pydantic-ai</code>, the built-in runner), runner image for other harnesses, contract version, and configuration.</td>
+</tr>
+<tr>
+<td><code>skills</code></td>
+<td><a href="../skills/">Skills</a> the agent may load, by name.</td>
 </tr>
 <tr>
 <td><code>interfaces</code></td>
@@ -1034,7 +1104,7 @@
 </tr>
 <tr>
 <td><code>policy</code></td>
-<td>Runtime limits and permissions: deadlines, concurrency, tool-call budgets, allowed harness-native tools.</td>
+<td>Runtime limits and permissions: deadlines, concurrency, tool-call budgets, allowed native tools for custom runners.</td>
 </tr>
 <tr>
 <td><code>workload</code></td>

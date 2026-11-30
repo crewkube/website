@@ -244,6 +244,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -419,6 +423,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -536,14 +544,68 @@
   
   
     <li class="md-nav__item">
-      <a href="./harness/" class="md-nav__link">
+      <a href="./skills/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Harness and runtime contract
+  Skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runner and runtime contract
 
     
   </span>
@@ -772,10 +834,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#agents-decide-workflows-order" class="md-nav__link">
+  <a href="#agents-decide-flows-order" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Agents decide, workflows order
+        Agents decide, flows order
       </span>
     </span>
   </a>
@@ -849,6 +911,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -892,7 +958,15 @@
 <tbody>
 <tr>
 <td><a href="agent/">Agent</a></td>
-<td>One deployable agent: instructions, model, harness, interfaces, tools, policy, workload.</td>
+<td>One deployable agent: instructions, model, runner, interfaces, tools, policy, workload.</td>
+</tr>
+<tr>
+<td><a href="skills/">Skill</a></td>
+<td>A reusable skill (<code>SKILL.md</code> and files) that agents load on demand.</td>
+</tr>
+<tr>
+<td><a href="flows/">Flow</a></td>
+<td>Steps that call agents and services in order, in parallel, or after approval. Each run is a <code>FlowRun</code>.</td>
 </tr>
 <tr>
 <td>Application</td>
@@ -907,23 +981,23 @@
 <td>An operation an agent may use, bound to one target: a peer agent, an HTTP service, an MCP tool, or a local handler.</td>
 </tr>
 <tr>
-<td><a href="harness/">Harness</a></td>
-<td>The runtime that executes the agent loop, packaged as a runner image.</td>
+<td><a href="runner/">Runner</a></td>
+<td>The container that runs the agent loop. Built in by default; custom runner images are an advanced option.</td>
 </tr>
 <tr>
-<td><a href="harness/#runtime-contract">Runtime contract</a></td>
-<td>The versioned HTTP contract every harness implements, which makes harnesses interchangeable.</td>
+<td><a href="runner/#runtime-contract">Runtime contract</a></td>
+<td>The versioned HTTP contract every runner implements, so the <code>Agent</code> API does not depend on one agent library.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="agents-decide-workflows-order">Agents decide, workflows order<a class="headerlink" href="#agents-decide-workflows-order" title="Permanent link">&para;</a></h2>
-<p>Crewkube does not replace workflow engines. Tools describe what an agent <em>may</em> call. When steps <em>must</em> happen in a fixed order, with approvals or durable retries, use a workflow engine and have it call agent interfaces.</p>
+<h2 id="agents-decide-flows-order">Agents decide, flows order<a class="headerlink" href="#agents-decide-flows-order" title="Permanent link">&para;</a></h2>
+<p>Tools describe what an agent <em>may</em> call. When steps <em>must</em> happen in a fixed order, in parallel, or with approval, define a <a href="flows/">Flow</a>. Crewkube runs it with a simple built-in engine, or hands it to Argo Workflows.</p>
 <h2 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Kubernetes-native.</strong> CRDs, controllers, ServiceAccounts, NetworkPolicies, and GitOps. No parallel control plane.</li>
 <li><strong>Standards over inventions.</strong> MCP for tools, OpenTelemetry GenAI conventions for telemetry, plain HTTP for invocation.</li>
-<li><strong>Small core.</strong> Two resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
-<li><strong>Secure by default.</strong> Per-agent identity, caller allowlists, harness-native tools denied unless allowed, restricted Pods.</li>
+<li><strong>Small core.</strong> A handful of resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
+<li><strong>Secure by default.</strong> Per-agent identity, caller allowlists, native tools denied unless allowed, restricted Pods.</li>
 <li><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</li>
 </ol>
 

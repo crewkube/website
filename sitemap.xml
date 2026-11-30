@@ -16,13 +16,19 @@
         <loc>https://crewkube.com/concepts/agent/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/concepts/harness/</loc>
+        <loc>https://crewkube.com/concepts/flows/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/concepts/interfaces-and-tools/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/concepts/runner/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/concepts/security/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/concepts/skills/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/datenschutz/</loc>

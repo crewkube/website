@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../harness/">
+        <link rel="prev" href="../runner/">
       
       
         <link rel="next" href="../../reference/">
@@ -244,6 +244,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -419,6 +423,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -536,14 +544,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../harness/" class="md-nav__link">
+      <a href="../skills/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Harness and runtime contract
+  Skills
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runner and runtime contract
 
     
   </span>
@@ -626,6 +688,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        User context
       </span>
     </span>
   </a>
@@ -829,6 +902,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#user-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        User context
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -885,6 +969,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -914,7 +1002,7 @@
 
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
-<p>Crewkube is secure by default: every agent has its own identity, every call is checked at the destination, and nothing is open unless declared.</p>
+<p>Crewkube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
 <table>
 <thead>
 <tr>
@@ -936,8 +1024,16 @@
 <td>Removing a caller from <code>allowedCallers</code> revokes access without touching the caller.</td>
 </tr>
 <tr>
-<td>Harness-native tools</td>
-<td>Built-in harness tools such as file access or shell commands are denied unless listed in <code>policy.nativeTools</code>.</td>
+<td>End-user identity</td>
+<td>A call can carry a <code>userContext</code> with the end user's username. It is accepted only from callers allowed to assert users, passed unchanged to tools and peer agents, and kept out of the prompt.</td>
+</tr>
+<tr>
+<td>Request isolation</td>
+<td>Requests are independent: no memory, files, or caches with user data carry over, and concurrent requests cannot see each other's data.</td>
+</tr>
+<tr>
+<td>Native tools</td>
+<td>The built-in runner has no file or shell tools. For custom runners that have them, they are denied unless listed in <code>policy.nativeTools</code>.</td>
 </tr>
 <tr>
 <td>Pod hardening</td>
@@ -953,7 +1049,7 @@
 </tr>
 <tr>
 <td>Secrets and telemetry</td>
-<td>Secret values stay out of resources, status, and logs. Prompts and tool payloads stay out of default telemetry.</td>
+<td>Secret values stay out of resources, status, and logs. Prompts, tool payloads, and usernames stay out of default telemetry.</td>
 </tr>
 </tbody>
 </table>
@@ -964,8 +1060,27 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">allowedCallers</span><span class="p">:</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span><span class="w">            </span><span class="c1"># a peer agent</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ops-cron</span><span class="w"> </span><span class="c1"># an ordinary workload</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">flow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report</span><span class="w">    </span><span class="c1"># a flow</span>
 </span></code></pre></div>
-<p>Only <code>triage</code> and workloads running as <code>ops-cron</code> can call <code>summarize</code>. Every other caller is rejected.</p>
+<p>Only <code>triage</code>, workloads running as <code>ops-cron</code>, and the <code>incident-report</code> flow can call <code>summarize</code>. Every other caller is rejected.</p>
+<h2 id="user-context">User context<a class="headerlink" href="#user-context" title="Permanent link">&para;</a></h2>
+<p>Applications often call an agent on behalf of many users. The caller passes the user along, so the agent's tools can return only that user's data:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORD-2031"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"userContext"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alice"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>A username alone could be claimed by anyone, so the agent accepts it only from callers you mark with <code>assertsUser</code>:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">interfaces</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answer</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">requireUserContext</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1"># calls without a user are rejected</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">allowedCallers</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shop-api</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="nt">assertsUser</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">          </span><span class="c1"># has logged the user in; may name them</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nightly-job</span><span class="w">  </span><span class="c1"># may call, but not on a user's behalf</span>
+</span></code></pre></div>
+<p>The agent passes the user context unchanged to every tool and peer agent, and each tool decides what that user may see. The username never enters the model prompt, so a prompt injection cannot change it. Verified user tokens are planned as a second, stricter level.</p>
 
 
 
@@ -1005,7 +1120,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../harness/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Harness and runtime contract">
+          <a href="../runner/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Runner and runtime contract">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1015,7 +1130,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Harness and runtime contract
+                Runner and runtime contract
               </div>
             </div>
           </a>

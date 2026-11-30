@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
   <title id="t">Crewkube architecture</title>
-  <desc id="d">GitOps or kubectl applies Agent and Application resources. The Crewkube operator reconciles them into agent workloads and Services. A client or workflow engine calls an agent, which calls a peer agent, an HTTP service or MCP tool server, and a model provider.</desc>
+  <desc id="d">GitOps or kubectl applies Crewkube resources (Agent, Skill, Flow, Application). The Crewkube operator reconciles them into agent workloads and Services. A client or workflow engine calls an agent, which calls a peer agent, an HTTP service or MCP tool server, and a model provider.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#8a94a8"/>
@@ -36,7 +36,7 @@
 
   <g fill="#0b1a4a" text-anchor="middle">
     <text x="380" y="37">GitOps or kubectl</text>
-    <text x="380" y="117">Agent and Application resources</text>
+    <text x="380" y="117">Crewkube resources</text>
     <text x="380" y="197" fill="#ffffff" font-weight="700">Crewkube operator</text>
     <text x="130" y="297">Client or workflow engine</text>
     <text x="380" y="297" font-weight="600">Agent workload + Service</text>
