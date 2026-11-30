@@ -166,3 +166,8 @@
     background-color: var(--md-default-bg-color);
   }
 }
+
+/* No permalink symbol on the landing page title. */
+.ck-hero h1 .headerlink {
+  display: none;
+}
