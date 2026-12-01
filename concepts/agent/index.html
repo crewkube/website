@@ -560,6 +560,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#agent-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agent patterns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-the-operator-creates" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -936,6 +947,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#agent-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agent patterns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-the-operator-creates" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1112,6 +1134,47 @@
 </tr>
 </tbody>
 </table>
+<h2 id="agent-patterns">Agent patterns<a class="headerlink" href="#agent-patterns" title="Permanent link">&para;</a></h2>
+<p>An Agent has no <code>type</code> field. The Agent says <strong>what</strong> it does; the <a href="../runner/">runner</a> decides <strong>how</strong> it reasons. Common patterns map to Crewkube like this:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How you build it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ReAct</strong> (reason, call a tool, observe, repeat)</td>
+<td>The built-in runner: a tool-calling loop using the model's native function calling.</td>
+</tr>
+<tr>
+<td><strong>Single-shot</strong> (one call, no tools)</td>
+<td>The built-in runner without tools.</td>
+</tr>
+<tr>
+<td><strong>Classifier or router</strong></td>
+<td>An interface with an enum output schema, on the built-in runner with a small model or on a <a href="../runner/#mix-runners-per-agent">decision runner</a>.</td>
+</tr>
+<tr>
+<td><strong>Plan-and-execute, reflection</strong></td>
+<td>A custom runner whose harness does it, or instructions in the built-in runner.</td>
+</tr>
+<tr>
+<td><strong>Supervisor or orchestrator</strong></td>
+<td>An agent whose tools are other agents; the model decides whom to call.</td>
+</tr>
+<tr>
+<td><strong>Fixed pipeline</strong></td>
+<td>A <a href="../flows/">Flow</a>; you decide the order.</td>
+</tr>
+<tr>
+<td><strong>Parallel fan-out</strong></td>
+<td>A Flow with steps that do not depend on each other.</td>
+</tr>
+</tbody>
+</table>
+<p>In short, the runner shapes the loop inside one agent, tools connect agents dynamically, and Flows connect them in a fixed order. Runner-specific loop options go into <code>runner.config</code>.</p>
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
 <p>For each Agent, the operator creates and owns:</p>
 <ul>
