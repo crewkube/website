@@ -1112,7 +1112,7 @@
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4).</td>
+<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). NetworkPolicy cannot name external hosts such as a hosted model API, so agents that use one need the egress gateway to keep their runner off the internet.</td>
 </tr>
 </tbody>
 </table>

@@ -1119,7 +1119,7 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="err">Prefer: respond-async</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="err">Idempotency-Key: incident-4711</span>
 </span></code></pre></div>
-<p>The agent answers <code>202 Accepted</code> with a run ID. Read status and output with <code>GET /v1/runs/{id}</code> from any replica, and cancel with <code>POST /v1/runs/{id}:cancel</code>. Sending the same idempotency key again returns the same run.</p>
+<p>The agent answers <code>202 Accepted</code> with a run ID. Only the caller that started a run can read it. Read status and output with <code>GET /v1/runs/{id}</code> from any replica, and cancel with <code>POST /v1/runs/{id}:cancel</code>. Sending the same idempotency key again returns the same run.</p>
 </div>
 <div class="tabbed-block">
 <p><img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" /></p>
