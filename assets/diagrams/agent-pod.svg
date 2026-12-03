@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 282" width="476" height="395" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Agent Pod: the Crewkube proxy is the infrastructure runtime (authentication, authorization, schema validation, runs, budgets, sessions, credentials, audit); the runner is the intelligence runtime (prompt construction, reasoning loop, tool selection, interpreting tool results, structured output); they talk over localhost, and only the proxy reaches models, tools, peer agents, and the session store</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="10" y="15" text-anchor="start" font-size="11" font-weight="bold">Agent Pod: two runtimes, one contract</text>
+<rect x="120" y="24" width="100" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="170" y="37.25" text-anchor="middle" font-size="9.5" font-weight="bold">Callers</text>
+<path d="M170 46 L170 62 M167.6 57.6 L170 62 L172.4 57.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<rect x="10" y="62" width="320" height="156" rx="7" stroke="#397ac6" fill="#397ac6" fill-opacity=".04"/>
+<text x="18" y="75" font-size="8.5" font-weight="bold" fill="#397ac6">AGENT POD</text>
+<rect x="18" y="80" width="140" height="128" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="95" text-anchor="middle" font-size="10" font-weight="bold">Crewkube proxy</text>
+<text x="88" y="106" text-anchor="middle" font-size="7.5">infrastructure runtime</text>
+<rect x="24" y="112" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="121.5" text-anchor="middle" font-size="7.5">Authentication · authorization</text>
+<rect x="24" y="127" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="136.5" text-anchor="middle" font-size="7.5">Schema validation</text>
+<rect x="24" y="142" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="151.5" text-anchor="middle" font-size="7.5">Runs · budgets · backpressure</text>
+<rect x="24" y="157" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="166.5" text-anchor="middle" font-size="7.5">Sessions</text>
+<rect x="24" y="172" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="181.5" text-anchor="middle" font-size="7.5">Credentials · model and tool access</text>
+<rect x="24" y="187" width="128" height="13" rx="3" fill="#0d9488" fill-opacity=".1"/>
+<text x="88" y="196.5" text-anchor="middle" font-size="7.5">Audit · telemetry</text>
+<rect x="192" y="80" width="130" height="128" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="95" text-anchor="middle" font-size="10" font-weight="bold">Runner</text>
+<text x="257" y="106" text-anchor="middle" font-size="7.5">intelligence runtime</text>
+<rect x="198" y="112" width="118" height="13" rx="3" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="121.5" text-anchor="middle" font-size="7.5">Prompt construction</text>
+<rect x="198" y="127" width="118" height="13" rx="3" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="136.5" text-anchor="middle" font-size="7.5">Reasoning loop</text>
+<rect x="198" y="142" width="118" height="13" rx="3" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="151.5" text-anchor="middle" font-size="7.5">Tool selection</text>
+<rect x="198" y="157" width="118" height="13" rx="3" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="166.5" text-anchor="middle" font-size="7.5">Interpreting tool results</text>
+<rect x="198" y="172" width="118" height="13" rx="3" fill="#397ac6" fill-opacity=".1"/>
+<text x="257" y="181.5" text-anchor="middle" font-size="7.5">Structured output</text>
+<path d="M160 150 L190 150 M185.6 152.4 L190 150 L185.6 147.6 M164.4 147.6 L160 150 L164.4 152.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="175" y="144" text-anchor="middle" font-size="6.5">localhost</text>
+<path d="M60 208 L60 232 M57.6 227.6 L60 232 L62.4 227.6" stroke="#8b5cf6" stroke-width="1.2" fill="none"/>
+<path d="M170 208 L170 232 M167.6 227.6 L170 232 L172.4 227.6" stroke="#8b5cf6" stroke-width="1.2" fill="none"/>
+<path d="M280 208 L280 232 M277.6 227.6 L280 232 L282.4 227.6" stroke="#8b5cf6" stroke-width="1.2" fill="none"/>
+<rect x="14" y="232" width="96" height="24" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="62" y="245.75" text-anchor="middle" font-size="8.5" font-weight="bold">Models</text>
+<rect x="122" y="232" width="96" height="24" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="170" y="245.75" text-anchor="middle" font-size="8.5" font-weight="bold">Tools · peer agents</text>
+<rect x="230" y="232" width="96" height="24" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1" stroke-dasharray="4 3"/>
+<text x="278" y="245.75" text-anchor="middle" font-size="8.5" font-weight="bold">Session store</text>
+<text x="170" y="274" text-anchor="middle" font-size="8.5">The runtime contract is the boundary between the two</text>
+</svg>

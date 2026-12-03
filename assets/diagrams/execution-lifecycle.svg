@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 370" width="476" height="518" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Execution lifecycle: the caller invokes an interface; the proxy authenticates, validates, and creates the run; the runner reasons, calling the model and tools only through the proxy, which authorizes each call; the proxy validates and audits the typed output before returning it</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="10" y="15" text-anchor="start" font-size="11" font-weight="bold">One run: the runner decides, the proxy permits</text>
+<path d="M42 50 V364" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="14.0" y="26" width="56.0" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
+<text x="42" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Caller</text>
+<path d="M106 50 V364" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="78.0" y="26" width="56.0" height="22" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="106" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Proxy</text>
+<path d="M170 50 V364" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="142.0" y="26" width="56.0" height="22" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
+<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
+<path d="M234 50 V364" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="206.0" y="26" width="56.0" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
+<text x="234" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Model</text>
+<path d="M298 50 V364" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="270.0" y="26" width="56.0" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
+<text x="298" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Tool</text>
+<text x="74" y="59" text-anchor="middle" font-size="7.5">Invoke</text>
+<path d="M45 63 L103 63 M98.6 65.4 L103 63 L98.6 60.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="51.6" y="73" width="108.8" height="16" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="106" y="82.25" text-anchor="middle" font-size="7.5">Auth · schema · create run</text>
+<text x="138" y="101" text-anchor="middle" font-size="7.5">Execute</text>
+<path d="M109 105 L167 105 M162.6 107.4 L167 105 L162.6 102.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="138" y="121" text-anchor="middle" font-size="7.5">Model call</text>
+<path d="M167 125 L109 125 M113.4 122.6 L109 125 L113.4 127.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="170" y="141" text-anchor="middle" font-size="7.5">Authorized model call</text>
+<path d="M109 145 L231 145 M226.6 147.4 L231 145 L226.6 142.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="170" y="161" text-anchor="middle" font-size="7.5">Wants a tool</text>
+<path d="M231 165 L109 165 M113.4 162.6 L109 165 L113.4 167.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="138" y="181" text-anchor="middle" font-size="7.5">Response</text>
+<path d="M109 185 L167 185 M162.6 187.4 L167 185 L162.6 182.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="138" y="201" text-anchor="middle" font-size="7.5">Invoke tool</text>
+<path d="M167 205 L109 205 M113.4 202.6 L109 205 L113.4 207.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="202" y="221" text-anchor="middle" font-size="7.5">Authorized tool call</text>
+<path d="M109 225 L295 225 M290.6 227.4 L295 225 L290.6 222.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="202" y="241" text-anchor="middle" font-size="7.5">Tool result</text>
+<path d="M295 245 L109 245 M113.4 242.6 L109 245 L113.4 247.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="138" y="261" text-anchor="middle" font-size="7.5">Tool result</text>
+<path d="M109 265 L167 265 M162.6 267.4 L167 265 L162.6 262.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="115.6" y="275" width="108.8" height="16" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="170" y="284.25" text-anchor="middle" font-size="7.5">Reason again</text>
+<text x="138" y="303" text-anchor="middle" font-size="7.5">Typed output</text>
+<path d="M167 307 L109 307 M113.4 304.6 L109 307 L113.4 309.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="51.6" y="317" width="108.8" height="16" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="106" y="326.25" text-anchor="middle" font-size="7.5">Validate · audit</text>
+<text x="74" y="345" text-anchor="middle" font-size="7.5">Result</text>
+<path d="M103 349 L45 349 M49.4 346.6 L45 349 L49.4 351.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+</svg>

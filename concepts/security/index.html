@@ -1104,7 +1104,7 @@
 <tbody>
 <tr>
 <td>Inbound</td>
-<td>The proxy owns the Service port and the runner listens on localhost only, so every call passes authorization, schema validation, deadlines, and budgets.</td>
+<td>The proxy owns the Service port and the runner listens on loopback only, so every call passes authorization, schema validation, deadlines, and budgets. An ingress NetworkPolicy admits only the proxy's ports.</td>
 </tr>
 <tr>
 <td>Credentials</td>
@@ -1214,7 +1214,8 @@
 </tr>
 </tbody>
 </table>
-<p>Ordinary Pods are not sufficient isolation for arbitrary untrusted code.
+<p>Ordinary Pods are not sufficient isolation for arbitrary untrusted code. A NetworkPolicy applies to the whole Pod, not to one container, so it cannot stop a malicious runner from calling directly what the proxy may call. Missing credentials stop it at authenticated destinations; elsewhere only an egress gateway or a sandbox does.</p>
+<p><img alt="What stops a runner that bypasses the proxy: missing credentials, then egress policy or gateway" src="../../assets/diagrams/runner-bypass.svg" />
 | Secrets and telemetry | Secret values stay out of resources, status, and logs. Prompts, tool payloads, and usernames stay out of default telemetry. |</p>
 <h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
 <p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. Crewkube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>

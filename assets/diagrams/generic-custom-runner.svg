@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 206" width="476" height="288" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Generic and custom runners: the built-in runner turns the Agent YAML into a Pydantic AI agent with no user code; a custom runner packages an adapter and its own code or harness as an image; both implement the same runtime contract</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="10" y="15" text-anchor="start" font-size="11" font-weight="bold">Generic and custom runners</text>
+<text x="86" y="36" text-anchor="middle" font-size="9" font-weight="bold">Built-in runner</text>
+<rect x="10" y="44" width="152" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="86" y="61" text-anchor="middle" font-size="9">Agent YAML</text>
+<path d="M86 74 L86 86 M83.6 81.6 L86 86 L88.4 81.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="10" y="86" width="152" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="86" y="97.75" text-anchor="middle" font-size="9">Generic runner</text>
+<text x="86" y="108.25" text-anchor="middle" font-size="7.5">configuration only, no code</text>
+<path d="M86 116 L86 128 M83.6 123.6 L86 128 L88.4 123.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="10" y="128" width="152" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="86" y="145" text-anchor="middle" font-size="9">Pydantic AI</text>
+<text x="254" y="36" text-anchor="middle" font-size="9" font-weight="bold">Custom runner</text>
+<rect x="178" y="44" width="152" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
+<text x="254" y="61" text-anchor="middle" font-size="9">Agent YAML</text>
+<path d="M254 74 L254 86 M251.6 81.6 L254 86 L256.4 81.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="178" y="86" width="152" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
+<text x="254" y="97.75" text-anchor="middle" font-size="9">Adapter + your code</text>
+<text x="254" y="108.25" text-anchor="middle" font-size="7.5">packaged as an image</text>
+<path d="M254 116 L254 128 M251.6 123.6 L254 128 L256.4 123.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="178" y="128" width="152" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
+<text x="254" y="139.75" text-anchor="middle" font-size="9">Any harness</text>
+<text x="254" y="150.25" text-anchor="middle" font-size="7.5">LangGraph, CrewAI, …</text>
+<rect x="10" y="176" width="320" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="170" y="190.5" text-anchor="middle" font-size="8.5">Both implement the same runtime contract</text>
+</svg>

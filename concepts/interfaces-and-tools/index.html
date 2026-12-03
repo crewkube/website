@@ -1134,6 +1134,7 @@
 </div>
 <p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The Crewkube proxy keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
 <p><img alt="Sessions: the proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" /></p>
+<p><img alt="One session turn: load and lock, run, validate, append" src="../../assets/diagrams/session-sequence.svg" /></p>
 <p>Enable sessions per interface:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">interfaces</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chat</span>

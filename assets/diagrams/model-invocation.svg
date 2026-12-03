@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 188" width="476" height="263" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Model invocation: the runner sends its model request with the run execution token to the proxy; the proxy checks the token and budget, swaps in the real provider credential, forwards the request, counts tokens, and returns the response</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="10" y="15" text-anchor="start" font-size="11" font-weight="bold">Model calls go through the proxy</text>
+<path d="M63.3333 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="14.0" y="26" width="98.66666666666667" height="22" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
+<text x="63.3333" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
+<path d="M170 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="120.66666666666666" y="26" width="98.66666666666667" height="22" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Crewkube proxy</text>
+<path d="M276.667 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
+<rect x="227.33333333333334" y="26" width="98.66666666666667" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
+<text x="276.667" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Model provider</text>
+<text x="116.667" y="59" text-anchor="middle" font-size="7.5">Request + execution token</text>
+<path d="M66.3333 63 L167 63 M162.6 65.4 L167 63 L162.6 60.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="110.0" y="73" width="120" height="16" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="170" y="82.25" text-anchor="middle" font-size="7.5">Check token, model, budget</text>
+<text x="223.333" y="101" text-anchor="middle" font-size="7.5">Same request · real credential</text>
+<path d="M173 105 L273.667 105 M269.3 107.4 L273.667 105 L269.3 102.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="223.333" y="121" text-anchor="middle" font-size="7.5">Response</text>
+<path d="M273.667 125 L173 125 M177.4 122.6 L173 125 L177.4 127.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="110.0" y="135" width="120" height="16" rx="4" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="170" y="144.25" text-anchor="middle" font-size="7.5">Count tokens · audit</text>
+<text x="116.667" y="163" text-anchor="middle" font-size="7.5">Response</text>
+<path d="M167 167 L66.3333 167 M70.7 164.6 L66.3333 167 L70.7 169.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+</svg>
