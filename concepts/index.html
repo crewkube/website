@@ -945,8 +945,8 @@
 
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
 <p>Crewkube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
-<p><img alt="Crewkube architecture: GitOps applies resources, the operator reconciles agent workloads, callers invoke agents, agents call peers, tools, and models" src="../assets/architecture.svg" /></p>
-<p>The <strong>operator</strong> watches <code>Agent</code> and <code>Application</code> resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down.</p>
+<p><img alt="Crewkube architecture: callers invoke agents directly; each agent Pod runs a Crewkube proxy and a runner; agents reach models, tools, and optional state through the proxy; the control plane stays out of the request path" src="../assets/diagrams/architecture.svg" /></p>
+<p>The <strong>operator</strong> watches Crewkube resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down. In every agent Pod, the <strong>Crewkube proxy</strong> receives the calls and enforces policy, and the <strong>runner</strong> does the reasoning.</p>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

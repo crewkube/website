@@ -1079,6 +1079,7 @@
 </div>
 <h2 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h2>
 <p>Every call is a <strong>run</strong> with an ID, returned in the <code>Crewkube-Run-Id</code> header and visible in traces.</p>
+<p><img alt="Synchronous versus asynchronous invocation through the Crewkube proxy" src="../../assets/diagrams/invocation.svg" /></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Synchronous</label><label for="__tabbed_1_2">Asynchronous (v0.2)</label><label for="__tabbed_1_3">Events (v0.3)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1093,6 +1094,7 @@
 <p>The agent answers <code>202 Accepted</code> with a run ID. Read status and output with <code>GET /v1/runs/{id}</code> from any replica, and cancel with <code>POST /v1/runs/{id}:cancel</code>. Sending the same idempotency key again returns the same run.</p>
 </div>
 <div class="tabbed-block">
+<p><img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" /></p>
 <p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The event ID is the idempotency key, so a redelivered event does not start a second run. Crewkube has no message broker of its own.</p>
 </div>
 </div>

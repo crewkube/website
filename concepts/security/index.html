@@ -706,6 +706,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#budgets-across-call-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Budgets across call chains
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -936,6 +947,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#budgets-across-call-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Budgets across call chains
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1049,6 +1071,7 @@
 <p>Crewkube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
 <h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
 <p>A runner is never trusted to enforce its own limits. The <strong>Crewkube proxy</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
+<p><img alt="Enforcement outside the runner: callers reach only the proxy, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -1126,6 +1149,9 @@
 </tr>
 </tbody>
 </table>
+<h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
+<p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. Crewkube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>
+<p><img alt="One request fans out into 13 agent executions" src="../../assets/diagrams/cascading-agent-calls.svg" /></p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">interfaces</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">summarize</span>
