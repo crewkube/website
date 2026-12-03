@@ -1073,6 +1073,11 @@
 <p class="admonition-title">Planned for v0.3</p>
 <p>Flows are part of the design and not yet implemented.</p>
 </div>
+<div class="admonition tip">
+<p class="admonition-title">You may not need a flow</p>
+<p>Any workflow engine can call agents like any other service, and it then owns retries, history, and durability. Examples for Argo Workflows and Temporal are planned for v0.2. Use a <code>Flow</code> for small, simple cases.</p>
+</div>
+<p><img alt="An external workflow engine owns execution and calls Crewkube agents" src="../../assets/diagrams/external-workflows.svg" /></p>
 <h2 id="define-a-flow">Define a flow<a class="headerlink" href="#define-a-flow" title="Permanent link">&para;</a></h2>
 <div class="language-yaml highlight"><span class="filename">incident-report.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Flow</span>

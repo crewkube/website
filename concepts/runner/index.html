@@ -1160,6 +1160,8 @@
 <h1 id="runner-and-runtime-contract">Runner and runtime contract<a class="headerlink" href="#runner-and-runtime-contract" title="Permanent link">&para;</a></h1>
 <h2 id="runner">Runner<a class="headerlink" href="#runner" title="Permanent link">&para;</a></h2>
 <p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result.</p>
+<p>Crewkube sits one level above agent frameworks. Which framework runs an agent is an implementation detail, like choosing Spring Boot or Quarkus for a microservice.</p>
+<p><img alt="Crewkube sits one level above agent frameworks" src="../../assets/diagrams/framework-layers.svg" /></p>
 <h3 id="built-in-runner">Built-in runner<a class="headerlink" href="#built-in-runner" title="Permanent link">&para;</a></h3>
 <p>By default, every agent uses the built-in Crewkube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
 <ul>
@@ -1269,7 +1271,7 @@
 </tr>
 <tr>
 <td>Inbound</td>
-<td>The proxy forwards validated, authorized requests to the runner on localhost, with the run ID, deadline, and output schema.</td>
+<td>The proxy forwards validated, authorized requests to the runner on localhost, with the run ID, deadline, output schema, and, for sessions, the earlier turns.</td>
 </tr>
 <tr>
 <td>Outbound</td>
@@ -1285,7 +1287,7 @@
 </tr>
 <tr>
 <td>Capabilities</td>
-<td>Each runner publishes what it supports: model providers, tool target types, streaming, checkpoints, skill formats, and native tools.</td>
+<td>Every runner must support synchronous calls, health checks, cancellation, trace propagation, isolation, and graceful shutdown. Streaming, history for sessions, checkpoints, code execution, skill formats, and native tools are optional and declared. An agent that needs a capability its runner lacks is not deployed, never silently degraded.</td>
 </tr>
 <tr>
 <td>Telemetry</td>
@@ -1293,7 +1295,7 @@
 </tr>
 </tbody>
 </table>
-<p>Contract tests check a runner image against the contract. Candidates for the second runner are LangGraph and the Claude Agent SDK.</p>
+<p>Contract tests check a runner image against the contract; the built-in runner passes them from v0.2. Candidates for the second runner are LangGraph, CrewAI, and the Claude Agent SDK.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>Every runner receives the agent's <a href="../skills/">skills</a> as read-only files and places them where its agent loop expects them. The built-in runner loads instructions and reference files; runners with code execution may also run skill scripts.</p>
 

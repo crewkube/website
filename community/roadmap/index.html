@@ -982,19 +982,19 @@
 </tr>
 <tr>
 <td><strong>v0.1</strong></td>
-<td>Foundation: operator, <code>Agent</code> and <code>Skill</code>, built-in runner (Pydantic AI), Crewkube proxy, versioned typed interfaces with OpenAPI, local tools, OpenTelemetry, Helm chart.</td>
+<td>Foundation: operator, <code>Agent</code> and <code>Skill</code>, built-in runner (Pydantic AI), Crewkube proxy, versioned typed interfaces with OpenAPI, local tools, graceful shutdown, OpenTelemetry, Helm chart. First agent in five minutes.</td>
 </tr>
 <tr>
 <td><strong>v0.2</strong></td>
-<td>Distributed agents: peer calls, MCP tools, asynchronous runs with cancellation, user context, budgets across the whole call tree, revisions, <code>Application</code> status.</td>
+<td>Distributed agents: peer calls, MCP tools, asynchronous runs with cancellation, user context, budgets across the whole call tree, backpressure and rate limiting, revisions, <code>Application</code> status, runtime contract tests, Argo Workflows and Temporal examples.</td>
 </tr>
 <tr>
 <td><strong>v0.3</strong></td>
-<td>Interoperability: runtime contract tests and a second runner (custom runners supported), <code>Flow</code> with the built-in engine and Argo Workflows, event integrations, artifacts by reference, verified user tokens, scale to zero.</td>
+<td>Interoperability and conversation: a second runner (custom runners supported), sessions and streaming, agent evaluation as a deployment gate, <code>Flow</code> with the built-in engine and Argo Workflows, event integrations, verified user tokens, scale to zero.</td>
 </tr>
 <tr>
 <td><strong>v0.4</strong></td>
-<td>Governance: agent evaluation as a deployment gate, durable run store and checkpoints, shared profiles and policies, A2A, cost budgets.</td>
+<td>Governance: durable run store and checkpoints, artifacts by reference, egress gateway, shared profiles and policies, A2A and MCP adapters, cost budgets, sandbox runtimes.</td>
 </tr>
 <tr>
 <td><strong>v1beta1</strong></td>
@@ -1004,10 +1004,9 @@
 </table>
 <h2 id="later-candidates">Later candidates<a class="headerlink" href="#later-candidates" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Streaming invocation</li>
 <li>A <code>Trigger</code> resource for event subscriptions, if the event recipes show repetition</li>
-<li>One Kubernetes Job per run, for batch and isolated work</li>
 <li>Skills as OCI artifacts, and a shared skill catalog across namespaces</li>
+<li>Reusable agent packages distributed through Helm, OCI, or Git</li>
 </ul>
 
 

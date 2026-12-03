@@ -706,6 +706,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#runner-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runner trust
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#budgets-across-call-chains" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -947,6 +958,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#runner-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runner trust
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#budgets-across-call-chains" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1090,7 +1112,7 @@
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.3).</td>
+<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4).</td>
 </tr>
 </tbody>
 </table>
@@ -1144,11 +1166,56 @@
 <td>Every run records its caller, a hash of the user, the agent revision, and its tool calls.</td>
 </tr>
 <tr>
-<td>Secrets and telemetry</td>
-<td>Secret values stay out of resources, status, and logs. Prompts, tool payloads, and usernames stay out of default telemetry.</td>
+<td>Secret references</td>
+<td>An agent can mount only Secrets that the person creating it could read; creating an Agent is never a way around Secret permissions.</td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td>The proxy forwards only to declared targets and the model endpoint, and refuses cloud metadata and link-local addresses.</td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>A session belongs to one user (or one calling service). Every turn is checked against the owner, history keeps no tool results, and sessions expire and can be deleted.</td>
+</tr>
+<tr>
+<td>Delegation</td>
+<td>Each call carries the call chain, so a destination can tell the immediate caller, the user, and the original caller apart. An agent never uses its own broader rights on behalf of someone who lacks them.</td>
+</tr>
+<tr>
+<td>Tenants</td>
+<td>One namespace per tenant, no references across namespaces, quotas per namespace.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="runner-trust">Runner trust<a class="headerlink" href="#runner-trust" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Isolation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built-in runner</td>
+<td>Restricted Pod</td>
+</tr>
+<tr>
+<td>Approved custom runner from an allowed, verified registry</td>
+<td>Restricted Pod, proxy enforcement</td>
+</tr>
+<tr>
+<td>Runner that executes generated code</td>
+<td>Sandbox runtime class (gVisor, Kata) required</td>
+</tr>
+<tr>
+<td>Unknown third-party runner</td>
+<td>Not supported without a sandbox and an egress gateway</td>
+</tr>
+</tbody>
+</table>
+<p>Ordinary Pods are not sufficient isolation for arbitrary untrusted code.
+| Secrets and telemetry | Secret values stay out of resources, status, and logs. Prompts, tool payloads, and usernames stay out of default telemetry. |</p>
 <h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
 <p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. Crewkube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>
 <p><img alt="One request fans out into 13 agent executions" src="../../assets/diagrams/cascading-agent-calls.svg" /></p>

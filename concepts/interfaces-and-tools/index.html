@@ -598,6 +598,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -936,6 +947,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1070,8 +1092,14 @@
 <ul>
 <li><strong>Schemas</strong> are JSON Schema 2020-12. Input is validated before the agent sees it, output before the caller does.</li>
 <li><strong>Versions are promises.</strong> An incompatible change to an existing version is refused, and the agent's status says why. Publish a new version, migrate callers, then remove the old one.</li>
-<li><strong>Discovery.</strong> Every agent serves <code>GET /v1/interfaces</code> and a generated OpenAPI document at <code>GET /v1/openapi.json</code>, so you can generate clients.</li>
-<li><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help.</li>
+<li><strong>Discovery.</strong> Every agent serves <code>GET /v1/interfaces</code>, <code>GET /v1/interfaces/{name}/{version}</code>, and a generated OpenAPI document at <code>GET /v1/openapi.json</code>, so you can generate clients.</li>
+<li>
+<p><strong>Other protocols.</strong> Adapters for MCP and A2A (planned) expose the same interfaces with the same authorization.</p>
+<p><img alt="HTTP, MCP, and A2A clients share one canonical contract through the proxy" src="../../assets/diagrams/protocol-adapters.svg" /></p>
+</li>
+<li>
+<p><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help. When an agent is busy it answers <code>503</code> or <code>429</code> with <code>Retry-After</code> at once, instead of timing out.</p>
+</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Structure, not truth</p>
@@ -1100,6 +1128,35 @@
 </div>
 </div>
 <p>If a Pod dies during a run, the run ends as <code>Interrupted</code> with a record of the tool calls made so far, so the caller can decide what to do instead of retrying blindly.</p>
+<h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.3</p>
+</div>
+<p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The Crewkube proxy keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
+<p><img alt="Sessions: the proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" /></p>
+<p>Enable sessions per interface:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">interfaces</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chat</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">requireUserContext</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">session</span><span class="p">:</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">ttl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24h</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="nt">maxTurns</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+</span></code></pre></div>
+<p>Leave out the session ID on the first turn; the response returns one. Send it on later turns:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="err">POST /v1/interfaces/chat/v1</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="err">Crewkube-Session-Id: s-7f3a9c</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="err">If-Match: "4"</span>
+</span></code></pre></div>
+<ul>
+<li><strong>Your sessions only.</strong> A session belongs to the user in the user context (or to the calling service when there is no user). Another user with the same session ID gets <code>SessionNotFound</code>.</li>
+<li><strong>One turn at a time.</strong> A concurrent turn gets <code>SessionBusy</code>. <code>If-Match</code> with the expected turn count makes retries safe: a turn is never added twice.</li>
+<li><strong>Only successful turns count.</strong> A failed, cancelled, or interrupted turn leaves the history unchanged.</li>
+<li><strong>Inputs and outputs only.</strong> Tool results are not kept, so a prompt injection in one tool result cannot steer later turns.</li>
+<li><strong>Streaming.</strong> With <code>Accept: text/event-stream</code>, text arrives as it is written, followed by the validated output.</li>
+<li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
+</ul>
+<p>Sessions need a session store (Redis or PostgreSQL). Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
 <h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
 <p>Each tool has a description and exactly one target:</p>
 <table>

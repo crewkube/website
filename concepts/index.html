@@ -823,6 +823,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#start-small" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start small
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#building-blocks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -838,6 +849,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Agents decide, flows order
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agent engineering
       </span>
     </span>
   </a>
@@ -947,7 +969,11 @@
 <p>Crewkube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
 <p><img alt="Crewkube architecture: callers invoke agents directly; each agent Pod runs a Crewkube proxy and a runner; agents reach models, tools, and optional state through the proxy; the control plane stays out of the request path" src="../assets/diagrams/architecture.svg" /></p>
 <p>The <strong>operator</strong> watches Crewkube resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down. In every agent Pod, the <strong>Crewkube proxy</strong> receives the calls and enforces policy, and the <strong>runner</strong> does the reasoning.</p>
+<h2 id="start-small">Start small<a class="headerlink" href="#start-small" title="Permanent link">&para;</a></h2>
+<p>You can deploy and call one agent without installing a database, message broker, workflow engine, or gateway. Everything else is optional and comes in levels; a lower level never requires a higher one.</p>
+<p><img alt="Capability levels: core, distributed applications, optional integrations" src="../assets/diagrams/capability-levels.svg" /></p>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
+<p><img alt="Resource model: the Agent with embedded configuration, Skill, Flow, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -996,19 +1022,32 @@
 <td><a href="interfaces-and-tools/#runs">Run</a></td>
 <td>One execution of an interface, with an ID and a revision: synchronous, asynchronous, or triggered by an event.</td>
 </tr>
+<tr>
+<td><a href="interfaces-and-tools/#sessions">Session</a></td>
+<td>A conversation with an agent. The proxy keeps each user's history in a session store; the runner stays stateless.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="agents-decide-flows-order">Agents decide, flows order<a class="headerlink" href="#agents-decide-flows-order" title="Permanent link">&para;</a></h2>
 <p>Tools describe what an agent <em>may</em> call. When steps <em>must</em> happen in a fixed order, in parallel, or with approval, define a <a href="flows/">Flow</a>. Crewkube runs it with a simple built-in engine, or hands it to Argo Workflows.</p>
+<h2 id="agent-engineering">Agent engineering<a class="headerlink" href="#agent-engineering" title="Permanent link">&para;</a></h2>
+<p>Crewkube supports the whole lifecycle of an agent, not only running it: define it in YAML, validate schemas and capabilities, evaluate it against test cases, deploy it through GitOps, observe it, and improve it.</p>
+<p><img alt="Agent engineering lifecycle: define, validate, evaluate, deploy, observe, improve" src="../assets/diagrams/engineering-lifecycle.svg" /></p>
 <h2 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
+<p><em>Simple by default. Scalable by design. Secure by construction. Extensible by contract. Kubernetes-native by choice.</em></p>
 <ol>
 <li><strong>Kubernetes-native.</strong> CRDs, controllers, ServiceAccounts, NetworkPolicies, and GitOps. No parallel control plane.</li>
 <li><strong>Standards over inventions.</strong> MCP for tools, OpenTelemetry GenAI conventions for telemetry, plain HTTP for invocation.</li>
 <li><strong>Small core.</strong> A handful of resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
 <li><strong>Secure by default.</strong> Per-agent identity, caller allowlists, native tools denied unless allowed, restricted Pods.</li>
 <li><strong>Enforced outside the agent.</strong> Authorization, budgets, and credentials live in the Crewkube proxy, never in runner code.</li>
-<li><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</li>
-<li><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, and service meshes stay what the cluster already runs.</li>
+<li>
+<p><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</p>
+<p><img alt="The operator configures through the Kubernetes API; callers and agents talk directly" src="../assets/diagrams/operator-out-of-path.svg" /></p>
+</li>
+<li>
+<p><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, and service meshes stay what the cluster already runs.</p>
+</li>
 </ol>
 
 
