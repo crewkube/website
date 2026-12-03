@@ -715,6 +715,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Runtime contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-crewkube-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Crewkube proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contract areas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1000,6 +1028,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Runtime contract">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-crewkube-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Crewkube proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contract areas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1108,7 +1164,7 @@
 <p>By default, every agent uses the built-in Crewkube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
 <ul>
 <li><strong>LLM-agnostic.</strong> Anthropic, OpenAI, Gemini, Bedrock, and OpenAI-compatible endpoints such as local models or gateways. Switching models changes the <code>model</code> field, not your callers.</li>
-<li><strong>Typed.</strong> Output is validated against the interface's output schema before it is returned.</li>
+<li><strong>Typed.</strong> Output is validated against the interface's output schema before it is returned. The schema guarantees structure, not correctness.</li>
 <li><strong>Stateless.</strong> Each request runs independently, so replicas scale freely behind one Service.</li>
 <li><strong>Local tools</strong> are Python functions in an image built on the Crewkube runner image.</li>
 </ul>
@@ -1164,7 +1220,41 @@
 </span></code></pre></div>
 <p>You get the same pattern with the built-in runner, a small model, and an enum output schema. A dedicated decision runner pays off when a specialized model gives better calibrated confidence. Hosted decision models send the input outside your cluster.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
-<p>The runtime contract is the HTTP boundary between Crewkube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
+<p>The runtime contract is the boundary between Crewkube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
+<h3 id="the-crewkube-proxy">The Crewkube proxy<a class="headerlink" href="#the-crewkube-proxy" title="Permanent link">&para;</a></h3>
+<p>Every agent Pod runs two containers: the runner and the <strong>Crewkube proxy</strong>, a sidecar that is the same for every runner. The proxy owns the agent's Service port; the runner listens on localhost only. This splits the work:</p>
+<table>
+<thead>
+<tr>
+<th>Crewkube proxy</th>
+<th>Runner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authenticates callers and checks <code>allowedCallers</code> and the user context</td>
+<td>Runs the agent loop</td>
+</tr>
+<tr>
+<td>Validates input and output against the interface schemas</td>
+<td>Returns output in the schema it is given</td>
+</tr>
+<tr>
+<td>Assigns run IDs, stores asynchronous runs, handles cancellation and idempotency keys</td>
+<td>Serves one synchronous route on localhost; stops when the connection closes</td>
+</tr>
+<tr>
+<td>Holds model and tool credentials and forwards model, tool, and peer calls</td>
+<td>Calls models, tools, and peers through the proxy</td>
+</tr>
+<tr>
+<td>Enforces deadlines and budgets; exports metrics and traces</td>
+<td>Exports agent-loop traces</td>
+</tr>
+</tbody>
+</table>
+<p>Security therefore never depends on runner code, and a custom runner only has to implement the agent loop: asynchronous runs, events, budgets, and authorization come from the proxy.</p>
+<h3 id="contract-areas">Contract areas<a class="headerlink" href="#contract-areas" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -1175,15 +1265,19 @@
 <tbody>
 <tr>
 <td>Configuration</td>
-<td>The operator mounts the agent's effective configuration as one file, and Secrets at referenced paths.</td>
+<td>The operator mounts the agent's effective configuration as one file. Credentials go to the proxy only.</td>
 </tr>
 <tr>
 <td>Inbound</td>
-<td>One route, <code>POST /v1/interfaces/{name}</code>, with a JSON envelope carrying input, deadline, delegation depth, and idempotency key. One error envelope with stable codes.</td>
+<td>The proxy forwards validated, authorized requests to the runner on localhost, with the run ID, deadline, and output schema.</td>
 </tr>
 <tr>
-<td>Invocation modes</td>
-<td>Synchronous request/response first. Asynchronous and streaming modes are reserved so they can be added without breaking changes.</td>
+<td>Outbound</td>
+<td>The runner calls models, tools, and peer agents through localhost endpoints of the proxy.</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>No data carries over between requests, and concurrent requests cannot see each other's data. A runner that cannot guarantee this runs one request at a time.</td>
 </tr>
 <tr>
 <td>Health</td>
@@ -1191,7 +1285,7 @@
 </tr>
 <tr>
 <td>Capabilities</td>
-<td>Each runner publishes what it supports: model providers, tool target types, invocation modes, and enforced policy fields.</td>
+<td>Each runner publishes what it supports: model providers, tool target types, streaming, checkpoints, skill formats, and native tools.</td>
 </tr>
 <tr>
 <td>Telemetry</td>
@@ -1199,6 +1293,7 @@
 </tr>
 </tbody>
 </table>
+<p>Contract tests check a runner image against the contract. Candidates for the second runner are LangGraph and the Claude Agent SDK.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>Every runner receives the agent's <a href="../skills/">skills</a> as read-only files and places them where its agent loop expects them. The built-in runner loads instructions and reference files; runners with code execution may also run skill scripts.</p>
 

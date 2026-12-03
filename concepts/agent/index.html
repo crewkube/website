@@ -593,6 +593,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#execution-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Execution modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -980,6 +991,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#execution-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Execution modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#status" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1126,11 +1148,11 @@
 </tr>
 <tr>
 <td><code>policy</code></td>
-<td>Runtime limits and permissions: deadlines, concurrency, tool-call budgets, allowed native tools for custom runners.</td>
+<td>Limits and permissions: a budget for the whole request (duration, delegation depth, agent, tool, and model calls, tokens), concurrency, allowed native tools for custom runners.</td>
 </tr>
 <tr>
 <td><code>workload</code></td>
-<td>Replicas or autoscaling, compute resources, and credential mounts.</td>
+<td>Execution mode, replicas or autoscaling, and compute resources.</td>
 </tr>
 </tbody>
 </table>
@@ -1178,7 +1200,7 @@
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
 <p>For each Agent, the operator creates and owns:</p>
 <ul>
-<li>a <strong>Deployment</strong> running the runner image</li>
+<li>a <strong>Deployment</strong> running the runner and the <a href="../runner/#the-crewkube-proxy">Crewkube proxy</a></li>
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>a <strong>ConfigMap</strong> holding the effective configuration</li>
@@ -1190,9 +1212,33 @@
 <li><strong>Independent rollouts.</strong> A configuration checksum on the Pod template means only agents whose configuration changed roll out.</li>
 <li><strong>Safe failures.</strong> An invalid spec is not applied. A running agent keeps its last good configuration, and its status explains why.</li>
 <li><strong>Any order.</strong> Cross-resource references are checked during reconciliation, so GitOps can apply files in any order.</li>
+<li><strong>Revisions.</strong> Each change creates an immutable revision: the configuration, image digests, model, skill contents, and tool versions. Every run records the revision that served it, for audit and regression analysis.</li>
 </ul>
+<h2 id="execution-modes">Execution modes<a class="headerlink" href="#execution-modes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th><code>workload.mode</code></th>
+<th>Fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Deployment</code> (default)</td>
+<td>Agents called often. At least one replica, scaled on active runs.</td>
+</tr>
+<tr>
+<td><code>OnDemand</code> (v0.3)</td>
+<td>Agents called rarely. Scales to zero through KEDA or Knative; the first call waits for a cold start.</td>
+</tr>
+<tr>
+<td><code>Job</code> (later)</td>
+<td>Batch and isolated work: each asynchronous run gets its own Kubernetes Job.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<p>Agents report the conditions <code>ResolvedRefs</code>, <code>WorkloadReady</code>, and <code>Ready</code>, each with actionable reasons, plus the agent's endpoint.</p>
+<p>Agents report the conditions <code>ResolvedRefs</code>, <code>WorkloadReady</code>, and <code>Ready</code>, each with actionable reasons, plus the agent's endpoint and current revision.</p>
 <h2 id="grouping-agents-in-an-application">Grouping agents in an Application<a class="headerlink" href="#grouping-agents-in-an-application" title="Permanent link">&para;</a></h2>
 <p>An optional <code>Application</code> groups agents and reports aggregate readiness. An agent joins by naming the Application in <code>spec.applicationRef</code>, the same way a Service selects Pods. Deleting an Application does not affect its agents.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>

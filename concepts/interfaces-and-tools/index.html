@@ -587,6 +587,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -914,6 +925,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1026,11 +1048,56 @@
 <h1 id="interfaces-and-tools">Interfaces and tools<a class="headerlink" href="#interfaces-and-tools" title="Permanent link">&para;</a></h1>
 <p>An <strong>interface</strong> is an operation an agent offers to callers. A <strong>tool</strong> is an operation the agent may use. Together they define everything an agent can receive and do.</p>
 <h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h2>
-<p>Each interface has a name, a version, input and output schemas, and a list of allowed callers. All interfaces are served through one route of the <a href="../runner/#runtime-contract">runtime contract</a>:</p>
-<div class="language-http highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">POST /v1/interfaces/{name}</span>
+<p>Each interface has a name, a version, input and output schemas, optional instructions for this operation, and a list of allowed callers. Callers address the name and the version:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">POST /v1/interfaces/{name}/{version}</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">Content-Type: application/json</span>
 </span></code></pre></div>
-<p>Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, and workflow engines. When an interface changes incompatibly, publish both versions, migrate callers, then remove the old one.</p>
+<p><code>/v1</code> is the version of the Crewkube runtime API; <code>{name}/{version}</code> is your business contract. Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, event systems, and workflow engines.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">interfaces</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">inputSchema</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">title</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">properties</span><span class="p">:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">string</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">outputSchema</span><span class="p">:</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">severity</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="nt">properties</span><span class="p">:</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enum</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">low</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">high</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">critical</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<ul>
+<li><strong>Schemas</strong> are JSON Schema 2020-12. Input is validated before the agent sees it, output before the caller does.</li>
+<li><strong>Versions are promises.</strong> An incompatible change to an existing version is refused, and the agent's status says why. Publish a new version, migrate callers, then remove the old one.</li>
+<li><strong>Discovery.</strong> Every agent serves <code>GET /v1/interfaces</code> and a generated OpenAPI document at <code>GET /v1/openapi.json</code>, so you can generate clients.</li>
+<li><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Structure, not truth</p>
+<p>A schema guarantees that a response has the expected structure. It does not guarantee that the content is correct. Measure correctness with evaluation datasets.</p>
+</div>
+<h2 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h2>
+<p>Every call is a <strong>run</strong> with an ID, returned in the <code>Crewkube-Run-Id</code> header and visible in traces.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Synchronous</label><label for="__tabbed_1_2">Asynchronous (v0.2)</label><label for="__tabbed_1_3">Events (v0.3)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>The response carries the output. Fits short tasks such as classifying a document.</p>
+</div>
+<div class="tabbed-block">
+<p>For tasks that take minutes, ask for an asynchronous run:</p>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="err">POST /v1/interfaces/analyze/v1</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="err">Prefer: respond-async</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="err">Idempotency-Key: incident-4711</span>
+</span></code></pre></div>
+<p>The agent answers <code>202 Accepted</code> with a run ID. Read status and output with <code>GET /v1/runs/{id}</code> from any replica, and cancel with <code>POST /v1/runs/{id}:cancel</code>. Sending the same idempotency key again returns the same run.</p>
+</div>
+<div class="tabbed-block">
+<p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The event ID is the idempotency key, so a redelivered event does not start a second run. Crewkube has no message broker of its own.</p>
+</div>
+</div>
+</div>
+<p>If a Pod dies during a run, the run ends as <code>Interrupted</code> with a record of the tool calls made so far, so the caller can decide what to do instead of retrying blindly.</p>
 <h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
 <p>Each tool has a description and exactly one target:</p>
 <table>
@@ -1043,7 +1110,7 @@
 <tbody>
 <tr>
 <td><code>agent</code></td>
-<td>A peer agent's interface, at its stable Service address.</td>
+<td>A peer agent's interface and version, at its stable Service address.</td>
 </tr>
 <tr>
 <td><code>service</code></td>
@@ -1059,7 +1126,7 @@
 </tr>
 </tbody>
 </table>
-<p>Each <code>mcp</code> target maps one agent tool to one MCP tool. The agent sees only the tools it was granted, not everything a server offers.</p>
+<p>Each <code>mcp</code> target maps one agent tool to one MCP tool. The agent sees only the tools it was granted, not everything a server offers. Large data moves between agents as references to object storage, not inside the JSON.</p>
 <div class="admonition note">
 <p class="admonition-title">A tool gives an address, not access</p>
 <p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination's <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>

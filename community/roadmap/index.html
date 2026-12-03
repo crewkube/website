@@ -982,15 +982,19 @@
 </tr>
 <tr>
 <td><strong>v0.1</strong></td>
-<td>Operator, <code>Agent</code> CRD, built-in runner (Pydantic AI): a single agent is callable, returns schema-validated output, and uses local tools.</td>
+<td>Foundation: operator, <code>Agent</code> and <code>Skill</code>, built-in runner (Pydantic AI), Crewkube proxy, versioned typed interfaces with OpenAPI, local tools, OpenTelemetry, Helm chart.</td>
 </tr>
 <tr>
 <td><strong>v0.2</strong></td>
-<td>Multi-agent: peer calls, MCP tools, caller authorization, <code>Flow</code> with the built-in engine, <code>Application</code> status, Helm chart.</td>
+<td>Distributed agents: peer calls, MCP tools, asynchronous runs with cancellation, user context, budgets across the whole call tree, revisions, <code>Application</code> status.</td>
 </tr>
 <tr>
 <td><strong>v0.3</strong></td>
-<td>Second runner passing the runtime contract tests, opening custom runners; Argo Workflows as a flow engine.</td>
+<td>Interoperability: runtime contract tests and a second runner (custom runners supported), <code>Flow</code> with the built-in engine and Argo Workflows, event integrations, artifacts by reference, verified user tokens, scale to zero.</td>
+</tr>
+<tr>
+<td><strong>v0.4</strong></td>
+<td>Governance: agent evaluation as a deployment gate, durable run store and checkpoints, shared profiles and policies, A2A, cost budgets.</td>
 </tr>
 <tr>
 <td><strong>v1beta1</strong></td>
@@ -1000,9 +1004,9 @@
 </table>
 <h2 id="later-candidates">Later candidates<a class="headerlink" href="#later-candidates" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Asynchronous and streaming invocation (<code>AgentRun</code>)</li>
-<li>Shared model and runner profiles</li>
-<li>An egress proxy for out-of-process policy enforcement</li>
+<li>Streaming invocation</li>
+<li>A <code>Trigger</code> resource for event subscriptions, if the event recipes show repetition</li>
+<li>One Kubernetes Job per run, for batch and isolated work</li>
 <li>Skills as OCI artifacts, and a shared skill catalog across namespaces</li>
 </ul>
 

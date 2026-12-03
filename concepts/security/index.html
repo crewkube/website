@@ -684,6 +684,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enforcement-outside-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enforcement outside the agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Controls
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -892,6 +914,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#enforcement-outside-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enforcement outside the agent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Controls
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1003,6 +1047,31 @@
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
 <p>Crewkube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
+<h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
+<p>A runner is never trusted to enforce its own limits. The <strong>Crewkube proxy</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inbound</td>
+<td>The proxy owns the Service port and the runner listens on localhost only, so every call passes authorization, schema validation, deadlines, and budgets.</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>Model keys and tokens are mounted into the proxy only. A runner that tries to call a model, tool, or peer around the proxy has no credentials, and the destination refuses.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.3).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1025,7 +1094,11 @@
 </tr>
 <tr>
 <td>End-user identity</td>
-<td>A call can carry a <code>userContext</code> with the end user's username. It is accepted only from callers allowed to assert users, passed unchanged to tools and peer agents, and kept out of the prompt.</td>
+<td>A call can carry a <code>userContext</code> with the end user's username. It is accepted only from callers allowed to assert users, passed unchanged to tools and peer agents, and kept out of the prompt. Verified OIDC user tokens follow in v0.3.</td>
+</tr>
+<tr>
+<td>Budgets</td>
+<td>Limits on duration, delegation depth, agent calls, tool calls, model calls, and tokens apply to the whole call tree: each child call gets a share carved out of its caller's remaining budget, so cascading calls cannot multiply it.</td>
 </tr>
 <tr>
 <td>Request isolation</td>
@@ -1037,15 +1110,15 @@
 </tr>
 <tr>
 <td>Pod hardening</td>
-<td>Non-root, read-only root filesystem, no privilege escalation, dropped capabilities, read-only skill mounts.</td>
-</tr>
-<tr>
-<td>Network</td>
-<td>A default-deny egress NetworkPolicy that allows only the model endpoint and declared targets, where the platform supports it.</td>
+<td>Non-root, read-only root filesystem, no privilege escalation, dropped capabilities, read-only skill mounts. Untrusted code can run under a sandbox runtime class such as gVisor or Kata.</td>
 </tr>
 <tr>
 <td>Prompt injection</td>
-<td>Tool and peer outputs are treated as untrusted input. Destination authorization and bounded delegation depth limit what an injected instruction can reach.</td>
+<td>Tool and peer outputs are treated as untrusted input. Destination authorization and budgets limit what an injected instruction can reach.</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Every run records its caller, a hash of the user, the agent revision, and its tool calls.</td>
 </tr>
 <tr>
 <td>Secrets and telemetry</td>
@@ -1080,7 +1153,7 @@
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="nt">assertsUser</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">          </span><span class="c1"># has logged the user in; may name them</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nightly-job</span><span class="w">  </span><span class="c1"># may call, but not on a user's behalf</span>
 </span></code></pre></div>
-<p>The agent passes the user context unchanged to every tool and peer agent, and each tool decides what that user may see. The username never enters the model prompt, so a prompt injection cannot change it. Verified user tokens are planned as a second, stricter level.</p>
+<p>The agent passes the user context unchanged to every tool and peer agent, and each tool decides what that user may see. The username never enters the model prompt, so a prompt injection cannot change it. Verified user tokens are planned as a second, stricter level (v0.3).</p>
 
 
 

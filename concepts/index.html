@@ -944,7 +944,7 @@
 
 
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
-<p>Crewkube adds AI agents to applications that already run on Kubernetes. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
+<p>Crewkube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
 <p><img alt="Crewkube architecture: GitOps applies resources, the operator reconciles agent workloads, callers invoke agents, agents call peers, tools, and models" src="../assets/architecture.svg" /></p>
 <p>The <strong>operator</strong> watches <code>Agent</code> and <code>Application</code> resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down.</p>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
@@ -988,6 +988,14 @@
 <td><a href="runner/#runtime-contract">Runtime contract</a></td>
 <td>The versioned HTTP contract every runner implements, so the <code>Agent</code> API does not depend on one agent library.</td>
 </tr>
+<tr>
+<td><a href="runner/#the-crewkube-proxy">Crewkube proxy</a></td>
+<td>A sidecar in every agent Pod that enforces authorization, schemas, and budgets and holds the credentials, independent of the runner.</td>
+</tr>
+<tr>
+<td><a href="interfaces-and-tools/#runs">Run</a></td>
+<td>One execution of an interface, with an ID and a revision: synchronous, asynchronous, or triggered by an event.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="agents-decide-flows-order">Agents decide, flows order<a class="headerlink" href="#agents-decide-flows-order" title="Permanent link">&para;</a></h2>
@@ -998,7 +1006,9 @@
 <li><strong>Standards over inventions.</strong> MCP for tools, OpenTelemetry GenAI conventions for telemetry, plain HTTP for invocation.</li>
 <li><strong>Small core.</strong> A handful of resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
 <li><strong>Secure by default.</strong> Per-agent identity, caller allowlists, native tools denied unless allowed, restricted Pods.</li>
+<li><strong>Enforced outside the agent.</strong> Authorization, budgets, and credentials live in the Crewkube proxy, never in runner code.</li>
 <li><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</li>
+<li><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, and service meshes stay what the cluster already runs.</li>
 </ol>
 
 

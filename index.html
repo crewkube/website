@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Open-source, Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -29,7 +29,7 @@
     
     
       
-        <title>Kubernetes-native AI agents - Crewkube</title>
+        <title>Agentic microservices on Kubernetes - Crewkube</title>
       
     
     
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Kubernetes-native AI agents
+              Agentic microservices on Kubernetes
             
           </span>
         </div>
@@ -962,7 +962,7 @@
 <div class="ck-hero">
 <p><span class="ck-badge">Design phase · Apache 2.0</span></p>
 <h1 id="ai-agents-as-kubernetes-services-with-a-typed-contract">AI agents as Kubernetes services with a typed contract<a class="headerlink" href="#ai-agents-as-kubernetes-services-with-a-typed-contract" title="Permanent link">&para;</a></h1>
-<p>Crewkube is an open-source framework for defining, deploying, and connecting task-focused AI agents. Start with one agent, grow into a multi-agent application, and deploy and scale each agent independently, alongside the microservices and workflow engines you already run.</p>
+<p>Crewkube is the open-source, Kubernetes-native platform for <strong>agentic microservices</strong>: task-focused AI agents behind a versioned, typed service interface. Start with one agent, grow into a multi-agent application, and deploy and scale each agent independently, alongside the microservices and workflow engines you already run.</p>
 <p><a class="md-button md-button--primary" href="getting-started/">Get started</a>
 <a class="md-button" href="concepts/">Learn the concepts</a></p>
 </div>
@@ -978,7 +978,7 @@
 <li>
 <p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-json" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></svg></span> <strong>Typed contracts</strong></p>
 <hr />
-<p>Every interface is named and versioned, with input and output schemas, whichever model runs the agent. Callers get predictable data, not free-form text.</p>
+<p>Every interface is named and versioned, with input and output schemas, whichever model runs the agent. Callers get data in a predictable structure, not free-form text.</p>
 </li>
 <li>
 <p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1M10 14l11.9-6.9M14 19.8v-8.1M18 17.5V9.4"/></svg></span> <strong>Plain Kubernetes</strong></p>
@@ -988,7 +988,7 @@
 <li>
 <p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span> <strong>Secure by default</strong></p>
 <hr />
-<p>Every agent has its own identity. Callers must be explicitly allowed, and an agent can only reach the tools and peers it declares.</p>
+<p>Every agent has its own identity. Callers must be explicitly allowed, and an agent can only reach the tools and peers it declares. A Crewkube proxy enforces this, not the agent's code.</p>
 </li>
 <li>
 <p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span> <strong>LLM-agnostic</strong></p>
@@ -1028,7 +1028,7 @@
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">tools</span><span class="p">:</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">summarizeLogs</span>
 </span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">      </span><span class="nt">target</span><span class="p">:</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">log-summary</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">summarize</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">log-summary</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">summarize</span><span class="p p-Indicator">,</span><span class="nt"> version</span><span class="p">:</span><span class="w"> </span><span class="nv">v1</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -1036,7 +1036,7 @@
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://triage/v1/interfaces/classify<span class="w"> </span><span class="se">\</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://triage/v1/interfaces/classify/v1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"input": {"title": "Checkout latency above 2s"}}'</span>
 </span></code></pre></div>
@@ -1059,15 +1059,19 @@
 </tr>
 <tr>
 <td><strong>v0.1</strong></td>
-<td>Operator, <code>Agent</code> CRD, built-in runner: a single callable agent with typed output.</td>
+<td>Operator, <code>Agent</code> CRD, built-in runner, Crewkube proxy: a single callable agent with typed output.</td>
 </tr>
 <tr>
 <td><strong>v0.2</strong></td>
-<td>Multi-agent: peer calls, MCP tools, caller authorization, flows, Helm chart.</td>
+<td>Distributed agents: peer calls, MCP tools, asynchronous runs, budgets across the call tree.</td>
 </tr>
 <tr>
 <td><strong>v0.3</strong></td>
-<td>Second runner passing the runtime contract tests; Argo Workflows as a flow engine.</td>
+<td>Second runner passing the runtime contract tests; flows, events, scale to zero.</td>
+</tr>
+<tr>
+<td><strong>v0.4</strong></td>
+<td>Agent evaluation as a deployment gate, durable runs, A2A.</td>
 </tr>
 <tr>
 <td><strong>v1beta1</strong></td>

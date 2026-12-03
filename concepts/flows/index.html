@@ -1070,7 +1070,7 @@
 <h1 id="flows">Flows<a class="headerlink" href="#flows" title="Permanent link">&para;</a></h1>
 <p>Tools let an agent decide what to call. A <strong>flow</strong> decides for it: steps that must run in a fixed order, in parallel, or only after a person approves.</p>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.2</p>
+<p class="admonition-title">Planned for v0.3</p>
 <p>Flows are part of the design and not yet implemented.</p>
 </div>
 <h2 id="define-a-flow">Define a flow<a class="headerlink" href="#define-a-flow" title="Permanent link">&para;</a></h2>
@@ -1108,7 +1108,8 @@
 <li><strong><code>dependsOn</code></strong> orders steps. Steps without a dependency between them run in parallel.</li>
 <li><strong><code>input</code></strong> and <strong><code>when</code></strong> use <a href="https://kubernetes.io/docs/reference/using-api/cel/">CEL</a> expressions over the flow's input and earlier steps' outputs.</li>
 <li><strong><code>approval</code></strong> pauses the run until an allowed approver decides.</li>
-<li>Every step has a timeout and bounded retries. Retried calls carry the same idempotency key, so they have no duplicate side effects.</li>
+<li>Every step has a timeout and bounded retries. A retried call carries the same idempotency key. Agents deduplicate on it; a service step is safe to retry only if the service does too, otherwise set <code>retries: 0</code>.</li>
+<li>Each step records the agent revision that served it.</li>
 </ul>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <p>Create a run with <code>kubectl</code>:</p>
@@ -1132,7 +1133,7 @@
 <tbody>
 <tr>
 <td><code>crewkube</code> (default)</td>
-<td>The built-in engine: simple, no database. State lives in the <code>FlowRun</code>; step outputs are kept briefly in a Secret.</td>
+<td>The built-in engine for small flows: no database. State lives in the <code>FlowRun</code>; step outputs are kept briefly in a Secret.</td>
 </tr>
 <tr>
 <td><code>argo</code> (v0.3)</td>
@@ -1140,7 +1141,7 @@
 </tr>
 </tbody>
 </table>
-<p>The built-in engine deliberately has no loops, sub-flows, or compensation steps. If you need them, switch the engine or call agents from any workflow engine directly.</p>
+<p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (pass larger data as references), runs kept for 7 days, and no loops, sub-flows, or compensation steps. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
 <h2 id="gate-expensive-steps">Gate expensive steps<a class="headerlink" href="#gate-expensive-steps" title="Permanent link">&para;</a></h2>
 <p>Put a fast <a href="../runner/#mix-runners-per-agent">decision agent</a> first, and run the expensive agents only when it says so:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">steps</span><span class="p">:</span>
