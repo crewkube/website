@@ -68,42 +68,24 @@
   box-shadow: none;
 }
 
-/* Bigger logo icon in the header and the mobile menu. */
+/* CrewKube logo (mark and wordmark in one SVG) instead of icon plus site name. */
 .md-header__button.md-logo img,
 .md-nav__button.md-logo img {
-  height: 1.8rem;
+  height: 1.6rem;
+  width: auto;
 }
 
-/* Two-color "crewkube" wordmark instead of the plain site name. */
-.md-header__topic:first-child .md-ellipsis {
+.md-header__button.md-logo {
+  display: block;
+}
+
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../logo/crewkube-logo-dark.svg");
+}
+
+.md-header__topic:first-child .md-ellipsis,
+.md-nav--primary > .md-nav__title {
   font-size: 0;
-}
-
-.md-header__topic:first-child .md-ellipsis::before,
-.md-header__topic:first-child .md-ellipsis::after {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.md-header__topic:first-child .md-ellipsis::before {
-  content: "crew";
-  content: "crew" / "";
-  color: var(--ck-navy);
-}
-
-.md-header__topic:first-child .md-ellipsis::after {
-  content: "kube";
-  content: "kube" / "";
-  color: var(--ck-blue);
-}
-
-[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::before {
-  color: #ffffff;
-}
-
-[data-md-color-scheme="slate"] .md-header__topic:first-child .md-ellipsis::after {
-  color: #6f8dff;
 }
 
 /* Landing page hero. */
