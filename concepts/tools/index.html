@@ -31,7 +31,7 @@
     
     
       
-        <title>Tools - Crewkube</title>
+        <title>Tools - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1059,7 +1059,7 @@
 <h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h1>
 <p>A <strong>tool</strong> is an operation an agent may call: a peer agent, an HTTP service, an MCP tool, or a local handler. It is the outbound side of an agent. The inbound side, what callers may ask the agent, is its <a href="../interfaces/#interfaces-and-tools">interfaces</a>.</p>
 <figure id="figure-4-1">
-  <img alt="An agent declares tools, each bound to one target; agent, service, and MCP targets are called through the Crewkube proxy; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
+  <img alt="An agent declares tools, each bound to one target; agent, service, and MCP targets are called through the CrewKube proxy; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
 <br />
 <figcaption>Figure 4.1 · An agent reaches other systems only through its declared tools</figcaption>
 </figure>
@@ -1118,9 +1118,9 @@
 <p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination, for a peer agent by its <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>
 </div>
 <h2 id="how-a-tool-call-works">How a tool call works<a class="headerlink" href="#how-a-tool-call-works" title="Permanent link">&para;</a></h2>
-<p><strong>The agent decides which tool to call; the Crewkube proxy decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the proxy. The proxy validates the arguments, adds the agent's identity and the user context, counts the call against the budget, records it in the run, and forwards it. The runner never holds a credential and needs no MCP client.</p>
+<p><strong>The agent decides which tool to call; the CrewKube proxy decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the proxy. The proxy validates the arguments, adds the agent's identity and the user context, counts the call against the budget, records it in the run, and forwards it. The runner never holds a credential and needs no MCP client.</p>
 <figure id="figure-4-2">
-  <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the Crewkube proxy" src="../../assets/diagrams/tool-adapter.svg" />
+  <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the CrewKube proxy" src="../../assets/diagrams/tool-adapter.svg" />
 <br />
 <figcaption>Figure 4.2 · One tool route for every target</figcaption>
 </figure>

@@ -31,7 +31,7 @@
     
     
       
-        <title>Getting started - Crewkube</title>
+        <title>Getting started - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="./.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="./.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="./.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="./.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1011,7 +1011,7 @@
 <h1 id="getting-started">Getting started<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Not yet installable</p>
-<p>Crewkube is in its design phase. The examples below show the planned API and are not runnable yet. Installation instructions will appear here with the first release (v0.1).</p>
+<p>CrewKube is in its design phase. The examples below show the planned API and are not runnable yet. Installation instructions will appear here with the first release (v0.1).</p>
 </div>
 <h2 id="what-you-will-need">What you will need<a class="headerlink" href="#what-you-will-need" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1055,7 +1055,7 @@
 <h2 id="deploy-and-call-it">Deploy and call it<a class="headerlink" href="#deploy-and-call-it" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>triage.yaml
 </span></code></pre></div>
-<p>Crewkube creates a Deployment, Service, ServiceAccount, and configuration for the agent. Any allowed caller in the cluster can then invoke the interface by name and version over plain HTTP:</p>
+<p>CrewKube creates a Deployment, Service, ServiceAccount, and configuration for the agent. Any allowed caller in the cluster can then invoke the interface by name and version over plain HTTP:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://triage/v1/interfaces/classify/v1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"input": {"title": "Checkout latency above 2s"}}'</span>

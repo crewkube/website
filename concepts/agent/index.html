@@ -31,7 +31,7 @@
     
     
       
-        <title>Agent - Crewkube</title>
+        <title>Agent - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1169,7 +1169,7 @@
 <h1 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
 <p>An <code>Agent</code> declares one executable agent. Applying it creates everything the agent needs to run and be called.</p>
 <figure id="figure-2-1">
-  <img alt="An Agent resource with instructions, model, interfaces, tools, policy, and workload is reconciled by the operator into a Service and a Pod that runs the Crewkube proxy and the runner" src="../../assets/diagrams/agent-overview.svg" />
+  <img alt="An Agent resource with instructions, model, interfaces, tools, policy, and workload is reconciled by the operator into a Service and a Pod that runs the CrewKube proxy and the runner" src="../../assets/diagrams/agent-overview.svg" />
 <br />
 <figcaption>Figure 2.1 · One Agent resource becomes one running, callable service</figcaption>
 </figure>
@@ -1217,7 +1217,7 @@
 </tbody>
 </table>
 <h2 id="agent-patterns">Agent patterns<a class="headerlink" href="#agent-patterns" title="Permanent link">&para;</a></h2>
-<p>An Agent has no <code>type</code> field. The Agent says <strong>what</strong> it does; the <a href="../runner/">runner</a> decides <strong>how</strong> it reasons. Common patterns map to Crewkube like this:</p>
+<p>An Agent has no <code>type</code> field. The Agent says <strong>what</strong> it does; the <a href="../runner/">runner</a> decides <strong>how</strong> it reasons. Common patterns map to CrewKube like this:</p>
 <table>
 <thead>
 <tr>
@@ -1276,7 +1276,7 @@
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
 <p>For each Agent, the operator creates and owns:</p>
 <ul>
-<li>a <strong>Deployment</strong> running the runner and the <a href="../runner/#the-crewkube-proxy">Crewkube proxy</a></li>
+<li>a <strong>Deployment</strong> running the runner and the <a href="../runner/#the-crewkube-proxy">CrewKube proxy</a></li>
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>a <strong>ConfigMap</strong> holding the effective configuration</li>

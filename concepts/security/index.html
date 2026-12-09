@@ -31,7 +31,7 @@
     
     
       
-        <title>Security - Crewkube</title>
+        <title>Security - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1123,9 +1123,9 @@
 
 
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
-<p>Crewkube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
+<p>CrewKube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
 <h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
-<p>A runner is never trusted to enforce its own limits. The <strong>Crewkube proxy</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
+<p>A runner is never trusted to enforce its own limits. The <strong>CrewKube proxy</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
 <figure id="figure-8-1">
   <img alt="Enforcement outside the runner: callers reach only the proxy, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" />
 <br />
@@ -1262,7 +1262,7 @@
 <figcaption>Figure 8.2 · What stops a runner that bypasses the proxy</figcaption>
 </figure>
 <h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
-<p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. Crewkube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>
+<p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. CrewKube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>
 <figure id="figure-8-3">
   <img alt="One request fans out into 13 agent executions" src="../../assets/diagrams/cascading-agent-calls.svg" />
 <br />

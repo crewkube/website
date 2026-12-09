@@ -4,7 +4,7 @@
 <text x="63.3333" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
 <path d="M170 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="120.66666666666666" y="26" width="98.66666666666667" height="22" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
-<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Crewkube proxy</text>
+<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">CrewKube proxy</text>
 <path d="M276.667 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="227.33333333333334" y="26" width="98.66666666666667" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
 <text x="276.667" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Model provider</text>

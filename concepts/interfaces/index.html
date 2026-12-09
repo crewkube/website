@@ -31,7 +31,7 @@
     
     
       
-        <title>Interfaces - Crewkube</title>
+        <title>Interfaces - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -1163,7 +1163,7 @@
 <div class="language-http highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">POST /v1/interfaces/{name}/{version}</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">Content-Type: application/json</span>
 </span></code></pre></div>
-<p><code>/v1</code> is the version of the Crewkube runtime API; <code>{name}/{version}</code> is your business contract. Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, event systems, and workflow engines.</p>
+<p><code>/v1</code> is the version of the CrewKube runtime API; <code>{name}/{version}</code> is your business contract. Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, event systems, and workflow engines.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">interfaces</span><span class="p">:</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
@@ -1194,14 +1194,14 @@
 <h3 id="other-protocols">Other protocols<a class="headerlink" href="#other-protocols" title="Permanent link">&para;</a></h3>
 <p>Adapters for MCP and A2A (planned) expose the same interfaces with the same authorization, so MCP and A2A clients can call an agent without a second contract.</p>
 <figure id="figure-3-2">
-  <img alt="HTTP, MCP, and A2A clients share one canonical contract through the Crewkube proxy" src="../../assets/diagrams/protocol-adapters.svg" />
+  <img alt="HTTP, MCP, and A2A clients share one canonical contract through the CrewKube proxy" src="../../assets/diagrams/protocol-adapters.svg" />
 <br />
 <figcaption>Figure 3.2 · One contract, several protocols</figcaption>
 </figure>
 <h2 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h2>
 <p>Every call is a <strong>run</strong> with an ID, returned in the <code>Crewkube-Run-Id</code> header and visible in traces.</p>
 <figure id="figure-3-3">
-  <img alt="Synchronous and asynchronous invocation through the Crewkube proxy" src="../../assets/diagrams/invocation.svg" />
+  <img alt="Synchronous and asynchronous invocation through the CrewKube proxy" src="../../assets/diagrams/invocation.svg" />
 <br />
 <figcaption>Figure 3.3 · Synchronous and asynchronous runs</figcaption>
 </figure>
@@ -1223,7 +1223,7 @@
   <img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" />
   <figcaption>Figure 3.4 · Events start asynchronous runs</figcaption>
 </figure></p>
-<p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The event ID is the idempotency key, so a redelivered event does not start a second run. Crewkube has no message broker of its own.</p>
+<p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The event ID is the idempotency key, so a redelivered event does not start a second run. CrewKube has no message broker of its own.</p>
 </div>
 </div>
 </div>
@@ -1232,9 +1232,9 @@
 <div class="admonition info">
 <p class="admonition-title">Planned for v0.3</p>
 </div>
-<p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The Crewkube proxy keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
+<p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The CrewKube proxy keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
 <figure id="figure-3-5">
-  <img alt="Sessions: the Crewkube proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" />
+  <img alt="Sessions: the CrewKube proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" />
 <br />
 <figcaption>Figure 3.5 · The proxy keeps the conversation</figcaption>
 </figure>

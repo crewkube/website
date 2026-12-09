@@ -31,7 +31,7 @@
     
     
       
-        <title>Runner - Crewkube</title>
+        <title>Runner - CrewKube</title>
       
     
     
@@ -97,9 +97,9 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Crewkube" class="md-header__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-header__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -111,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Crewkube
+            CrewKube
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -340,12 +340,12 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Crewkube" class="md-nav__button md-logo" aria-label="Crewkube" data-md-component="logo">
+    <a href="../.." title="CrewKube" class="md-nav__button md-logo" aria-label="CrewKube" data-md-component="logo">
       
-  <img src="../../assets/logo/crewkube-logo.svg" alt="Crewkube">
+  <img src="../../assets/logo/crewkube-logo.svg" alt="CrewKube">
 
     </a>
-    Crewkube
+    CrewKube
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -753,7 +753,7 @@
   <a href="#the-crewkube-proxy" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The Crewkube proxy
+        The CrewKube proxy
       </span>
     </span>
   </a>
@@ -1066,7 +1066,7 @@
   <a href="#the-crewkube-proxy" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The Crewkube proxy
+        The CrewKube proxy
       </span>
     </span>
   </a>
@@ -1192,26 +1192,26 @@
 
 <h1 id="runner">Runner<a class="headerlink" href="#runner" title="Permanent link">&para;</a></h1>
 <h2 id="runner_1">Runner<a class="headerlink" href="#runner_1" title="Permanent link">&para;</a></h2>
-<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the Crewkube proxy, and the runtime contract is the boundary between them.</p>
+<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube proxy, and the runtime contract is the boundary between them.</p>
 <figure id="figure-7-1">
-  <img alt="Every agent Pod runs the Crewkube proxy, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
+  <img alt="Every agent Pod runs the CrewKube proxy, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
 <br />
-<figcaption>Figure 7.1 · The runtime contract separates the Crewkube proxy from any runner</figcaption>
+<figcaption>Figure 7.1 · The runtime contract separates the CrewKube proxy from any runner</figcaption>
 </figure>
-<p>Crewkube sits one level above agent frameworks. Which framework runs an agent is an implementation detail, like choosing Spring Boot or Quarkus for a microservice.</p>
+<p>CrewKube sits one level above agent frameworks. Which framework runs an agent is an implementation detail, like choosing Spring Boot or Quarkus for a microservice.</p>
 <figure id="figure-7-2">
-  <img alt="Crewkube sits one level above agent frameworks" src="../../assets/diagrams/framework-layers.svg" />
+  <img alt="CrewKube sits one level above agent frameworks" src="../../assets/diagrams/framework-layers.svg" />
 <br />
-<figcaption>Figure 7.2 · Crewkube sits one level above agent frameworks</figcaption>
+<figcaption>Figure 7.2 · CrewKube sits one level above agent frameworks</figcaption>
 </figure>
 <h3 id="built-in-runner">Built-in runner<a class="headerlink" href="#built-in-runner" title="Permanent link">&para;</a></h3>
-<p>By default, every agent uses the built-in Crewkube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
+<p>By default, every agent uses the built-in CrewKube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
 <ul>
 <li><strong>LLM-agnostic.</strong> Anthropic, OpenAI, Gemini, Bedrock, and OpenAI-compatible endpoints such as local models or gateways. Switching models changes the <code>model</code> field, not your callers.</li>
 <li><strong>Typed.</strong> Output is validated against the interface's output schema before it is returned. The schema guarantees structure, not correctness.</li>
 <li><strong>Stateless.</strong> Each request runs independently, so replicas scale freely behind one Service.</li>
 <li><strong>No code needed.</strong> The built-in runner is generic: it builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>
-<li><strong>Local tools</strong> are Python functions in an image built on the Crewkube runner image.</li>
+<li><strong>Local tools</strong> are Python functions in an image built on the CrewKube runner image.</li>
 </ul>
 <p>It is a Python service (Pydantic AI, FastAPI, Uvicorn, HTTPX, OpenTelemetry) with one asynchronous worker per container. It supports a documented subset of JSON Schema for output types; the proxy validates full JSON Schema 2020-12.</p>
 <figure id="figure-7-3">
@@ -1229,7 +1229,7 @@
 <br />
 <figcaption>Figure 7.4 · Runner ecosystem</figcaption>
 </figure>
-<p>Crewkube is harness-agnostic by design: <strong>another harness needs only an adapter.</strong> A runner image is a harness (the agent loop) plus a thin adapter that implements the runtime contract. The built-in runner is built the same way: Pydantic AI plus the Crewkube adapter. With a custom runner you can deploy an agent built with another library, or a coding agent with skills and file tools, and callers see the same API.</p>
+<p>CrewKube is harness-agnostic by design: <strong>another harness needs only an adapter.</strong> A runner image is a harness (the agent loop) plus a thin adapter that implements the runtime contract. The built-in runner is built the same way: Pydantic AI plus the CrewKube adapter. With a custom runner you can deploy an agent built with another library, or a coding agent with skills and file tools, and callers see the same API.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claude-agent-sdk</span>
@@ -1276,9 +1276,9 @@
 </span></code></pre></div>
 <p>You get the same pattern with the built-in runner, a small model, and an enum output schema. A dedicated decision runner pays off when a specialized model gives better calibrated confidence. Hosted decision models send the input outside your cluster.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
-<p>The runtime contract is the boundary between Crewkube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
-<h3 id="the-crewkube-proxy">The Crewkube proxy<a class="headerlink" href="#the-crewkube-proxy" title="Permanent link">&para;</a></h3>
-<p>Every agent Pod runs two containers: the runner and the <strong>Crewkube proxy</strong>, a sidecar that is the same for every runner. The proxy owns the agent's Service port; the runner listens on loopback only. <strong>The proxy is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
+<p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
+<h3 id="the-crewkube-proxy">The CrewKube proxy<a class="headerlink" href="#the-crewkube-proxy" title="Permanent link">&para;</a></h3>
+<p>Every agent Pod runs two containers: the runner and the <strong>CrewKube proxy</strong>, a sidecar that is the same for every runner. The proxy owns the agent's Service port; the runner listens on loopback only. <strong>The proxy is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
 <figure id="figure-7-5">
   <img alt="Agent Pod: the proxy is the infrastructure runtime, the runner the intelligence runtime" src="../../assets/diagrams/agent-pod.svg" />
 <br />
@@ -1288,7 +1288,7 @@
 <table>
 <thead>
 <tr>
-<th>Crewkube proxy</th>
+<th>CrewKube proxy</th>
 <th>Runner</th>
 </tr>
 </thead>
