@@ -246,6 +246,8 @@
       
         
       
+        
+      
     
     
     
@@ -505,6 +507,8 @@
       
         
       
+        
+      
     
     
     
@@ -592,14 +596,41 @@
   
   
     <li class="md-nav__item">
-      <a href="./concepts/interfaces-and-tools/" class="md-nav__link">
+      <a href="./concepts/interfaces/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Interfaces and tools
+  Interfaces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./concepts/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
 
     
   </span>
@@ -968,7 +999,11 @@
 </div>
 <h2 id="why-crewkube">Why Crewkube<a class="headerlink" href="#why-crewkube" title="Permanent link">&para;</a></h2>
 <p>Most agent frameworks are libraries or platforms of their own: the agent lives inside one process or a special runtime, and integrating, securing, and operating it is left to you. Crewkube makes each agent an ordinary Kubernetes service with a typed contract.</p>
-<p><img alt="An agentic microservice: ordinary callers use a typed HTTP/JSON interface; the agent runs as a Deployment and Service and uses models, tools, and peer agents" src="assets/diagrams/core-architecture.svg" /></p>
+<figure id="figure-1-1">
+  <img alt="An agentic microservice: ordinary callers use a typed HTTP/JSON interface; the agent runs as a Deployment and Service and uses models, tools, and peer agents" src="assets/diagrams/core-architecture.svg" />
+<br />
+<figcaption>Figure 1.1 · An agentic microservice</figcaption>
+</figure>
 <div class="grid cards">
 <ul>
 <li>

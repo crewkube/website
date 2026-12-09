@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 144" width="476" height="202" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Agent: an Agent resource with instructions, model, interfaces, tools, policy, and workload is reconciled by the operator into a Service and a Pod that runs the Crewkube proxy and the runner</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="10" y="20" width="108" height="84" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="64" y="43.5" text-anchor="middle" font-size="10" font-weight="bold">Agent</text>
+<text x="64" y="54" text-anchor="middle" font-size="7.5">instructions · model</text>
+<text x="64" y="64.5" text-anchor="middle" font-size="7.5">interfaces · tools</text>
+<text x="64" y="75" text-anchor="middle" font-size="7.5">policy · workload</text>
+<text x="64" y="85.5" text-anchor="middle" font-size="7.5">kind: Agent (YAML)</text>
+<path d="M118 62 L140 62 M135.6 64.4 L140 62 L135.6 59.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="142" y="46" width="62" height="32" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="173" y="59" text-anchor="middle" font-size="9" font-weight="bold">Operator</text>
+<text x="173" y="69" text-anchor="middle" font-size="7">reconciles</text>
+<path d="M204 62 L222 62 M217.6 64.4 L222 62 L217.6 59.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="224" y="8" width="106" height="110" rx="7" stroke="#64748b" fill="#64748b" fill-opacity=".04"/>
+<text x="232" y="21" font-size="8.5" font-weight="bold" fill="#64748b">KUBERNETES</text>
+<rect x="232" y="26" width="90" height="20" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="277" y="37.75" text-anchor="middle" font-size="8.5" font-weight="bold">Service</text>
+<rect x="232" y="54" width="90" height="20" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
+<text x="277" y="65.75" text-anchor="middle" font-size="8.5" font-weight="bold">Crewkube proxy</text>
+<rect x="232" y="82" width="90" height="20" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="277" y="93.75" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
+<path d="M277 46 L277 53 M274.6 48.6 L277 53 L279.4 48.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<path d="M277 74 L277 81 M274.6 76.6 L277 81 L279.4 76.6 M279.4 78.4 L277 74 L274.6 78.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="170" y="134" text-anchor="middle" font-size="8">Callers reach the Service; the operator stays out of the request path</text>
+</svg>

@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://crewkube.com/concepts/interfaces-and-tools/">
+        <link rel="canonical" href="https://crewkube.com/concepts/interfaces/">
       
       
       
@@ -20,7 +20,7 @@
         <link rel="prev" href="../agent/">
       
       
-        <link rel="next" href="../skills/">
+        <link rel="next" href="../tools/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>Interfaces and tools - Crewkube</title>
+        <title>Interfaces - Crewkube</title>
       
     
     
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Interfaces and tools
+              Interfaces
             
           </span>
         </div>
@@ -234,6 +234,8 @@
       
         
           
+        
+      
         
       
         
@@ -427,6 +429,8 @@
       
         
       
+        
+      
     
     
     
@@ -533,7 +537,7 @@
   <span class="md-ellipsis">
     
   
-  Interfaces and tools
+  Interfaces
 
     
   </span>
@@ -550,7 +554,7 @@
   <span class="md-ellipsis">
     
   
-  Interfaces and tools
+  Interfaces
 
     
   </span>
@@ -576,13 +580,41 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#interfaces" class="md-nav__link">
+  <a href="#interfaces-and-tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Interfaces
+        Interfaces and tools
       </span>
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#define-an-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Define an interface
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Define an interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#other-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other protocols
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -608,32 +640,37 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Tools
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Workflows
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -925,13 +962,41 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#interfaces" class="md-nav__link">
+  <a href="#interfaces-and-tools" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Interfaces
+        Interfaces and tools
       </span>
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#define-an-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Define an interface
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Define an interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#other-protocols" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other protocols
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -951,28 +1016,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Sessions
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Tools
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Workflows
       </span>
     </span>
   </a>
@@ -1039,6 +1082,8 @@
       
         
       
+        
+      
     
     
     
@@ -1067,9 +1112,53 @@
                   
 
 
-<h1 id="interfaces-and-tools">Interfaces and tools<a class="headerlink" href="#interfaces-and-tools" title="Permanent link">&para;</a></h1>
-<p>An <strong>interface</strong> is an operation an agent offers to callers. A <strong>tool</strong> is an operation the agent may use. Together they define everything an agent can receive and do.</p>
-<h2 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h2>
+<h1 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Permanent link">&para;</a></h1>
+<p>An <strong>interface</strong> is an operation an agent offers to callers: what the agent can be asked to do. It is the inbound side of an agent. The outbound side, what the agent may call, is its <a href="../tools/">tools</a>.</p>
+<figure id="figure-3-1">
+  <img alt="Callers such as microservices, flows, and peer agents reach an agent only through its named, versioned interfaces" src="../../assets/diagrams/interface-overview.svg" />
+<br />
+<figcaption>Figure 3.1 · Callers reach an agent only through its interfaces</figcaption>
+</figure>
+<h2 id="interfaces-and-tools">Interfaces and tools<a class="headerlink" href="#interfaces-and-tools" title="Permanent link">&para;</a></h2>
+<p>Interfaces and tools mirror each other, but they are different things with different owners:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Interface</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direction</td>
+<td>Inbound: what callers may ask this agent</td>
+<td>Outbound: what this agent may call</td>
+</tr>
+<tr>
+<td>Declared in</td>
+<td><code>spec.interfaces</code></td>
+<td><code>spec.tools</code></td>
+</tr>
+<tr>
+<td>Who decides to use it</td>
+<td>The caller</td>
+<td>The agent's model, at run time</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Name, version, input schema, output schema</td>
+<td>Name, description, and exactly one target</td>
+</tr>
+<tr>
+<td>Access is granted by</td>
+<td>This agent's <code>allowedCallers</code></td>
+<td>The destination; declaring a tool gives an address, not access</td>
+</tr>
+</tbody>
+</table>
+<p>A call from one agent to another is both: a tool of the caller that targets an interface of the callee.</p>
+<h2 id="define-an-interface">Define an interface<a class="headerlink" href="#define-an-interface" title="Permanent link">&para;</a></h2>
 <p>Each interface has a name, a version, input and output schemas, optional instructions for this operation, and a list of allowed callers. Callers address the name and the version:</p>
 <div class="language-http highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">POST /v1/interfaces/{name}/{version}</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">Content-Type: application/json</span>
@@ -1088,26 +1177,34 @@
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">      </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">severity</span><span class="p p-Indicator">]</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="nt">properties</span><span class="p">:</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enum</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">low</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">high</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">critical</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">allowedCallers</span><span class="p">:</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-api</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Schemas</strong> are JSON Schema 2020-12. Input is validated before the agent sees it, output before the caller does.</li>
 <li><strong>Versions are promises.</strong> An incompatible change to an existing version is refused, and the agent's status says why. Publish a new version, migrate callers, then remove the old one.</li>
+<li><strong>Callers.</strong> Only callers listed in <code>allowedCallers</code> get through. See <a href="../security/">Security</a>.</li>
 <li><strong>Discovery.</strong> Every agent serves <code>GET /v1/interfaces</code>, <code>GET /v1/interfaces/{name}/{version}</code>, and a generated OpenAPI document at <code>GET /v1/openapi.json</code>, so you can generate clients.</li>
-<li>
-<p><strong>Other protocols.</strong> Adapters for MCP and A2A (planned) expose the same interfaces with the same authorization.</p>
-<p><img alt="HTTP, MCP, and A2A clients share one canonical contract through the proxy" src="../../assets/diagrams/protocol-adapters.svg" /></p>
-</li>
-<li>
-<p><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help. When an agent is busy it answers <code>503</code> or <code>429</code> with <code>Retry-After</code> at once, instead of timing out.</p>
-</li>
+<li><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help. When an agent is busy it answers <code>503</code> or <code>429</code> with <code>Retry-After</code> at once, instead of timing out.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Structure, not truth</p>
 <p>A schema guarantees that a response has the expected structure. It does not guarantee that the content is correct. Measure correctness with evaluation datasets.</p>
 </div>
+<h3 id="other-protocols">Other protocols<a class="headerlink" href="#other-protocols" title="Permanent link">&para;</a></h3>
+<p>Adapters for MCP and A2A (planned) expose the same interfaces with the same authorization, so MCP and A2A clients can call an agent without a second contract.</p>
+<figure id="figure-3-2">
+  <img alt="HTTP, MCP, and A2A clients share one canonical contract through the Crewkube proxy" src="../../assets/diagrams/protocol-adapters.svg" />
+<br />
+<figcaption>Figure 3.2 · One contract, several protocols</figcaption>
+</figure>
 <h2 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h2>
 <p>Every call is a <strong>run</strong> with an ID, returned in the <code>Crewkube-Run-Id</code> header and visible in traces.</p>
-<p><img alt="Synchronous versus asynchronous invocation through the Crewkube proxy" src="../../assets/diagrams/invocation.svg" /></p>
+<figure id="figure-3-3">
+  <img alt="Synchronous and asynchronous invocation through the Crewkube proxy" src="../../assets/diagrams/invocation.svg" />
+<br />
+<figcaption>Figure 3.3 · Synchronous and asynchronous runs</figcaption>
+</figure>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Synchronous</label><label for="__tabbed_1_2">Asynchronous (v0.2)</label><label for="__tabbed_1_3">Events (v0.3)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -1122,7 +1219,10 @@
 <p>The agent answers <code>202 Accepted</code> with a run ID. Only the caller that started a run can read it. Read status and output with <code>GET /v1/runs/{id}</code> from any replica, and cancel with <code>POST /v1/runs/{id}:cancel</code>. Sending the same idempotency key again returns the same run.</p>
 </div>
 <div class="tabbed-block">
-<p><img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" /></p>
+<p><figure markdown="span" id="figure-3-4">
+  <img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" />
+  <figcaption>Figure 3.4 · Events start asynchronous runs</figcaption>
+</figure></p>
 <p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The event ID is the idempotency key, so a redelivered event does not start a second run. Crewkube has no message broker of its own.</p>
 </div>
 </div>
@@ -1133,8 +1233,11 @@
 <p class="admonition-title">Planned for v0.3</p>
 </div>
 <p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The Crewkube proxy keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
-<p><img alt="Sessions: the proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" /></p>
-<p><img alt="One session turn: load and lock, run, validate, append" src="../../assets/diagrams/session-sequence.svg" /></p>
+<figure id="figure-3-5">
+  <img alt="Sessions: the Crewkube proxy loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" />
+<br />
+<figcaption>Figure 3.5 · The proxy keeps the conversation</figcaption>
+</figure>
 <p>Enable sessions per interface:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">interfaces</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chat</span>
@@ -1149,6 +1252,11 @@
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="err">Crewkube-Session-Id: s-7f3a9c</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="err">If-Match: "4"</span>
 </span></code></pre></div>
+<figure id="figure-3-6">
+  <img alt="One session turn: check the owner, lock, load the history, run, validate, append, unlock" src="../../assets/diagrams/session-sequence.svg" />
+<br />
+<figcaption>Figure 3.6 · One session turn</figcaption>
+</figure>
 <ul>
 <li><strong>Your sessions only.</strong> A session belongs to the user in the user context (or to the calling service when there is no user). Another user with the same session ID gets <code>SessionNotFound</code>.</li>
 <li><strong>One turn at a time.</strong> A concurrent turn gets <code>SessionBusy</code>. <code>If-Match</code> with the expected turn count makes retries safe: a turn is never added twice.</li>
@@ -1158,41 +1266,6 @@
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
 </ul>
 <p>Sessions need a session store (Redis or PostgreSQL). Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
-<h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
-<p>Each tool has a description and exactly one target:</p>
-<table>
-<thead>
-<tr>
-<th>Target</th>
-<th>Resolves to</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>agent</code></td>
-<td>A peer agent's interface and version, at its stable Service address.</td>
-</tr>
-<tr>
-<td><code>service</code></td>
-<td>An ordinary Kubernetes Service operation: port, method, path, and contract.</td>
-</tr>
-<tr>
-<td><code>mcp</code></td>
-<td>One named tool on an existing MCP server.</td>
-</tr>
-<tr>
-<td><code>local</code></td>
-<td>A trusted handler packaged in the runner image (Python functions for the built-in runner).</td>
-</tr>
-</tbody>
-</table>
-<p>Each <code>mcp</code> target maps one agent tool to one MCP tool. The agent sees only the tools it was granted, not everything a server offers. Large data moves between agents as references to object storage, not inside the JSON.</p>
-<div class="admonition note">
-<p class="admonition-title">A tool gives an address, not access</p>
-<p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination's <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>
-</div>
-<h2 id="workflows">Workflows<a class="headerlink" href="#workflows" title="Permanent link">&para;</a></h2>
-<p>Tools describe what an agent <em>may</em> call; the agent decides at runtime. When steps <em>must</em> run in a fixed order, in parallel, or with approval, use a <a href="../flows/">Flow</a>, or have any workflow engine call agent interfaces like any other service.</p>
 
 
 
@@ -1249,13 +1322,13 @@
         
         
           
-          <a href="../skills/" class="md-footer__link md-footer__link--next" aria-label="Next: Skills">
+          <a href="../tools/" class="md-footer__link md-footer__link--next" aria-label="Next: Tools">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Skills
+                Tools
               </div>
             </div>
             <div class="md-footer__button md-icon">

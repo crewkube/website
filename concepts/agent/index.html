@@ -20,7 +20,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../interfaces-and-tools/">
+        <link rel="next" href="../interfaces/">
       
       
         
@@ -248,6 +248,8 @@
       
         
       
+        
+      
     
     
     
@@ -413,6 +415,8 @@
       
         
           
+        
+      
         
       
         
@@ -652,14 +656,41 @@
   
   
     <li class="md-nav__item">
-      <a href="../interfaces-and-tools/" class="md-nav__link">
+      <a href="../interfaces/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Interfaces and tools
+  Interfaces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
 
     
   </span>
@@ -1105,6 +1136,8 @@
       
         
       
+        
+      
     
     
     
@@ -1135,6 +1168,11 @@
 
 <h1 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
 <p>An <code>Agent</code> declares one executable agent. Applying it creates everything the agent needs to run and be called.</p>
+<figure id="figure-2-1">
+  <img alt="An Agent resource with instructions, model, interfaces, tools, policy, and workload is reconciled by the operator into a Service and a Pod that runs the Crewkube proxy and the runner" src="../../assets/diagrams/agent-overview.svg" />
+<br />
+<figcaption>Figure 2.1 · One Agent resource becomes one running, callable service</figcaption>
+</figure>
 <h2 id="spec-sections">Spec sections<a class="headerlink" href="#spec-sections" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1162,11 +1200,11 @@
 </tr>
 <tr>
 <td><code>interfaces</code></td>
-<td>Operations callers can invoke: name, version, input and output schemas, and allowed callers.</td>
+<td><a href="../interfaces/">Interfaces</a>: operations callers can invoke: name, version, input and output schemas, and allowed callers.</td>
 </tr>
 <tr>
 <td><code>tools</code></td>
-<td>Operations the agent may call. Each has a description and exactly one target.</td>
+<td><a href="../tools/">Tools</a>: operations the agent may call. Each has a description and exactly one target.</td>
 </tr>
 <tr>
 <td><code>policy</code></td>
@@ -1245,7 +1283,11 @@
 <li>an <strong>ingress NetworkPolicy</strong> that admits only the proxy, and an <strong>egress NetworkPolicy</strong>, where the network plugin enforces them</li>
 <li>a <strong>PodDisruptionBudget</strong> when the agent runs more than one replica</li>
 </ul>
-<p><img alt="What the operator generates for one Agent" src="../../assets/diagrams/generated-resources.svg" /></p>
+<figure id="figure-2-2">
+  <img alt="What the operator generates for one Agent" src="../../assets/diagrams/generated-resources.svg" />
+<br />
+<figcaption>Figure 2.2 · What the operator creates for one Agent</figcaption>
+</figure>
 <p>Deleting the Agent removes these objects. Services and Secrets the agent only references are left untouched.</p>
 <h2 id="lifecycle">Lifecycle<a class="headerlink" href="#lifecycle" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1255,7 +1297,11 @@
 <li><strong>Revisions.</strong> Each change creates an immutable revision: the configuration, image digests, model, skill contents, and tool versions. Every run records the revision that served it, for audit and regression analysis.</li>
 </ul>
 <h2 id="execution-modes">Execution modes<a class="headerlink" href="#execution-modes" title="Permanent link">&para;</a></h2>
-<p><img alt="Deployment mode keeps one Pod per agent; OnDemand runs Pods only while called" src="../../assets/diagrams/execution-modes.svg" /></p>
+<figure id="figure-2-3">
+  <img alt="Deployment mode keeps one Pod per agent; OnDemand runs Pods only while called" src="../../assets/diagrams/execution-modes.svg" />
+<br />
+<figcaption>Figure 2.3 · Execution modes: Deployment and OnDemand</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -1344,13 +1390,13 @@
         
         
           
-          <a href="../interfaces-and-tools/" class="md-footer__link md-footer__link--next" aria-label="Next: Interfaces and tools">
+          <a href="../interfaces/" class="md-footer__link md-footer__link--next" aria-label="Next: Interfaces">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Interfaces and tools
+                Interfaces
               </div>
             </div>
             <div class="md-footer__button md-icon">

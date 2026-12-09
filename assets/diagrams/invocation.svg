@@ -1,13 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 187" width="476" height="262" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Synchronous invocation: the caller waits for the result. Asynchronous invocation: the Crewkube proxy stores the run and answers at once, the runner executes, and the caller polls status or cancels</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
-<text x="12" y="15" font-size="11" font-weight="bold">Synchronous invocation</text>
-<rect x="12" y="27" width="73" height="29" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/><text x="48" y="45" font-size="10" text-anchor="middle">Caller</text>
-<rect x="255" y="27" width="73" height="29" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/><text x="291" y="45" font-size="10" text-anchor="middle">Agent</text>
-<path d="M85 34 H249 l-6 -4 m6 4 l-6 4 M255 50 H91 l6 -4 m-6 4 l6 4" stroke="#64748b" fill="none"/><text x="170" y="26" text-anchor="middle" font-size="9">Request</text><text x="170" y="63" text-anchor="middle" font-size="9">Wait for result</text>
-<line x1="12" y1="81" x2="328" y2="81" stroke="#888888" stroke-opacity=".3"/>
-<text x="12" y="100" font-size="11" font-weight="bold">Asynchronous invocation</text>
-<rect x="12" y="115" width="73" height="34" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/><text x="48.5" y="136" text-anchor="middle" font-size="10">Caller</text>
-<rect x="118" y="115" width="104" height="34" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/><text x="170" y="130" text-anchor="middle" font-size="10">Crewkube proxy</text><text x="170" y="142" text-anchor="middle" font-size="8.5">stores the run</text>
-<rect x="255" y="115" width="73" height="34" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/><text x="291.5" y="136" text-anchor="middle" font-size="10">Runner</text>
-<path d="M85 122 H113 l-5 -3 m5 3 l-5 3 M118 142 H90 l5 -3 m-5 3 l5 3 M222 132 H250 l-5 -3 m5 3 l-5 3" fill="none" stroke="#0d9488" stroke-width="1.3"/>
-<text x="170" y="164" text-anchor="middle" font-size="10">202 Accepted + run ID • Runner executes</text><text x="170" y="178" text-anchor="middle" font-size="10">Poll status • Cancel • Idempotency key</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 340 182" width="476" height="255" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Invocation: synchronously, the caller sends a request through the Crewkube proxy to the runner and waits for the typed output; asynchronously, the proxy stores the run and answers 202 Accepted with a run ID at once, the runner executes, and the caller polls status, cancels, or retries with an idempotency key</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="12" y="14" text-anchor="start" font-size="10" font-weight="bold">Synchronous</text>
+<rect x="12" y="22" width="73" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="48.5" y="39.25" text-anchor="middle" font-size="9.5" font-weight="bold">Caller</text>
+<rect x="255" y="22" width="73" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="291.5" y="39.25" text-anchor="middle" font-size="9.5" font-weight="bold">Runner</text>
+<rect x="12" y="104" width="73" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="48.5" y="123.25" text-anchor="middle" font-size="9.5" font-weight="bold">Caller</text>
+<rect x="255" y="104" width="73" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="291.5" y="123.25" text-anchor="middle" font-size="9.5" font-weight="bold">Runner</text>
+<rect x="118" y="22" width="104" height="30" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
+<text x="170" y="39.25" text-anchor="middle" font-size="9.5" font-weight="bold">Crewkube proxy</text>
+<rect x="118" y="104" width="104" height="34" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
+<text x="170" y="118" text-anchor="middle" font-size="9.5" font-weight="bold">Crewkube proxy</text>
+<text x="170" y="128.5" text-anchor="middle" font-size="7.5">stores the run</text>
+<path d="M85 31 L116 31 M111.6 33.4 L116 31 L111.6 28.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<path d="M116 44 L87 44 M91.4 41.6 L87 44 L91.4 46.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<path d="M222 37 L253 37 M248.6 39.4 L253 37 L248.6 34.6 M226.4 34.6 L222 37 L226.4 39.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="170" y="68" text-anchor="middle" font-size="8.5">The caller waits for the typed output</text>
+<line x1="12" y1="80" x2="328" y2="80" stroke="#8993a3" stroke-opacity=".4"/>
+<text x="12" y="96" text-anchor="start" font-size="10" font-weight="bold">Asynchronous</text>
+<path d="M85 114 L116 114 M111.6 116.4 L116 114 L111.6 111.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<path d="M116 128 L87 128 M91.4 125.6 L87 128 L91.4 130.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<path d="M222 121 L253 121 M248.6 123.4 L253 121 L248.6 118.6 M226.4 118.6 L222 121 L226.4 123.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
+<text x="170" y="154" text-anchor="middle" font-size="8.5">202 Accepted with a run ID · the runner executes</text>
+<text x="170" y="167" text-anchor="middle" font-size="8.5">Poll status · cancel · idempotency key</text>
 </svg>

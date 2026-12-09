@@ -19,7 +19,7 @@
         <loc>https://crewkube.com/concepts/flows/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/concepts/interfaces-and-tools/</loc>
+        <loc>https://crewkube.com/concepts/interfaces/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/concepts/runner/</loc>
@@ -29,6 +29,9 @@
       </url>
       <url>
         <loc>https://crewkube.com/concepts/skills/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/concepts/tools/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/datenschutz/</loc>

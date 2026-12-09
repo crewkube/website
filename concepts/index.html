@@ -248,6 +248,8 @@
       
         
       
+        
+      
     
     
     
@@ -427,6 +429,8 @@
       
         
       
+        
+      
     
     
     
@@ -517,14 +521,41 @@
   
   
     <li class="md-nav__item">
-      <a href="./interfaces-and-tools/" class="md-nav__link">
+      <a href="./interfaces/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Interfaces and tools
+  Interfaces
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
 
     
   </span>
@@ -877,6 +908,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reading-the-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reading the diagrams
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -937,6 +979,8 @@
       
         
       
+        
+      
     
     
     
@@ -967,13 +1011,31 @@
 
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
 <p>Crewkube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
-<p><img alt="Crewkube architecture: callers invoke agents directly; each agent Pod runs a Crewkube proxy and a runner; agents reach models, tools, and optional state through the proxy; the control plane stays out of the request path" src="../assets/diagrams/architecture.svg" /></p>
+<figure id="figure-1-1">
+  <img alt="An agentic microservice: ordinary callers use a typed HTTP/JSON interface; the agent runs as a Deployment and Service and uses models, tools, and peer agents" src="../assets/diagrams/core-architecture.svg" />
+<br />
+<figcaption>Figure 1.1 · An agentic microservice</figcaption>
+</figure>
+<p>Inside the cluster, it looks like this:</p>
+<figure id="figure-1-2">
+  <img alt="Crewkube architecture: callers invoke agents directly; each agent Pod runs a Crewkube proxy and a runner; agents reach models, tools, and optional state through the proxy; the control plane stays out of the request path" src="../assets/diagrams/architecture.svg" />
+<br />
+<figcaption>Figure 1.2 · Crewkube architecture: execution plane and control plane</figcaption>
+</figure>
 <p>The <strong>operator</strong> watches Crewkube resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down. In every agent Pod, the <strong>Crewkube proxy</strong> receives the calls and enforces policy, and the <strong>runner</strong> does the reasoning.</p>
 <h2 id="start-small">Start small<a class="headerlink" href="#start-small" title="Permanent link">&para;</a></h2>
 <p>You can deploy and call one agent without installing a database, message broker, workflow engine, or gateway. Everything else is optional and comes in levels; a lower level never requires a higher one.</p>
-<p><img alt="Capability levels: core, distributed applications, optional integrations" src="../assets/diagrams/capability-levels.svg" /></p>
+<figure id="figure-1-3">
+  <img alt="Capability levels: core, distributed applications, optional integrations" src="../assets/diagrams/capability-levels.svg" />
+<br />
+<figcaption>Figure 1.3 · Capability levels</figcaption>
+</figure>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
-<p><img alt="Resource model: the Agent with embedded configuration, Skill, Flow, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" /></p>
+<figure id="figure-1-4">
+  <img alt="Resource model: the Agent with embedded configuration, Skill, Flow, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" />
+<br />
+<figcaption>Figure 1.4 · Resource model</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -999,11 +1061,11 @@
 <td>Optional grouping of agents with aggregate status.</td>
 </tr>
 <tr>
-<td><a href="interfaces-and-tools/">Interface</a></td>
+<td><a href="interfaces/">Interface</a></td>
 <td>A named, versioned operation an agent offers to callers.</td>
 </tr>
 <tr>
-<td><a href="interfaces-and-tools/#tools">Tool</a></td>
+<td><a href="tools/">Tool</a></td>
 <td>An operation an agent may use, bound to one target: a peer agent, an HTTP service, an MCP tool, or a local handler.</td>
 </tr>
 <tr>
@@ -1019,11 +1081,11 @@
 <td>A sidecar in every agent Pod that enforces authorization, schemas, and budgets and holds the credentials, independent of the runner.</td>
 </tr>
 <tr>
-<td><a href="interfaces-and-tools/#runs">Run</a></td>
+<td><a href="interfaces/#runs">Run</a></td>
 <td>One execution of an interface, with an ID and a revision: synchronous, asynchronous, or triggered by an event.</td>
 </tr>
 <tr>
-<td><a href="interfaces-and-tools/#sessions">Session</a></td>
+<td><a href="interfaces/#sessions">Session</a></td>
 <td>A conversation with an agent. The proxy keeps each user's history in a session store; the runner stays stateless.</td>
 </tr>
 </tbody>
@@ -1032,7 +1094,11 @@
 <p>Tools describe what an agent <em>may</em> call. When steps <em>must</em> happen in a fixed order, in parallel, or with approval, define a <a href="flows/">Flow</a>. Crewkube runs it with a simple built-in engine, or hands it to Argo Workflows.</p>
 <h2 id="agent-engineering">Agent engineering<a class="headerlink" href="#agent-engineering" title="Permanent link">&para;</a></h2>
 <p>Crewkube supports the whole lifecycle of an agent, not only running it: define it in YAML, validate schemas and capabilities, evaluate it against test cases, deploy it through GitOps, observe it, and improve it.</p>
-<p><img alt="Agent engineering lifecycle: define, validate, evaluate, deploy, observe, improve" src="../assets/diagrams/engineering-lifecycle.svg" /></p>
+<figure id="figure-1-5">
+  <img alt="Agent engineering lifecycle: define, validate, evaluate, deploy, observe, improve" src="../assets/diagrams/engineering-lifecycle.svg" />
+<br />
+<figcaption>Figure 1.5 · Agent engineering lifecycle</figcaption>
+</figure>
 <h2 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
 <p><em>Simple by default. Scalable by design. Secure by construction. Extensible by contract. Kubernetes-native by choice.</em></p>
 <ol>
@@ -1043,12 +1109,22 @@
 <li><strong>Enforced outside the agent.</strong> Authorization, budgets, and credentials live in the Crewkube proxy, never in runner code.</li>
 <li>
 <p><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</p>
-<p><img alt="The operator configures through the Kubernetes API; callers and agents talk directly" src="../assets/diagrams/operator-out-of-path.svg" /></p>
+<p><figure markdown="span" id="figure-1-6">
+  <img alt="The operator configures through the Kubernetes API; callers and agents talk directly" src="../assets/diagrams/operator-out-of-path.svg" />
+  <figcaption>Figure 1.6 · The operator stays out of the request path</figcaption>
+</figure></p>
 </li>
 <li>
 <p><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, and service meshes stay what the cluster already runs.</p>
 </li>
 </ol>
+<h2 id="reading-the-diagrams">Reading the diagrams<a class="headerlink" href="#reading-the-diagrams" title="Permanent link">&para;</a></h2>
+<p>Every diagram uses the same colours and line styles. Each has a figure number, so you can refer to it, for example "Figure 3.1", and link to it with <code>#figure-3-1</code>.</p>
+<figure id="figure-1-7">
+  <img alt="Diagram legend: slate for callers, external systems, and Kubernetes objects; blue for agents, runners, and Crewkube resources; teal for the Crewkube proxy and interfaces; violet for models, tools, and state; amber for events, approvals, and highlights; red for blocked; dashed for optional or planned" src="../assets/diagrams/diagram-legend.svg" />
+<br />
+<figcaption>Figure 1.7 · Diagram legend</figcaption>
+</figure>
 
 
 
