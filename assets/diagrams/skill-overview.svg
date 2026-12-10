@@ -1,15 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 340 112" width="476" height="157" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Skills: the skill folder with SKILL.md and reference files goes into a ConfigMap and is published as a Skill; an Agent names the skill, and its runner gets the files read-only, sees each skill name and description, and loads the full skill when a task needs it</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
-<rect x="10" y="10" width="96" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
-<text x="58" y="24" text-anchor="middle" font-size="9" font-weight="bold">Skill folder</text>
-<text x="58" y="34" text-anchor="middle" font-size="7">SKILL.md · references</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 340 132" width="476" height="185" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Skills: a Skill holds its description, instructions, and files inline, or pins an OCI artifact by digest; an Agent names the skill and is checked against its required tools and scripts; the runner gets the skill read-only, sees each skill name and description, and loads the full skill when a task needs it</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="10" y="10" width="96" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1" stroke-dasharray="4 3"/>
+<text x="58" y="24" text-anchor="middle" font-size="9" font-weight="bold">OCI artifact</text>
+<text x="58" y="34" text-anchor="middle" font-size="7">pinned by digest · v0.2</text>
 <path d="M106 27 L120 27 M115.6 29.4 L120 27 L115.6 24.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
-<rect x="122" y="10" width="96" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
-<text x="170" y="24" text-anchor="middle" font-size="9" font-weight="bold">ConfigMap</text>
-<text x="170" y="34" text-anchor="middle" font-size="7">holds the files</text>
-<path d="M218 27 L232 27 M227.6 29.4 L232 27 L227.6 24.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
-<rect x="234" y="10" width="96" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
-<text x="282" y="24" text-anchor="middle" font-size="9" font-weight="bold">Skill</text>
-<text x="282" y="34" text-anchor="middle" font-size="7">checked by CrewKube</text>
+<rect x="122" y="10" width="208" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="226" y="24" text-anchor="middle" font-size="9" font-weight="bold">Skill</text>
+<text x="226" y="34" text-anchor="middle" font-size="7">inline: description · instructions · files</text>
 <path d="M282 44 L282 70 M279.6 65.6 L282 70 L284.4 65.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
 <text x="286" y="60" text-anchor="start" font-size="7">by name</text>
 <rect x="234" y="72" width="96" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
@@ -20,4 +16,5 @@
 <rect x="10" y="72" width="184" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
 <text x="102" y="86" text-anchor="middle" font-size="9" font-weight="bold">Runner</text>
 <text x="102" y="96" text-anchor="middle" font-size="7">sees names and descriptions · loads a skill on demand</text>
+<text x="170" y="124" text-anchor="middle" font-size="8">Checked on apply: format · size · required tools · scripts</text>
 </svg>

@@ -642,6 +642,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Define a skill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#larger-or-shared-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Larger or shared skills
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -656,10 +673,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-built-in-runner-loads" class="md-nav__link">
+  <a href="#checked-before-it-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the built-in runner loads
+        Checked before it runs
       </span>
     </span>
   </a>
@@ -953,6 +970,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Define a skill">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#larger-or-shared-skills" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Larger or shared skills
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -967,10 +1001,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-built-in-runner-loads" class="md-nav__link">
+  <a href="#checked-before-it-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the built-in runner loads
+        Checked before it runs
       </span>
     </span>
   </a>
@@ -1079,41 +1113,101 @@
 
 
 <h1 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h1>
-<p>A <strong>skill</strong> is a folder with a <code>SKILL.md</code> (name, description, instructions) and optional reference files, in the open <a href="https://agentskills.io/specification">Agent Skills format</a>. An agent sees only each skill's name and description, and loads the full instructions when a task needs them. That keeps the context small.</p>
+<p>A <strong>skill</strong> is know-how an agent loads when a task needs it: a description, instructions, and optional reference files. An agent sees only each skill's name and description, and loads the full instructions on demand. That keeps the context small. Skills describe the task, not the harness, so the same skill works with every runner.</p>
 <figure id="figure-5-1">
-  <img alt="The skill folder goes into a ConfigMap and is published as a Skill; an Agent names the skill, and its runner gets the files read-only and loads a skill when a task needs it" src="../../assets/diagrams/skill-overview.svg" />
+  <img alt="A Skill holds its content inline or pins an OCI artifact; CrewKube validates it and checks it against every Agent that uses it; the runner gets it read-only and loads it on demand" src="../../assets/diagrams/skill-overview.svg" />
 <br />
-<figcaption>Figure 5.1 · From a skill folder to a runner that loads it on demand</figcaption>
+<figcaption>Figure 5.1 · A Skill is validated once and checked against every Agent that uses it</figcaption>
 </figure>
-<p>Skills describe the task, not the harness, so the same skill works with every runner.</p>
 <h2 id="define-a-skill">Define a skill<a class="headerlink" href="#define-a-skill" title="Permanent link">&para;</a></h2>
-<p>Put the skill's files in a ConfigMap, then publish it as a <code>Skill</code>:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>incident-triage-skill<span class="w"> </span>--from-file<span class="o">=</span>skills/incident-triage/
+<p>A <code>Skill</code> holds the skill itself. One file, <code>kubectl apply</code>, done:</p>
+<div class="language-yaml highlight"><span class="filename">incident-triage.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Skill</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-triage</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Triage an incident. Use when an alert or incident ID is given.</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">instructions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="no">1. Get a log summary with summarizeLogs.</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="no">2. Rate the severity with the scale in severity-scale.md.</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="no">3. Recommend the next step.</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="nt">files</span><span class="p">:</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">severity-scale.md</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="no">critical: customer-facing outage or data loss</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="no">high: degraded service, no workaround</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">      </span><span class="no">low: everything else</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">requires</span><span class="p">:</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">tools</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">summarizeLogs</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># every Agent that uses this skill must declare it</span>
 </span></code></pre></div>
-<div class="language-yaml highlight"><span class="filename">incident-triage-skill.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Skill</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-triage</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">configMap</span><span class="p">:</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-triage-skill</span>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>What the skill is for and when to use it. This is all the model sees until it loads the skill, so make it specific.</td>
+</tr>
+<tr>
+<td><code>instructions</code></td>
+<td>The steps the agent follows once it loads the skill.</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Optional reference files, by name. Text only.</td>
+</tr>
+<tr>
+<td><code>requires.tools</code></td>
+<td>Tools the skill relies on. An agent that uses the skill must declare them.</td>
+</tr>
+</tbody>
+</table>
+<p>The fields follow the open <a href="https://agentskills.io/specification">Agent Skills format</a>: <code>description</code> and <code>instructions</code> are the frontmatter and body of a <code>SKILL.md</code>, and <code>files</code> are its reference files. You can turn a skill folder into a Skill and back without losing anything.</p>
+<p>See what is available:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>kubectl<span class="w"> </span>get<span class="w"> </span>skills
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NAME              DESCRIPTION                                  SOURCE   USED BY   READY</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">incident-triage   Triage an incident. Use when an alert or …   inline   2         True</span>
 </span></code></pre></div>
-<p>CrewKube checks the <code>SKILL.md</code> and shows the result:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>skills
+<h3 id="larger-or-shared-skills">Larger or shared skills<a class="headerlink" href="#larger-or-shared-skills" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.2</p>
+</div>
+<p>An inline skill is limited to 256 KiB, because Kubernetes objects must stay small. Package a larger skill, or one with binary files or scripts, as an OCI artifact and pin it by digest:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">source</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">oci</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/acme/skills/incident-triage@sha256:4f2a…</span>
 </span></code></pre></div>
+<p>CrewKube reads the <code>SKILL.md</code> from the artifact and shows its description like any other skill. A digest, not a tag, is required, so a skill changes only when you change the Skill.</p>
 <h2 id="use-it-in-an-agent">Use it in an agent<a class="headerlink" href="#use-it-in-an-agent" title="Permanent link">&para;</a></h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">skills</span><span class="p">:</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-triage</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">tools</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">summarizeLogs</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="c1"># …</span>
 </span></code></pre></div>
-<p>The skill is mounted read-only into the agent's Pod. Several agents can use the same skill, and changing it rolls out only the agents that use it.</p>
-<h2 id="what-the-built-in-runner-loads">What the built-in runner loads<a class="headerlink" href="#what-the-built-in-runner-loads" title="Permanent link">&para;</a></h2>
-<p>The built-in runner loads a skill's instructions and reference files. It does not run scripts, because it has no code execution; the agent's status says so when a skill contains them. Runners with code execution can run skill scripts.</p>
-<p>A skill never grants access by itself: an agent can only use the tools it declares.</p>
+<p>Several agents can use the same skill. Changing it rolls out exactly the agents that use it, and every run records which version of the skill served it.</p>
+<h2 id="checked-before-it-runs">Checked before it runs<a class="headerlink" href="#checked-before-it-runs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Required tools.</strong> If an agent uses a skill without declaring a tool the skill requires, the agent is not rolled out, and its status names the skill and the missing tool.</li>
+<li>
+<p><strong>Scripts.</strong> The built-in runner has no code execution, so it cannot run skill scripts. An agent on the built-in runner that uses a skill with scripts is not rolled out unless you accept loading only the instructions and files:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">skills</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">release-checklist</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">ignoreScripts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<p>Runners with code execution can run skill scripts.</p>
+</li>
+<li>
+<p><strong>Format and size.</strong> An invalid skill is not ready, and the agents that use it say why.</p>
+</li>
+</ul>
+<p>A skill never grants access by itself: an agent can only use the tools it declares. Skills are mounted read-only into the agent's Pod.</p>
 <h2 id="coming-later">Coming later<a class="headerlink" href="#coming-later" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Skills as OCI artifacts, pinned by digest, for explicit and immutable updates.</li>
 <li>A shared skill catalog that agents in other namespaces can use.</li>
 </ul>
 
