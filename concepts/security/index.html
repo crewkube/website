@@ -20,7 +20,7 @@
         <link rel="prev" href="../runner/">
       
       
-        <link rel="next" href="../../reference/">
+        <link rel="next" href="../policies/">
       
       
         
@@ -250,6 +250,8 @@
       
         
       
+        
+      
     
     
     
@@ -415,6 +417,8 @@
       
         
           
+        
+      
         
       
         
@@ -789,6 +793,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Policies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1094,6 +1125,8 @@
       
         
       
+        
+      
     
     
     
@@ -1188,7 +1221,7 @@
 </tr>
 <tr>
 <td>Native tools</td>
-<td>The built-in runner has no file or shell tools. For custom runners that have them, they are denied unless listed in <code>policy.nativeTools</code>.</td>
+<td>The built-in runner has no file or shell tools. For custom runners that have them, they are denied unless listed in <code>limits.nativeTools</code>.</td>
 </tr>
 <tr>
 <td>Pod hardening</td>
@@ -1197,6 +1230,10 @@
 <tr>
 <td>Prompt injection</td>
 <td>Tool and peer outputs are treated as untrusted input. Destination authorization and budgets limit what an injected instruction can reach.</td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td>Input and output checks in the proxy: built-in patterns, rules on typed data, and guard agents (planned). See <a href="../interfaces/#guardrails">Guardrails</a>.</td>
 </tr>
 <tr>
 <td>Audit</td>
@@ -1352,13 +1389,13 @@
         
         
           
-          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Reference">
+          <a href="../policies/" class="md-footer__link md-footer__link--next" aria-label="Next: Policies">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Reference
+                Policies
               </div>
             </div>
             <div class="md-footer__button md-icon">

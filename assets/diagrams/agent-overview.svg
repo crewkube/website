@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 144" width="476" height="202" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Agent: an Agent resource with instructions, model, interfaces, tools, policy, and workload is reconciled by the operator into a Service and a Pod that runs the CrewKube proxy and the runner</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 144" width="476" height="202" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Agent: an Agent resource with instructions, model, interfaces, tools, limits, and workload is reconciled by the operator into a Service and a Pod that runs the CrewKube proxy and the runner</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <rect x="10" y="20" width="108" height="84" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
 <text x="64" y="43.5" text-anchor="middle" font-size="10" font-weight="bold">Agent</text>
 <text x="64" y="54" text-anchor="middle" font-size="7.5">instructions · model</text>
 <text x="64" y="64.5" text-anchor="middle" font-size="7.5">interfaces · tools</text>
-<text x="64" y="75" text-anchor="middle" font-size="7.5">policy · workload</text>
+<text x="64" y="75" text-anchor="middle" font-size="7.5">limits · workload</text>
 <text x="64" y="85.5" text-anchor="middle" font-size="7.5">kind: Agent (YAML)</text>
 <path d="M118 62 L140 62 M135.6 64.4 L140 62 L135.6 59.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
 <rect x="142" y="46" width="62" height="32" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
