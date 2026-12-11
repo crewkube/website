@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -1438,7 +1438,7 @@
 </table>
 <p>Introduce a new rule as <code>Soft</code>, check the policy's status for violations, then switch it to <code>Hard</code>. Required guardrails and caps on the budgets callers send always apply, whichever mode the other rules use.</p>
 <h2 id="when-a-policy-changes">When a policy changes<a class="headerlink" href="#when-a-policy-changes" title="Permanent link">&para;</a></h2>
-<p>Policy changes take effect without restarting anything. Every replica of every matching agent picks up the change, usually within a minute or two; requests already running finish under the old rules. Each run records which policies applied to it.</p>
+<p>Policy changes take effect without restarting anything. Every replica of every matching agent picks up the change within the kubelet's sync period (one minute by default) plus a few seconds; requests already running finish under the old rules. To stop an agent at once, scale it to zero. Each run records which policies applied to it.</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>kubectl<span class="w"> </span>get<span class="w"> </span>agentpolicies
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NAME         AGENTS   VIOLATIONS   READY</span>

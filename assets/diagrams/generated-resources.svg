@@ -24,7 +24,7 @@
 <text x="18" y="169" font-size="8.5" font-weight="bold" fill="#397ac6">POD (from the Deployment)</text>
 <rect x="22" y="174" width="140" height="36" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
 <text x="92" y="189" text-anchor="middle" font-size="10" font-weight="bold">Gate</text>
-<text x="92" y="200" text-anchor="middle" font-size="8">Service port 8080</text>
+<text x="92" y="200" text-anchor="middle" font-size="8">Service port 80 → 8080</text>
 <rect x="178" y="174" width="140" height="36" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
 <text x="248" y="189" text-anchor="middle" font-size="10" font-weight="bold">Runner</text>
 <text x="248" y="200" text-anchor="middle" font-size="8">127.0.0.1:8081 · loopback only</text>

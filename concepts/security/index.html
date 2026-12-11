@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -1215,7 +1215,7 @@
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). NetworkPolicy cannot name external hosts such as a hosted model API, so agents that use one need the egress gateway to keep their runner off the internet.</td>
+<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). NetworkPolicy cannot name external hosts such as a hosted model API, so an agent that calls one must opt in with <code>workload.allowInternetEgress: true</code>, which opens HTTPS for the whole Pod, runner included. To keep the runner off the internet, point <code>model.endpoint</code> at an in-cluster model gateway or egress proxy; then no opt-in is needed.</td>
 </tr>
 </tbody>
 </table>
@@ -1230,11 +1230,11 @@
 <tbody>
 <tr>
 <td>Workload identity</td>
-<td>Each agent gets its own ServiceAccount. The default token is not automounted.</td>
+<td>Each agent gets its own ServiceAccount. The default token is not automounted. The gate gets short-lived tokens for its calls and, for asynchronous runs, access to its own namespace's run records only, never to Secrets.</td>
 </tr>
 <tr>
 <td>Caller authorization</td>
-<td>Callers send a ServiceAccount token issued for the target agent. The destination verifies it and checks the caller against the interface's <code>allowedCallers</code>. Unlisted callers are rejected.</td>
+<td>Callers send a ServiceAccount token issued for the agent's namespace (audience <code>crewkube.com/&lt;namespace&gt;</code>), one token for every agent there. The destination verifies it and checks the caller against the interface's <code>allowedCallers</code>. Unlisted callers are rejected.</td>
 </tr>
 <tr>
 <td>Revocation</td>
@@ -1242,11 +1242,11 @@
 </tr>
 <tr>
 <td>End-user identity</td>
-<td>A call can carry a <code>userContext</code> with the end user's username. It is accepted only from callers allowed to assert users, passed unchanged to tools and peer agents, and kept out of the prompt. Verified OIDC user tokens follow in v0.3.</td>
+<td>A call can carry a user context with the end user's username (<code>Crewkube-User</code> header). It is accepted only from callers allowed to assert users, passed unchanged to tools and peer agents, and kept out of the prompt. Verified OIDC user tokens follow in v0.3.</td>
 </tr>
 <tr>
 <td>Budgets</td>
-<td>Limits on duration, delegation depth, agent calls, tool calls, model calls, and tokens apply to the whole call tree: each child call gets a share carved out of its caller's remaining budget, so cascading calls cannot multiply it.</td>
+<td>Limits on duration, delegation depth, agent calls, tool calls, model calls, and tokens apply to the whole call tree: each child call gets a share (by default an equal share of what is left) carved out of its caller's remaining budget, so cascading calls cannot multiply it.</td>
 </tr>
 <tr>
 <td>Request isolation</td>
@@ -1274,7 +1274,7 @@
 </tr>
 <tr>
 <td>Secret references</td>
-<td>An agent can mount only Secrets that the person creating it could read; creating an Agent is never a way around Secret permissions.</td>
+<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names it (or is <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating an Agent is never a way around Secret permissions.</td>
 </tr>
 <tr>
 <td>SSRF</td>
@@ -1286,7 +1286,7 @@
 </tr>
 <tr>
 <td>Memory</td>
-<td>Long-term memory is kept per user or per calling service. The gate picks the partition, never the model, so an agent cannot read another user's records. Every save is checked by guardrails; records expire and can be deleted.</td>
+<td>Long-term memory is kept per user or per calling service; memory per calling service is not available in runs on behalf of a user. The gate picks the partition, never the model, so an agent cannot read another user's records. Every save is checked by guardrails; records expire and can be deleted.</td>
 </tr>
 <tr>
 <td>Delegation</td>
@@ -1294,7 +1294,7 @@
 </tr>
 <tr>
 <td>Tenants</td>
-<td>One namespace per tenant, no references across namespaces, quotas per namespace.</td>
+<td>One namespace per tenant, no references across namespaces, quotas per namespace. Session, memory, and run stores are partitioned per namespace, each with its own credentials.</td>
 </tr>
 <tr>
 <td>Secrets and telemetry</td>
@@ -1354,10 +1354,12 @@
 <p>Only <code>triage</code>, workloads running as <code>ops-cron</code>, and the <code>incident-report</code> flow can call <code>summarize</code>. Every other caller is rejected.</p>
 <h2 id="user-context">User context<a class="headerlink" href="#user-context" title="Permanent link">&para;</a></h2>
 <p>Applications often call an agent on behalf of many users. The caller passes the user along, so the agent's tools can return only that user's data:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"orderId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORD-2031"</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"userContext"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alice"</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+<div class="language-http highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="err">POST /v1/interfaces/answer/v1</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="err">Authorization: Bearer &lt;shop-api token&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="err">Crewkube-User: alice</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="err">Content-Type: application/json</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="err">{"orderId": "ORD-2031"}</span>
 </span></code></pre></div>
 <p>A username alone could be claimed by anyone, so the agent accepts it only from callers you mark with <code>assertsUser</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">interfaces</span><span class="p">:</span>

@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -1148,6 +1148,21 @@
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">          </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/mcp</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">        </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">normalize-severity</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lookupOrder</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Look up an order by its ID.</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nt">target</span><span class="p">:</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">      </span><span class="nt">service</span><span class="p">:</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="nt">serviceRef</span><span class="p">:</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">orders</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">          </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">POST</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/v1/orders/lookup</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="nt">inputSchema</span><span class="p">:</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">object</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">          </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">orderId</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">          </span><span class="nt">properties</span><span class="p">:</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">            </span><span class="nt">orderId</span><span class="p">:</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">              </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1163,7 +1178,7 @@
 </tr>
 <tr>
 <td><code>service</code></td>
-<td>An ordinary Kubernetes Service operation: port, method, path, and contract.</td>
+<td>One HTTP operation of an ordinary Kubernetes Service: <code>serviceRef</code> (name, port), <code>method</code>, <code>path</code>, an <code>inputSchema</code> for the arguments (sent as the JSON body), and an optional <code>outputSchema</code>.</td>
 </tr>
 <tr>
 <td><code>mcp</code></td>
@@ -1179,14 +1194,14 @@
 <li><strong>One MCP tool per tool.</strong> Each <code>mcp</code> target maps one agent tool to one MCP tool. The agent sees only the tools it was granted, not everything a server offers.</li>
 <li><strong>Your description, not the server's.</strong> The model sees the description from the Agent, so an MCP server cannot inject instructions through its tool descriptions. A tool may also declare its <code>inputSchema</code>; calls are then refused while the server's schema differs.</li>
 <li><strong>Checked on apply.</strong> Duplicate or undeclared targets, and peer interface versions that do not exist, are refused, and the Agent's status says why.</li>
-<li><strong>Large data</strong> moves between agents as references to object storage, not inside the JSON.</li>
+<li><strong>Large data</strong> moves between agents as references to object storage, not inside the JSON (v0.4).</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">A tool gives an address, not access</p>
 <p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination, for a peer agent by its <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>
 </div>
 <h2 id="how-a-tool-call-works">How a tool call works<a class="headerlink" href="#how-a-tool-call-works" title="Permanent link">&para;</a></h2>
-<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity and the user context, counts the call against the budget, records it in the run, and forwards it. The runner never holds a credential and needs no MCP client.</p>
+<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity (a token that only this target accepts) and the user context, counts the call against the budget, records it in the run, and forwards it. A service that verifies the token knows which agent is calling and can trust the user context; a service that does not verify it must ignore the user context. The runner never holds a credential and needs no MCP client.</p>
 <figure id="figure-4-2">
   <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the gate" src="../../assets/diagrams/tool-adapter.svg" />
 <br />

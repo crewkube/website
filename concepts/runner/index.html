@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -696,15 +696,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#runner_1" class="md-nav__link">
+  <a href="#what-a-runner-does" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Runner
+        What a runner does
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Runner">
+    <nav class="md-nav" aria-label="What a runner does">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1074,15 +1074,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#runner_1" class="md-nav__link">
+  <a href="#what-a-runner-does" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Runner
+        What a runner does
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Runner">
+    <nav class="md-nav" aria-label="What a runner does">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1279,7 +1279,7 @@
 
 
 <h1 id="runner">Runner<a class="headerlink" href="#runner" title="Permanent link">&para;</a></h1>
-<h2 id="runner_1">Runner<a class="headerlink" href="#runner_1" title="Permanent link">&para;</a></h2>
+<h2 id="what-a-runner-does">What a runner does<a class="headerlink" href="#what-a-runner-does" title="Permanent link">&para;</a></h2>
 <p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube gate, and the runtime contract is the boundary between them.</p>
 <figure id="figure-7-1">
   <img alt="Every agent Pod runs the gate, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
@@ -1295,7 +1295,7 @@
 <h3 id="built-in-runner">Built-in runner<a class="headerlink" href="#built-in-runner" title="Permanent link">&para;</a></h3>
 <p>By default, every agent uses the built-in CrewKube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
 <ul>
-<li><strong>LLM-agnostic.</strong> Anthropic, OpenAI, Gemini, Bedrock, and OpenAI-compatible endpoints such as local models or gateways. Switching models changes the <code>model</code> field, not your callers.</li>
+<li><strong>LLM-agnostic.</strong> Anthropic, OpenAI, Gemini, Bedrock, and OpenAI-compatible endpoints such as local models or gateways. Switching models changes the <code>model</code> field, not your callers; re-run your evaluation, because quality changes with the model.</li>
 <li><strong>Typed.</strong> Output is validated against the interface's output schema before it is returned. The schema guarantees structure, not correctness.</li>
 <li><strong>Stateless.</strong> Each request runs independently, so replicas scale freely behind one Service.</li>
 <li><strong>No code needed.</strong> The built-in runner is generic: it builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>

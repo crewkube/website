@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -1282,7 +1282,7 @@
 </tr>
 <tr>
 <td><code>workload</code></td>
-<td>Execution mode, replicas or autoscaling, and compute resources.</td>
+<td>Execution mode, replicas or autoscaling, compute resources, and <code>allowInternetEgress</code>, which a model hosted outside the cluster needs (<a href="../security/">Security</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -1328,7 +1328,7 @@
 </table>
 <p>In short, the runner shapes the loop inside one agent, tools connect agents dynamically, and Flows connect them in a fixed order. Runner-specific loop options go into <code>runner.config</code>.</p>
 <h2 id="the-smallest-agent">The smallest agent<a class="headerlink" href="#the-smallest-agent" title="Permanent link">&para;</a></h2>
-<p>Only instructions, a model, and who may call are required:</p>
+<p>Only instructions, a model, and who may call are required. A model hosted outside the cluster also needs the agent to allow internet egress:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -1343,8 +1343,10 @@
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">      </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api-key</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">callers</span><span class="p">:</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-api</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">workload</span><span class="p">:</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">allowInternetEgress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># the model is hosted outside the cluster</span>
 </span></code></pre></div>
-<p>Without <code>interfaces</code>, the agent gets a default interface <code>ask</code> version <code>v1</code>: a prompt in, text out, at <code>POST /v1/interfaces/ask/v1</code>. Runner, resources, health checks, deadline, and concurrency have defaults. Nothing is open by default: without callers, no one can call the agent.</p>
+<p>Without <code>interfaces</code>, the agent gets a default interface <code>ask</code> version <code>v1</code>: a prompt in, text out, at <code>POST /v1/interfaces/ask/v1</code>, callable by <code>callers</code>. Once you declare <code>interfaces</code>, list callers on each interface instead. Runner, resources, health checks, deadline, and concurrency have defaults. Nothing is open by default: without callers, no one can call the agent.</p>
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
 <p>For each Agent, the operator creates and owns:</p>
 <ul>
@@ -1352,7 +1354,7 @@
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>a <strong>ConfigMap</strong> holding the effective configuration</li>
-<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong>, where the network plugin enforces them</li>
+<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong> that allows in-cluster destinations only, plus HTTPS to the internet if the agent sets <code>allowInternetEgress</code>, where the network plugin enforces them</li>
 <li>a <strong>PodDisruptionBudget</strong> when the agent runs more than one replica</li>
 </ul>
 <figure id="figure-2-2">
@@ -1391,7 +1393,7 @@
 <td>Agents called rarely. Scales to zero through KEDA or Knative; the first call waits for a cold start.</td>
 </tr>
 <tr>
-<td><code>Job</code> (later)</td>
+<td><code>Job</code> (v0.4)</td>
 <td>Batch and isolated work: each asynchronous run gets its own Kubernetes Job.</td>
 </tr>
 </tbody>

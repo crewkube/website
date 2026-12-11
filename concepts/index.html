@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -916,6 +916,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#who-it-is-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Who it is for
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#start-small" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1089,6 +1100,8 @@
 <figcaption>Figure 1.2 · CrewKube architecture: execution plane and control plane</figcaption>
 </figure>
 <p>The <strong>operator</strong> watches CrewKube resources and creates the native Kubernetes objects for each agent. It stays out of the request path: callers talk to agents directly, and agents keep serving if the operator is down. In every agent Pod, the <strong>CrewKube gate</strong> receives the calls and enforces policy, and the <strong>runner</strong> does the reasoning.</p>
+<h2 id="who-it-is-for">Who it is for<a class="headerlink" href="#who-it-is-for" title="Permanent link">&para;</a></h2>
+<p>CrewKube is for teams that already run services on Kubernetes and want to add agents as governed, typed services next to them. It is not a chat interface, a notebook tool, or an agent library: it runs agents built with one, and it needs a Kubernetes cluster.</p>
 <h2 id="start-small">Start small<a class="headerlink" href="#start-small" title="Permanent link">&para;</a></h2>
 <p>You can deploy and call one agent without installing a database, message broker, workflow engine, or gateway. Everything else is optional and comes in levels; a lower level never requires a higher one.</p>
 <figure id="figure-1-3">
@@ -1098,7 +1111,7 @@
 </figure>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
 <figure id="figure-1-4">
-  <img alt="Resource model: the Agent with embedded configuration, Skill, Flow, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" />
+  <img alt="Resource model: the Agent with embedded configuration, Skill, Flow, the planned AgentPolicy and AgentMemory, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" />
 <br />
 <figcaption>Figure 1.4 · Resource model</figcaption>
 </figure>

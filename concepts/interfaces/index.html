@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Kubernetes-native framework for defining, deploying, and connecting task-focused AI agents.">
+        <meta name="description" content="Open-source, Kubernetes-native platform for agentic microservices: task-focused AI agents behind versioned, typed service interfaces.">
       
       
       
@@ -1273,7 +1273,7 @@
 <div class="language-http highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="err">POST /v1/interfaces/{name}/{version}</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="err">Content-Type: application/json</span>
 </span></code></pre></div>
-<p><code>/v1</code> is the version of the CrewKube runtime API; <code>{name}/{version}</code> is your business contract. Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, event systems, and workflow engines.</p>
+<p><code>/v1</code> is the version of the CrewKube runtime API; <code>{name}/{version}</code> is your business contract. The body is the input as your schema describes it, and the response is the output, nothing wrapped around it. The caller's token, the <a href="../security/#user-context">user context</a>, and the budget travel in headers. Any software that can send HTTP can call an agent: microservices, CronJobs, CI pipelines, event systems, and workflow engines.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">interfaces</span><span class="p">:</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
@@ -1297,7 +1297,7 @@
 <li><strong>Versions are promises.</strong> An incompatible change to an existing version is refused, and the agent's status says why. Publish a new version, migrate callers, then remove the old one.</li>
 <li><strong>Callers.</strong> Only callers listed in <code>allowedCallers</code> get through. See <a href="../security/">Security</a>.</li>
 <li><strong>Discovery.</strong> Every agent serves <code>GET /v1/interfaces</code>, <code>GET /v1/interfaces/{name}/{version}</code>, and a generated OpenAPI document at <code>GET /v1/openapi.json</code>, so you can generate clients.</li>
-<li><strong>Errors</strong> use one envelope with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help. When an agent is busy it answers <code>503</code> or <code>429</code> with <code>Retry-After</code> at once, instead of timing out.</li>
+<li><strong>Errors</strong> use RFC 9457 problem details with stable codes such as <code>InvalidInput</code>, <code>Forbidden</code>, <code>DeadlineExceeded</code>, <code>BudgetExceeded</code>, and <code>Interrupted</code>, each saying whether a retry can help. When an agent is busy it answers <code>503</code> or <code>429</code> with <code>Retry-After</code> at once, instead of timing out.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Structure, not truth</p>
@@ -1336,12 +1336,12 @@
 <ul>
 <li><strong>Options with descriptions.</strong> The descriptions tell the model what each option means. Keep the list short; small models do best with fewer than 10.</li>
 <li><strong>Examples</strong> show the model typical inputs and the right decision. They help small models most.</li>
-<li><strong>Confidence</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. Some providers don't return token probabilities; then <code>confidence</code> is left out.</li>
-<li><strong>When unsure.</strong> With <code>minConfidence</code>, a decision below the threshold (or without token probabilities) becomes <code>whenUnsure</code>, marked <code>unsure: true</code>.</li>
+<li><strong>Confidence</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. OpenAI and vLLM return token probabilities; Anthropic and Ollama don't, and then <code>confidence</code> is left out.</li>
+<li><strong>When unsure.</strong> With <code>minConfidence</code>, a decision below the threshold becomes <code>whenUnsure</code>, marked <code>unsure: true</code>. On a model without token probabilities, <code>minConfidence</code> is refused when you apply the Agent, so a decision is never unsure on every call.</li>
 <li><strong>Versions.</strong> Adding or renaming an option needs a new interface version, because callers and <a href="../flows/#patterns">flows</a> may not handle it.</li>
 <li><strong>Metrics</strong> count every decision per option, so a dashboard shows how often each outcome happens.</li>
 </ul>
-<p>Decisions run well on small models inside your cluster, such as Qwen3 4B on Ollama or vLLM. Your data then never leaves the cluster. See <a href="../runner/#small-and-local-models">Small and local models</a>.</p>
+<p>Decisions run well on small models inside your cluster, such as Qwen3 4B on vLLM (with confidence) or Ollama (without). Your data then never leaves the cluster. See <a href="../runner/#small-and-local-models">Small and local models</a>.</p>
 <h3 id="other-protocols">Other protocols<a class="headerlink" href="#other-protocols" title="Permanent link">&para;</a></h3>
 <p>Adapters for MCP and A2A (planned) expose the same interfaces with the same authorization, so MCP and A2A clients can call an agent without a second contract.</p>
 <figure id="figure-3-2">
