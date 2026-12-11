@@ -1105,7 +1105,7 @@
 </ul>
 <h2 id="first-synchronous-agent-planned-for-v01">First synchronous agent (planned for v0.1)<a class="headerlink" href="#first-synchronous-agent-planned-for-v01" title="Permanent link">&para;</a></h2>
 <p>This walkthrough assumes you have an installed v0.1 chart, a namespace where you can create an Agent, a model credential, and permission to create a token for the caller ServiceAccount and port-forward to the agent. Cluster and credential setup are separate from the five-minute deployment target.</p>
-<p>In the same namespace, create an ordinary caller ServiceAccount and annotate the existing Secret so the gate can use it for this agent:</p>
+<p>In the same namespace, create an ordinary caller ServiceAccount and annotate the existing Secret so the gate can use it for both agents on this page:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>create<span class="w"> </span>serviceaccount<span class="w"> </span>demo-caller
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>annotate<span class="w"> </span>secret<span class="w"> </span>model-credentials<span class="w"> </span>--overwrite<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>crewkube.com/usable-by<span class="o">=</span>agent/classifier,agent/triage
