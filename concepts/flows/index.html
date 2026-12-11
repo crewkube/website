@@ -680,6 +680,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Patterns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1029,6 +1040,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Patterns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1167,7 +1189,7 @@
 
 
 <h1 id="flows">Flows<a class="headerlink" href="#flows" title="Permanent link">&para;</a></h1>
-<p>Tools let an agent decide what to call. A <strong>flow</strong> decides for it: steps that must run in a fixed order, in parallel, or only after a person approves.</p>
+<p>Tools let an agent decide what to call. A <strong>flow</strong> decides for it: steps that must run in a fixed order, in parallel, along one of several routes, once per task, until a reviewer accepts, or only after a person approves.</p>
 <figure id="figure-6-1">
   <img alt="The run input feeds two agent steps in parallel; a classify step depends on both; an approval step runs only if the result is critical; a publish step calls a service" src="../../assets/diagrams/flow-overview.svg" />
 <br />
@@ -1224,15 +1246,109 @@
 <li>Every step has a timeout and bounded retries. A retried call carries the same idempotency key. Agents deduplicate on it; a service step is safe to retry only if the service does too, otherwise set <code>retries: 0</code>.</li>
 <li>Each step records the agent revision that served it.</li>
 </ul>
+<h2 id="patterns">Patterns<a class="headerlink" href="#patterns" title="Permanent link">&para;</a></h2>
+<p>Flows support the five common ways of combining agents. Each repetition has a limit you set, so the largest possible run is known before it starts.</p>
+<figure id="figure-6-3">
+  <img alt="Flow patterns: chaining runs steps one after another; routing sends the input to one of several agents; parallel runs independent steps at once and merges them; orchestrator: a planning agent returns tasks and one worker call runs per task; evaluator: a review step sends feedback to the writing step until it accepts" src="../../assets/diagrams/flow-patterns.svg" />
+<br />
+<figcaption>Figure 6.3 · Five flow patterns</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use it for</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chaining</strong></td>
+<td>Steps in a fixed order, each working on the previous output</td>
+<td><code>dependsOn</code>, and <code>when</code> to stop early</td>
+</tr>
+<tr>
+<td><strong>Routing</strong></td>
+<td>Send an input to the agent for its kind</td>
+<td>A <code>route</code> step</td>
+</tr>
+<tr>
+<td><strong>Parallel</strong></td>
+<td>Independent subtasks at once, or the same task several times for a vote</td>
+<td>Steps without a dependency; <code>forEach</code> for votes</td>
+</tr>
+<tr>
+<td><strong>Orchestrator</strong></td>
+<td>Subtasks only known at run time: one agent plans, workers handle each task, a last step combines</td>
+<td><code>forEach</code> over the plan</td>
+</tr>
+<tr>
+<td><strong>Evaluator</strong></td>
+<td>One agent writes, another reviews and gives feedback until it accepts</td>
+<td><code>evaluate</code> on a step</td>
+</tr>
+</tbody>
+</table>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="c1"># Routing: one of several agents answers, chosen by a classification</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">triage</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">classify</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ticket</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input.ticket}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">answer</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">classify</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">route</span><span class="p">:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.classify.output.category}"</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="nt">cases</span><span class="p">:</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="nt">billing</span><span class="p">:</span><span class="w">   </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">billing-agent</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">        </span><span class="nt">technical</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">tech-agent</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w">     </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">general-agent</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> ticket</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input.ticket}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="c1"># Orchestrator-workers: a planner returns tasks, one worker call per task</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">plan</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">planner</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">plan</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> change</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input.change}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">work</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">    </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">plan</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">    </span><span class="nt">forEach</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.plan.output.tasks}"</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">    </span><span class="nt">maxItems</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">    </span><span class="nt">maxParallel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">coder</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">implement</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> task</span><span class="p">:</span><span class="w"> </span><span class="s">"${item}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">combine</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">    </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">work</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">integrator</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">combine</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> results</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.work.outputs}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">  </span><span class="c1"># Evaluator-optimizer: a reviewer sends feedback until it accepts</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">draft</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">writer</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">draft</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">      </span><span class="nt">brief</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input.brief}"</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">      </span><span class="nt">feedback</span><span class="p">:</span><span class="w"> </span><span class="s">"${attempt.feedback}"</span><span class="w">   </span><span class="c1"># null on the first attempt</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">    </span><span class="nt">evaluate</span><span class="p">:</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">      </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">reviewer</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">review</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> brief</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input.brief}"</span><span class="p p-Indicator">,</span><span class="nt"> draft</span><span class="p">:</span><span class="w"> </span><span class="s">"${attempt.output}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">      </span><span class="nt">accept</span><span class="p">:</span><span class="w"> </span><span class="s">"${evaluation.approved}"</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">      </span><span class="nt">feedback</span><span class="p">:</span><span class="w"> </span><span class="s">"${evaluation.comments}"</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">      </span><span class="nt">maxAttempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">      </span><span class="nt">onExhausted</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fail</span><span class="w">                 </span><span class="c1"># or useLast</span>
+</span></code></pre></div>
+<ul>
+<li><strong><code>route</code></strong> calls exactly one target, chosen by <code>on</code>. Later steps read <code>steps.answer.output</code>, whichever agent answered.</li>
+<li><strong><code>forEach</code></strong> runs the step once per item of a list, with <code>item</code> and <code>index</code> in the input. A list longer than <code>maxItems</code> fails the step instead of being cut short. <code>steps.work.outputs</code> holds the results in order. With <code>continueOnError: true</code>, a failed item does not stop the others.</li>
+<li><strong><code>evaluate</code></strong> asks a reviewer after each attempt. If <code>accept</code> is false, the step runs again with the feedback, at most <code>maxAttempts</code> times. Then <code>onExhausted</code> decides: <code>fail</code> the step, or <code>useLast</code> to go on with the last attempt. Without <code>call</code>, <code>accept</code> checks the step's own output with a rule.</li>
+</ul>
+<p>When the model itself should decide which agents to call and how often, use an agent with <a href="../tools/">other agents as tools</a> instead of a flow. A flow step can call such an agent.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <p>Create a run with <code>kubectl</code>:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FlowRun</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">generateName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report-</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">flowRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">incident-report</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incidentId</span><span class="p">:</span><span class="w"> </span><span class="s">"INC-4711"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FlowRun</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">generateName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report-</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">flowRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">incident-report</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incidentId</span><span class="p">:</span><span class="w"> </span><span class="s">"INC-4711"</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <p>Or call the flow over HTTP like an agent. It answers <code>202 Accepted</code> with the run's name, and you can poll its status. A run can wait for approval for days without holding a connection open.</p>
 <h2 id="choose-an-engine">Choose an engine<a class="headerlink" href="#choose-an-engine" title="Permanent link">&para;</a></h2>
@@ -1254,18 +1370,18 @@
 </tr>
 </tbody>
 </table>
-<p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (pass larger data as references), runs kept for 7 days, and no loops, sub-flows, or compensation steps. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
+<p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (pass larger data as references), 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, runs kept for 7 days, and no open loops, sub-flows, or compensation steps. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
 <h2 id="gate-expensive-steps">Gate expensive steps<a class="headerlink" href="#gate-expensive-steps" title="Permanent link">&para;</a></h2>
 <p>Put a fast <a href="../runner/#mix-runners-per-agent">decision agent</a> first, and run the expensive agents only when it says so:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">steps</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gate</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">incident-gate</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">decide</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incident</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gate</span><span class="p p-Indicator">]</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.gate.output.decision</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'escalate'}"</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">triage</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">classify</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incident</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gate</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">incident-gate</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">decide</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incident</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gate</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.gate.output.decision</span><span class="nv"> </span><span class="s">==</span><span class="nv"> </span><span class="s">'escalate'}"</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> agent</span><span class="p">:</span><span class="w"> </span><span class="nv">triage</span><span class="p p-Indicator">,</span><span class="nt"> interface</span><span class="p">:</span><span class="w"> </span><span class="nv">classify</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> incident</span><span class="p">:</span><span class="w"> </span><span class="s">"${flow.input}"</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <h2 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h2>
 <ul>

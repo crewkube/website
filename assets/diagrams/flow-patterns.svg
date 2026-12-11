@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 340 246" width="476" height="344" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Flow patterns: chaining runs steps one after another with dependsOn; routing sends the input to one of several agents with a route step; parallel runs independent steps at once and merges them; orchestrator: a planning agent returns tasks, forEach runs one worker call per task, and a final step combines them; evaluator: a review step checks an output and sends feedback back to the writing step, at most N times, until it is accepted</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<text x="10" y="28" text-anchor="start" font-size="9" font-weight="bold">Chaining</text>
+<text x="10" y="39" text-anchor="start" font-size="7">dependsOn</text>
+<rect x="100" y="21.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="125" y="31.25" text-anchor="middle" font-size="7.5" font-weight="bold">extract</text>
+<path d="M150 30 L168 30 M163.6 32.4 L168 30 L163.6 27.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="170" y="21.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="31.25" text-anchor="middle" font-size="7.5" font-weight="bold">draft</text>
+<path d="M220 30 L238 30 M233.6 32.4 L238 30 L233.6 27.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="240" y="21.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="265" y="31.25" text-anchor="middle" font-size="7.5" font-weight="bold">translate</text>
+<text x="10" y="78" text-anchor="start" font-size="9" font-weight="bold">Routing</text>
+<text x="10" y="89" text-anchor="start" font-size="7">route</text>
+<line x1="10" y1="55" x2="330" y2="55" stroke="#8993a3" stroke-opacity=".3"/>
+<rect x="100" y="71.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="125" y="81.25" text-anchor="middle" font-size="7.5" font-weight="bold">classify</text>
+<path d="M150 80 L168 80 M163.6 82.4 L168 80 L163.6 77.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="170" y="71.0" width="40" height="18" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".1"/>
+<text x="190" y="81.25" text-anchor="middle" font-size="7.5" font-weight="bold">route</text>
+<path d="M210 80 L238 67 M235.0 71.0 L238 67 L233.0 66.7" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M210 80 L238 80 M233.6 82.4 L238 80 L233.6 77.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M210 80 L238 93 M233.0 93.3 L238 93 L235.0 89.0" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="240" y="61" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="265" y="67.75" text-anchor="middle" font-size="6.5">billing</text>
+<rect x="240" y="74" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="265" y="80.75" text-anchor="middle" font-size="6.5">technical</text>
+<rect x="240" y="87" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="265" y="93.75" text-anchor="middle" font-size="6.5">general</text>
+<text x="10" y="128" text-anchor="start" font-size="9" font-weight="bold">Parallel</text>
+<text x="10" y="139" text-anchor="start" font-size="7">independent steps</text>
+<line x1="10" y1="105" x2="330" y2="105" stroke="#8993a3" stroke-opacity=".3"/>
+<rect x="100" y="121.0" width="50" height="18" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="125" y="131.25" text-anchor="middle" font-size="7.5" font-weight="bold">input</text>
+<path d="M150 130 L168 117 M165.8 121.5 L168 117 L163.0 117.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M150 130 L168 130 M163.6 132.4 L168 130 L163.6 127.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M150 130 L168 143 M163.0 142.4 L168 143 L165.8 138.5" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="170" y="111" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="117.75" text-anchor="middle" font-size="6.5">security</text>
+<rect x="170" y="124" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="130.75" text-anchor="middle" font-size="6.5">style</text>
+<rect x="170" y="137" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="143.75" text-anchor="middle" font-size="6.5">tests</text>
+<path d="M220 117 L248 130 M243.0 130.3 L248 130 L245.0 126.0" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M220 130 L248 130 M243.6 132.4 L248 130 L243.6 127.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M220 143 L248 130 M245.0 134.0 L248 130 L243.0 129.7" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="250" y="121.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="275" y="131.25" text-anchor="middle" font-size="7.5" font-weight="bold">merge</text>
+<text x="10" y="178" text-anchor="start" font-size="9" font-weight="bold">Orchestrator</text>
+<text x="10" y="189" text-anchor="start" font-size="7">forEach</text>
+<line x1="10" y1="155" x2="330" y2="155" stroke="#8993a3" stroke-opacity=".3"/>
+<rect x="100" y="171.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="125" y="181.25" text-anchor="middle" font-size="7.5" font-weight="bold">plan</text>
+<path d="M150 180 L168 167 M165.8 171.5 L168 167 L163.0 167.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M150 180 L168 180 M163.6 182.4 L168 180 L163.6 177.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M150 180 L168 193 M163.0 192.4 L168 193 L165.8 188.5" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="170" y="161" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="167.75" text-anchor="middle" font-size="6.5">task 1</text>
+<rect x="170" y="174" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="195" y="180.75" text-anchor="middle" font-size="6.5">task 2</text>
+<rect x="170" y="187" width="50" height="12" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".1" stroke-dasharray="4 3"/>
+<text x="195" y="193.75" text-anchor="middle" font-size="6.5">task n</text>
+<path d="M220 167 L248 180 M243.0 180.3 L248 180 L245.0 176.0" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M220 180 L248 180 M243.6 182.4 L248 180 L243.6 177.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M220 193 L248 180 M245.0 184.0 L248 180 L243.0 179.7" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="250" y="171.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="275" y="181.25" text-anchor="middle" font-size="7.5" font-weight="bold">combine</text>
+<text x="10" y="228" text-anchor="start" font-size="9" font-weight="bold">Evaluator</text>
+<text x="10" y="239" text-anchor="start" font-size="7">evaluate</text>
+<line x1="10" y1="205" x2="330" y2="205" stroke="#8993a3" stroke-opacity=".3"/>
+<rect x="100" y="215.0" width="50" height="18" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="125" y="225.25" text-anchor="middle" font-size="7.5" font-weight="bold">write</text>
+<rect x="190" y="215.0" width="50" height="18" rx="4" stroke="#d97706" fill="#d97706" fill-opacity=".1"/>
+<text x="215" y="225.25" text-anchor="middle" font-size="7.5" font-weight="bold">review</text>
+<path d="M150 221 L188 221 M183.6 223.4 L188 221 L183.6 218.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M188 236 L150 236 M154.4 233.6 L150 236 L154.4 238.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="169" y="247" text-anchor="middle" font-size="6.5">feedback, at most N times</text>
+<path d="M240 224 L268 224 M263.6 226.4 L268 224 L263.6 221.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="270" y="215.0" width="56" height="18" rx="4" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="298" y="225.25" text-anchor="middle" font-size="7.5" font-weight="bold">accepted</text>
+</svg>
