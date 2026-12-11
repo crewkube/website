@@ -16,5 +16,5 @@
 <text x="265" y="69.25" text-anchor="middle" font-size="7.5">Adapter</text>
 <rect x="218" y="79" width="94" height="16" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
 <text x="265" y="88.25" text-anchor="middle" font-size="7.5">Harness: Pydantic AI, …</text>
-<text x="170" y="128" text-anchor="middle" font-size="8">Swap the runner; callers, security, and the Agent API stay the same</text>
+<text x="170" y="128" text-anchor="middle" font-size="8">Compatible runners share the same caller API</text>
 </svg>

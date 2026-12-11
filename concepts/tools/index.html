@@ -1193,7 +1193,7 @@
 <ul>
 <li><strong>One MCP tool per tool.</strong> Each <code>mcp</code> target maps one agent tool to one MCP tool. The agent sees only the tools it was granted, not everything a server offers.</li>
 <li><strong>Your description, not the server's.</strong> The model sees the description from the Agent, so an MCP server cannot inject instructions through its tool descriptions. A tool may also declare its <code>inputSchema</code>; calls are then refused while the server's schema differs.</li>
-<li><strong>Checked on apply.</strong> Duplicate or undeclared targets, and peer interface versions that do not exist, are refused, and the Agent's status says why.</li>
+<li><strong>Checked during reconciliation.</strong> An invalid target or unresolved peer interface version blocks rollout, and the Agent's status explains why.</li>
 <li><strong>Large data</strong> moves between agents as references to object storage, not inside the JSON (v0.4).</li>
 </ul>
 <div class="admonition note">
@@ -1201,11 +1201,11 @@
 <p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination, for a peer agent by its <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>
 </div>
 <h2 id="how-a-tool-call-works">How a tool call works<a class="headerlink" href="#how-a-tool-call-works" title="Permanent link">&para;</a></h2>
-<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity (a token that only this target accepts) and the user context, counts the call against the budget, records it in the run, and forwards it. A service that verifies the token knows which agent is calling and can trust the user context; a service that does not verify it must ignore the user context. The runner never holds a credential and needs no MCP client.</p>
+<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity (a token scoped to the peer's namespace for agent calls, or to the target Service for HTTP and MCP calls) and the user context, counts the call against the budget, records it in the run, and forwards it. A service that verifies the token knows which agent is calling. It accepts user context only from agents it explicitly trusts to assert users and authorizes the operation for that user. The runner never holds a credential and needs no MCP client.</p>
 <figure id="figure-4-2">
-  <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the gate" src="../../assets/diagrams/tool-adapter.svg" />
+  <img alt="One tool route for remote targets: a generic tool adapter in the runner; argument validation and authorization in the gate" src="../../assets/diagrams/tool-adapter.svg" />
 <br />
-<figcaption>Figure 4.2 · One tool route for every target</figcaption>
+<figcaption>Figure 4.2 · One tool route for remote targets</figcaption>
 </figure>
 <p><code>local</code> tools run inside the runner, outside the gate's checks and budget, so keep them deterministic and free of credentials. Tools that need their own credentials run as a separate Service.</p>
 <h2 id="tools-or-flows">Tools or flows<a class="headerlink" href="#tools-or-flows" title="Permanent link">&para;</a></h2>

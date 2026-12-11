@@ -1191,7 +1191,7 @@
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
 <p>CrewKube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
 <h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
-<p>A runner is never trusted to enforce its own limits. The <strong>CrewKube gate</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
+<p>The <strong>CrewKube gate</strong>, a sidecar in every agent Pod, enforces caller authorization and limits on calls it handles. Runner-local limits depend on the runner implementation and its trust tier.</p>
 <figure id="figure-8-1">
   <img alt="Enforcement outside the runner: callers reach only the gate, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" />
 <br />
@@ -1234,11 +1234,11 @@
 </tr>
 <tr>
 <td>Caller authorization</td>
-<td>Callers send a ServiceAccount token issued for the agent's namespace (audience <code>crewkube.com/&lt;namespace&gt;</code>), one token for every agent there. The destination verifies it and checks the caller against the interface's <code>allowedCallers</code>. Unlisted callers are rejected.</td>
+<td>Callers send a ServiceAccount token issued for the agent's namespace (audience <code>crewkube.com/&lt;namespace&gt;</code>), one token for every agent there. The destination verifies it and checks the caller against the interface's <code>allowedCallers</code>. Unlisted callers are rejected. The allowlist supports ServiceAccounts, peer Agents and, as governance and Flows ship, Agent selectors and Flows.</td>
 </tr>
 <tr>
 <td>Revocation</td>
-<td>Removing a caller from <code>allowedCallers</code> revokes access without touching the caller.</td>
+<td>Removing a caller from <code>allowedCallers</code> revokes access once the destination replicas serving the old configuration stop accepting calls.</td>
 </tr>
 <tr>
 <td>End-user identity</td>
@@ -1246,7 +1246,7 @@
 </tr>
 <tr>
 <td>Budgets</td>
-<td>Limits on duration, delegation depth, agent calls, tool calls, model calls, and tokens apply to the whole call tree: each child call gets a share (by default an equal share of what is left) carved out of its caller's remaining budget, so cascading calls cannot multiply it.</td>
+<td>Limits on duration, delegation depth, agent calls, tool calls, model calls, and tokens apply to the whole call tree: each child call gets a share (by default an equal share of what is left) carved out of its caller's remaining budget, so cascading calls cannot multiply it. If child usage is unknown, the parent keeps the reservation charged.</td>
 </tr>
 <tr>
 <td>Request isolation</td>
@@ -1274,7 +1274,7 @@
 </tr>
 <tr>
 <td>Secret references</td>
-<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names it (or is <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating an Agent is never a way around Secret permissions.</td>
+<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names it (a comma-separated list such as <code>agent/triage,agent/classifier</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating an Agent is never a way around Secret permissions.</td>
 </tr>
 <tr>
 <td>SSRF</td>
@@ -1290,11 +1290,11 @@
 </tr>
 <tr>
 <td>Delegation</td>
-<td>Each call carries the call chain, so a destination can tell the immediate caller, the user, and the original caller apart. An agent never uses its own broader rights on behalf of someone who lacks them.</td>
+<td>Each call carries the call chain, so a destination can tell the immediate caller, the user, and the original caller apart. The immediate caller is authenticated. Destinations must separately authorize operations on behalf of the asserted user.</td>
 </tr>
 <tr>
 <td>Tenants</td>
-<td>One namespace per tenant, no references across namespaces, quotas per namespace. Session, memory, and run stores are partitioned per namespace, each with its own credentials.</td>
+<td>One namespace per tenant, no references across namespaces, quotas per namespace. Session, memory, and run stores are partitioned per namespace. Each gate using the Kubernetes run store has namespace-wide RBAC for AgentRun records and payloads. HTTP owner checks apply to callers using the gate API.</td>
 </tr>
 <tr>
 <td>Secrets and telemetry</td>
@@ -1369,7 +1369,6 @@
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">allowedCallers</span><span class="p">:</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shop-api</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="nt">assertsUser</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">          </span><span class="c1"># has logged the user in; may name them</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nightly-job</span><span class="w">  </span><span class="c1"># may call, but not on a user's behalf</span>
 </span></code></pre></div>
 <p>The agent passes the user context unchanged to every tool and peer agent, and each tool decides what that user may see. The username never enters the model prompt, so a prompt injection cannot change it. Verified user tokens are planned as a second, stricter level (v0.3).</p>
 

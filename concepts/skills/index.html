@@ -1179,7 +1179,7 @@
 
 
 <h1 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h1>
-<p>A <strong>skill</strong> is know-how an agent loads when a task needs it: a description, instructions, and optional reference files. An agent sees only each skill's name and description, and loads the full instructions on demand. That keeps the context small. Skills describe the task, not the harness, so the same skill works with every runner.</p>
+<p>A <strong>skill</strong> is know-how an agent loads when a task needs it: a description, instructions, and optional reference files. An agent sees only each skill's name and description, and loads the full instructions on demand. That keeps the context small. Skills describe the task, not the harness, and runners declare which skill formats and capabilities they support.</p>
 <figure id="figure-5-1">
   <img alt="A Skill holds its content inline or pins an OCI artifact; CrewKube validates it and checks it against every Agent that uses it; the runner gets it read-only and loads it on demand" src="../../assets/diagrams/skill-overview.svg" />
 <br />
@@ -1231,7 +1231,7 @@
 </tr>
 </tbody>
 </table>
-<p>The fields follow the open <a href="https://agentskills.io/specification">Agent Skills format</a>: <code>description</code> and <code>instructions</code> are the frontmatter and body of a <code>SKILL.md</code>, and <code>files</code> are its reference files. You can turn a skill folder into a Skill and back without losing anything.</p>
+<p>The fields follow the open <a href="https://agentskills.io/specification">Agent Skills format</a>: <code>description</code> and <code>instructions</code> are the frontmatter and body of a <code>SKILL.md</code>, and <code>files</code> are its reference files. A supported inline text skill can round-trip between a Skill resource and a folder.</p>
 <p>See what is available:</p>
 <div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>kubectl<span class="w"> </span>get<span class="w"> </span>skills
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NAME              DESCRIPTION                                  SOURCE   USED BY   READY</span>

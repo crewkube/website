@@ -1209,6 +1209,7 @@
 <figcaption>Figure 6.2 · An external workflow engine calling CrewKube agents</figcaption>
 </figure>
 <h2 id="define-a-flow">Define a flow<a class="headerlink" href="#define-a-flow" title="Permanent link">&para;</a></h2>
+<p>This standalone example assumes separate <code>log-summary</code>, <code>metrics-check</code>, and <code>incident-classifier</code> Agents that allow the Flow identity. Its classifier accepts <code>logs</code> and <code>metrics</code> and returns <code>severity</code>.</p>
 <div class="language-yaml highlight"><span class="filename">incident-report.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Flow</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -1236,7 +1237,7 @@
 </span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">      </span><span class="nt">dependsOn</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">logs</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">metrics</span><span class="p p-Indicator">]</span>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">      </span><span class="nt">call</span><span class="p">:</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-classifier</span>
 </span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">        </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
 </span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">        </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 </span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">      </span><span class="nt">input</span><span class="p">:</span>
@@ -1284,7 +1285,7 @@
 <tr>
 <td><strong>Chaining</strong></td>
 <td>Steps in a fixed order, each working on the previous output</td>
-<td><code>dependsOn</code>, and <code>when</code> to stop early</td>
+<td><code>dependsOn</code> orders steps; <code>when</code> skips its own step</td>
 </tr>
 <tr>
 <td><strong>Routing</strong></td>
@@ -1425,7 +1426,7 @@
 </tr>
 </tbody>
 </table>
-<p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (pass larger data as references), 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, runs kept for 7 days, and no open loops, sub-flows, or compensation steps. The engine runs one active replica at a time (leader election); a restarted engine continues its runs from their status. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
+<p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (use application-managed references in v0.3; CrewKube-managed artifacts are planned for v0.4), 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, runs kept for 7 days, and no open loops, sub-flows, or compensation steps. The engine runs one active replica at a time (leader election); a restarted engine continues its runs from their status. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
 <h2 id="skip-expensive-steps">Skip expensive steps<a class="headerlink" href="#skip-expensive-steps" title="Permanent link">&para;</a></h2>
 <p>Put a fast agent with a <a href="../interfaces/#decisions">decision interface</a> first, and run the expensive agents only when it says so:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">steps</span><span class="p">:</span>

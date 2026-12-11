@@ -1360,15 +1360,15 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Private.</strong> Inputs never leave the cluster. The CrewKube gate still forwards and counts every call.</li>
-<li><strong>Cheap and fast</strong> for small tasks: <a href="../interfaces/#decisions">decisions</a>, short extractions, classification.</li>
+<li><strong>In-cluster model endpoint.</strong> The gate forwards and counts the model request. Data locality also depends on what that endpoint forwards and on the configured tools and telemetry destinations.</li>
+<li><strong>Candidates</strong> for bounded tasks: <a href="../interfaces/#decisions">decisions</a>, short extractions, classification.</li>
 <li><strong>Not for everything.</strong> Long tool loops and multi-step reasoning need larger models. Measure with evaluation before you choose.</li>
 </ul>
 <p>Run the model with Ollama, vLLM, or your model gateway. CrewKube connects to it; it does not deploy models.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
 <p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
 <h3 id="the-crewkube-gate">The CrewKube gate<a class="headerlink" href="#the-crewkube-gate" title="Permanent link">&para;</a></h3>
-<p>Every agent Pod runs two containers: the runner and the <strong>CrewKube gate</strong>, a sidecar that is the same for every runner. It is the agent's only way in and out: every call into or out of the runner passes through it, and it enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners. The gate owns the agent's Service port; the runner listens on loopback only. <strong>The gate is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
+<p>Every agent Pod runs two containers: the runner and the <strong>CrewKube gate</strong>, a sidecar that is the same for every runner. It serves the agent's external API and mediates the runner's configured remote calls. It enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners. The gate owns the agent's Service port; the runner listens on loopback only. <strong>The gate is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
 <figure id="figure-7-5">
   <img alt="Agent Pod: the gate is the infrastructure runtime, the runner the intelligence runtime" src="../../assets/diagrams/agent-pod.svg" />
 <br />
@@ -1405,7 +1405,7 @@
 </tr>
 </tbody>
 </table>
-<p>Security therefore never depends on runner code, and a custom runner only has to implement the agent loop: asynchronous runs, sessions, events, budgets, and authorization come from the gate. <strong>The runner decides which tool to call; the gate decides whether the call is permitted.</strong></p>
+<p>A compatible runner relies on the gate for asynchronous runs, sessions, events, remote budgets, and caller authorization. The trust assumptions for runner code and network access are described in <a href="../security/#runner-trust">Security</a>. <strong>The runner decides which tool to call; the gate decides whether the call is permitted.</strong></p>
 <figure id="figure-7-6">
   <img alt="One run: the gate creates the run, the runner reasons, every model and tool call is authorized by the gate, and the gate validates the output" src="../../assets/diagrams/execution-lifecycle.svg" />
 <br />
@@ -1434,7 +1434,7 @@
 </tr>
 <tr>
 <td>Isolation</td>
-<td>No data carries over between requests, and concurrent requests cannot see each other's data; per-request state never lives in global variables. A runner that cannot guarantee this runs one request at a time.</td>
+<td>No data carries over between requests, and concurrent requests cannot see each other's data; per-request state never lives in global variables. A runner may process one request at a time if it supports sequential isolation only. It still must clear request-specific state before accepting the next request.</td>
 </tr>
 <tr>
 <td>Health</td>
@@ -1450,7 +1450,7 @@
 </tr>
 <tr>
 <td>Telemetry</td>
-<td>OpenTelemetry export through the gate, using the GenAI semantic conventions. The runner has no network access of its own.</td>
+<td>OpenTelemetry export through the gate, using the GenAI semantic conventions. Direct network reachability is governed by Pod-level policy, which both containers share.</td>
 </tr>
 </tbody>
 </table>

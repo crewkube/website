@@ -16,5 +16,5 @@
 <rect x="10" y="72" width="184" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
 <text x="102" y="86" text-anchor="middle" font-size="9" font-weight="bold">Runner</text>
 <text x="102" y="96" text-anchor="middle" font-size="7">sees names and descriptions · loads a skill on demand</text>
-<text x="170" y="124" text-anchor="middle" font-size="8">Checked on apply: format · size · required tools · scripts</text>
+<text x="170" y="124" text-anchor="middle" font-size="8">Checked during reconciliation: format · size · required tools · scripts</text>
 </svg>

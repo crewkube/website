@@ -1239,7 +1239,7 @@
 </span></code></pre></div>
 <ul>
 <li><strong>Group conversations.</strong> With <code>owner: user</code>, each session belongs to one user. With <code>owner: caller</code>, it belongs to the calling service, such as a chat bot in an incident channel; several people talk in one session, and each turn still carries the user who is speaking, for tools, memory, and audit.</li>
-<li><strong>Session state.</strong> With <code>stateSchema</code>, the agent carries a small JSON object from turn to turn, such as the ticket under discussion or the step of a procedure. The gate validates it and stores it with the turn; the caller never sees it.</li>
+<li><strong>Session state.</strong> With <code>stateSchema</code>, the agent carries a small JSON object from turn to turn, such as the ticket under discussion or the step of a procedure. The gate validates it and stores it with the turn; it is omitted from invocation responses and available to the owner through the session API.</li>
 </ul>
 <p>Nothing is extracted from a session automatically. What should outlast the conversation, the agent saves to long-term memory.</p>
 <h2 id="long-term-memory">Long-term memory<a class="headerlink" href="#long-term-memory" title="Permanent link">&para;</a></h2>
@@ -1304,7 +1304,7 @@
 </tbody>
 </table>
 <h3 id="how-an-agent-uses-it">How an agent uses it<a class="headerlink" href="#how-an-agent-uses-it" title="Permanent link">&para;</a></h3>
-<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. An agent working for alice reads and writes only alice's records.</p>
+<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. For a user-partitioned memory, an agent working for alice reads and writes only alice's records. An injection may still influence what it saves or deletes in that partition.</p>
 <p>Each record keeps its text, its kind (<code>fact</code>, <code>preference</code>, or <code>episode</code>), when it was written and expires, and which agent, revision, and run wrote it. Users read and delete their own records at <code>/v1/memory/{name}</code>.</p>
 <h3 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h3>
 <ul>
