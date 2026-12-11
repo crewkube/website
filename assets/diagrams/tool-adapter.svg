@@ -8,7 +8,7 @@
 <path d="M170 92 L170 104 M167.6 99.6 L170 104 L172.4 99.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
 <text x="176" y="101" text-anchor="start" font-size="7">execution token</text>
 <rect x="80" y="104" width="180" height="32" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".14"/>
-<text x="170" y="117" text-anchor="middle" font-size="10" font-weight="bold">CrewKube gate</text>
+<text x="170" y="117" text-anchor="middle" font-size="10" font-weight="bold">Gate</text>
 <text x="170" y="128" text-anchor="middle" font-size="8">validates arguments · authorizes · budget</text>
 <path d="M170 136 V144 M60 144 H280" stroke="#8993a3" fill="none"/>
 <path d="M60 144 V152" stroke="#8993a3" fill="none"/>

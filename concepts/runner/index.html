@@ -1282,7 +1282,7 @@
 <h2 id="runner_1">Runner<a class="headerlink" href="#runner_1" title="Permanent link">&para;</a></h2>
 <p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube gate, and the runtime contract is the boundary between them.</p>
 <figure id="figure-7-1">
-  <img alt="Every agent Pod runs the CrewKube gate, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
+  <img alt="Every agent Pod runs the gate, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
 <br />
 <figcaption>Figure 7.1 · The runtime contract separates the CrewKube gate from any runner</figcaption>
 </figure>

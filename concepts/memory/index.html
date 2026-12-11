@@ -1184,7 +1184,7 @@
 </div>
 <p>Agents remember on three levels: within one run, within one conversation, and across conversations. The runner keeps none of them from one request to the next. The CrewKube gate loads session and long-term memory and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
 <figure id="figure-10-1">
-  <img alt="Memory: the runner holds working memory for one run only; the CrewKube gate checks the caller and the user, loads session memory for this conversation from the session store, and reaches long-term memory in an AgentMemory, scoped to that user, in the memory store" src="../../assets/diagrams/memory-overview.svg" />
+  <img alt="Memory: the runner holds working memory for one run only; the gate checks the caller and the user, loads session memory for this conversation from the session store, and reaches long-term memory in an AgentMemory, scoped to that user, in the memory store" src="../../assets/diagrams/memory-overview.svg" />
 <br />
 <figcaption>Figure 10.1 · The runner keeps nothing; the gate loads and scopes memory</figcaption>
 </figure>
