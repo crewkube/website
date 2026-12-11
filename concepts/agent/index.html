@@ -1235,7 +1235,7 @@
 <h1 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
 <p>An <code>Agent</code> declares one executable agent. Applying it creates everything the agent needs to run and be called.</p>
 <figure id="figure-2-1">
-  <img alt="An Agent resource with instructions, model, interfaces, tools, limits, and workload is reconciled by the operator into a Service and a Pod that runs the CrewKube proxy and the runner" src="../../assets/diagrams/agent-overview.svg" />
+  <img alt="An Agent resource with instructions, model, interfaces, tools, limits, and workload is reconciled by the operator into a Service and a Pod that runs the CrewKube gate and the runner" src="../../assets/diagrams/agent-overview.svg" />
 <br />
 <figcaption>Figure 2.1 · One Agent resource becomes one running, callable service</figcaption>
 </figure>
@@ -1346,11 +1346,11 @@
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
 <p>For each Agent, the operator creates and owns:</p>
 <ul>
-<li>a <strong>Deployment</strong> running the runner and the <a href="../runner/#the-crewkube-proxy">CrewKube proxy</a></li>
+<li>a <strong>Deployment</strong> running the runner and the <a href="../runner/#the-crewkube-gate">CrewKube gate</a></li>
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>a <strong>ConfigMap</strong> holding the effective configuration</li>
-<li>an <strong>ingress NetworkPolicy</strong> that admits only the proxy, and an <strong>egress NetworkPolicy</strong>, where the network plugin enforces them</li>
+<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong>, where the network plugin enforces them</li>
 <li>a <strong>PodDisruptionBudget</strong> when the agent runs more than one replica</li>
 </ul>
 <figure id="figure-2-2">

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 340 172" width="476" height="241" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Model invocation: the runner sends its model request with the run execution token to the proxy; the proxy checks the token and budget, swaps in the real provider credential, forwards the request, counts tokens, and returns the response</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 340 172" width="476" height="241" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Model invocation: the runner sends its model request with the run execution token to the gate; the gate checks the token and budget, swaps in the real provider credential, forwards the request, counts tokens, and returns the response</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <path d="M63.3333 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="14.0" y="26" width="98.66666666666667" height="22" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".12"/>
 <text x="63.3333" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
 <path d="M170 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="120.66666666666666" y="26" width="98.66666666666667" height="22" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
-<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">CrewKube proxy</text>
+<text x="170" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">CrewKube gate</text>
 <path d="M276.667 50 V182" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="227.33333333333334" y="26" width="98.66666666666667" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
 <text x="276.667" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Model provider</text>

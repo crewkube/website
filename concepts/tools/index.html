@@ -1125,7 +1125,7 @@
 <h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h1>
 <p>A <strong>tool</strong> is an operation an agent may call: a peer agent, an HTTP service, an MCP tool, or a local handler. It is the outbound side of an agent. The inbound side, what callers may ask the agent, is its <a href="../interfaces/#interfaces-and-tools">interfaces</a>.</p>
 <figure id="figure-4-1">
-  <img alt="An agent declares tools, each bound to one target; agent, service, and MCP targets are called through the CrewKube proxy; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
+  <img alt="An agent declares tools, each bound to one target; agent, service, and MCP targets are called through the CrewKube gate; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
 <br />
 <figcaption>Figure 4.1 · An agent reaches other systems only through its declared tools</figcaption>
 </figure>
@@ -1184,13 +1184,13 @@
 <p>Declaring a tool tells the agent where to call. Whether the call is allowed is decided by the destination, for a peer agent by its <code>allowedCallers</code>. See <a href="../security/">Security</a>.</p>
 </div>
 <h2 id="how-a-tool-call-works">How a tool call works<a class="headerlink" href="#how-a-tool-call-works" title="Permanent link">&para;</a></h2>
-<p><strong>The agent decides which tool to call; the CrewKube proxy decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the proxy. The proxy validates the arguments, adds the agent's identity and the user context, counts the call against the budget, records it in the run, and forwards it. The runner never holds a credential and needs no MCP client.</p>
+<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity and the user context, counts the call against the budget, records it in the run, and forwards it. The runner never holds a credential and needs no MCP client.</p>
 <figure id="figure-4-2">
-  <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the CrewKube proxy" src="../../assets/diagrams/tool-adapter.svg" />
+  <img alt="One tool route for every target: a generic tool adapter in the runner; argument validation and authorization in the CrewKube gate" src="../../assets/diagrams/tool-adapter.svg" />
 <br />
 <figcaption>Figure 4.2 · One tool route for every target</figcaption>
 </figure>
-<p><code>local</code> tools run inside the runner, outside the proxy's checks and budget, so keep them deterministic and free of credentials. Tools that need their own credentials run as a separate Service.</p>
+<p><code>local</code> tools run inside the runner, outside the gate's checks and budget, so keep them deterministic and free of credentials. Tools that need their own credentials run as a separate Service.</p>
 <h2 id="tools-or-flows">Tools or flows<a class="headerlink" href="#tools-or-flows" title="Permanent link">&para;</a></h2>
 <p>Tools describe what an agent <em>may</em> call; the agent decides at runtime. When steps <em>must</em> run in a fixed order, in parallel, or with approval, use a <a href="../flows/">Flow</a>, or have any workflow engine call agent interfaces like any other service.</p>
 

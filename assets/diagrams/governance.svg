@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 340 170" width="476" height="238" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Governance: the agent author writes the Agent with its limits and guardrails; the policy admin writes the AgentPolicy with ceilings and required guardrails; the operator merges both into one effective configuration per agent and refuses violations; the CrewKube proxy enforces it on every request and calls optional guard agents for model-based checks</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 340 170" width="476" height="238" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Governance: the agent author writes the Agent with its limits and guardrails; the policy admin writes the AgentPolicy with ceilings and required guardrails; the operator merges both into one effective configuration per agent and refuses violations; the CrewKube gate enforces it on every request and calls optional guard agents for model-based checks</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <rect x="10" y="10" width="90" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
 <text x="55" y="24.25" text-anchor="middle" font-size="9" font-weight="bold">Agent author</text>
 <text x="55" y="33.75" text-anchor="middle" font-size="6.5">role crewkube-agent-author</text>
@@ -23,12 +23,12 @@
 <text x="283" y="132" text-anchor="middle" font-size="7">one per agent</text>
 <path d="M283 68 L283 106 M280.6 101.6 L283 106 L285.4 101.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
 <rect x="118" y="108" width="100" height="34" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
-<text x="168" y="122" text-anchor="middle" font-size="9" font-weight="bold">CrewKube proxy</text>
+<text x="168" y="122" text-anchor="middle" font-size="9" font-weight="bold">CrewKube gate</text>
 <text x="168" y="132" text-anchor="middle" font-size="7">enforces every request</text>
 <path d="M234 125 L220 125 M224.4 122.6 L220 125 L224.4 127.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
 <rect x="10" y="108" width="90" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1" stroke-dasharray="4 3"/>
 <text x="55" y="122" text-anchor="middle" font-size="9" font-weight="bold">Guard agent</text>
 <text x="55" y="132" text-anchor="middle" font-size="7">verdict: allow, reason</text>
 <path d="M116 125 L102 125 M106.4 122.6 L102 125 L106.4 127.4 M111.6 127.4 L116 125 L111.6 122.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
-<text x="170" y="162" text-anchor="middle" font-size="8">Evaluated once by the operator · enforced on every request by the proxy</text>
+<text x="170" y="162" text-anchor="middle" font-size="8">Evaluated once by the operator · enforced on every request by the gate</text>
 </svg>

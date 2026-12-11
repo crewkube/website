@@ -1191,9 +1191,9 @@
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
 <p>CrewKube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
 <h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
-<p>A runner is never trusted to enforce its own limits. The <strong>CrewKube proxy</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
+<p>A runner is never trusted to enforce its own limits. The <strong>CrewKube gate</strong>, a sidecar in every agent Pod, enforces them, whichever runner is used:</p>
 <figure id="figure-8-1">
-  <img alt="Enforcement outside the runner: callers reach only the proxy, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" />
+  <img alt="Enforcement outside the runner: callers reach only the gate, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" />
 <br />
 <figcaption>Figure 8.1 · Enforcement outside the runner</figcaption>
 </figure>
@@ -1207,11 +1207,11 @@
 <tbody>
 <tr>
 <td>Inbound</td>
-<td>The proxy owns the Service port and the runner listens on loopback only, so every call passes authorization, schema validation, deadlines, and budgets. An ingress NetworkPolicy admits only the proxy's ports.</td>
+<td>The gate owns the Service port and the runner listens on loopback only, so every call passes authorization, schema validation, deadlines, and budgets. An ingress NetworkPolicy admits only the gate's ports.</td>
 </tr>
 <tr>
 <td>Credentials</td>
-<td>Model keys and tokens are mounted into the proxy only. A runner that tries to call a model, tool, or peer around the proxy has no credentials, and the destination refuses.</td>
+<td>Model keys and tokens are mounted into the gate only. A runner that tries to call a model, tool, or peer around the gate has no credentials, and the destination refuses.</td>
 </tr>
 <tr>
 <td>Network</td>
@@ -1266,7 +1266,7 @@
 </tr>
 <tr>
 <td>Guardrails</td>
-<td>Input and output checks in the proxy: built-in patterns, rules on typed data, and guard agents (planned). See <a href="../interfaces/#guardrails">Guardrails</a>.</td>
+<td>Input and output checks in the gate: built-in patterns, rules on typed data, and guard agents (planned). See <a href="../interfaces/#guardrails">Guardrails</a>.</td>
 </tr>
 <tr>
 <td>Audit</td>
@@ -1278,7 +1278,7 @@
 </tr>
 <tr>
 <td>SSRF</td>
-<td>The proxy forwards only to declared targets and the model endpoint, and refuses cloud metadata and link-local addresses.</td>
+<td>The gate forwards only to declared targets and the model endpoint, and refuses cloud metadata and link-local addresses.</td>
 </tr>
 <tr>
 <td>Sessions</td>
@@ -1286,7 +1286,7 @@
 </tr>
 <tr>
 <td>Memory</td>
-<td>Long-term memory is kept per user or per calling service. The proxy picks the partition, never the model, so an agent cannot read another user's records. Every save is checked by guardrails; records expire and can be deleted.</td>
+<td>Long-term memory is kept per user or per calling service. The gate picks the partition, never the model, so an agent cannot read another user's records. Every save is checked by guardrails; records expire and can be deleted.</td>
 </tr>
 <tr>
 <td>Delegation</td>
@@ -1317,7 +1317,7 @@
 </tr>
 <tr>
 <td>Approved custom runner from an allowed, verified registry</td>
-<td>Restricted Pod, proxy enforcement</td>
+<td>Restricted Pod, gate enforcement</td>
 </tr>
 <tr>
 <td>Runner that executes generated code</td>
@@ -1329,11 +1329,11 @@
 </tr>
 </tbody>
 </table>
-<p>Ordinary Pods are not sufficient isolation for arbitrary untrusted code. A NetworkPolicy applies to the whole Pod, not to one container, so it cannot stop a malicious runner from calling directly what the proxy may call. Missing credentials stop it at authenticated destinations; elsewhere only an egress gateway or a sandbox does.</p>
+<p>Ordinary Pods are not sufficient isolation for arbitrary untrusted code. A NetworkPolicy applies to the whole Pod, not to one container, so it cannot stop a malicious runner from calling directly what the gate may call. Missing credentials stop it at authenticated destinations; elsewhere only an egress gateway or a sandbox does.</p>
 <figure id="figure-8-2">
-  <img alt="What stops a runner that bypasses the proxy: missing credentials, then egress policy or gateway" src="../../assets/diagrams/runner-bypass.svg" />
+  <img alt="What stops a runner that bypasses the gate: missing credentials, then egress policy or gateway" src="../../assets/diagrams/runner-bypass.svg" />
 <br />
-<figcaption>Figure 8.2 · What stops a runner that bypasses the proxy</figcaption>
+<figcaption>Figure 8.2 · What stops a runner that bypasses the gate</figcaption>
 </figure>
 <h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
 <p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. CrewKube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed.</p>

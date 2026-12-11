@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 340 154" width="476" height="216" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Memory: the runner holds working memory for one run only; the CrewKube proxy checks the caller and the user, loads session memory for this conversation from the session store, and reaches long-term memory in an AgentMemory, scoped to that user, in the memory store</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 340 154" width="476" height="216" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Memory: the runner holds working memory for one run only; the CrewKube gate checks the caller and the user, loads session memory for this conversation from the session store, and reaches long-term memory in an AgentMemory, scoped to that user, in the memory store</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <rect x="10" y="26" width="74" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
 <text x="47" y="41" text-anchor="middle" font-size="9" font-weight="bold">Caller</text>
 <text x="47" y="51" text-anchor="middle" font-size="7">user: alice</text>
 <path d="M84 44 L110 44 M105.6 46.4 L110 44 L105.6 41.6" stroke="#0d9488" stroke-width="1.2" fill="none"/>
 <rect x="112" y="18" width="104" height="52" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
-<text x="164" y="36" text-anchor="middle" font-size="9" font-weight="bold">CrewKube proxy</text>
+<text x="164" y="36" text-anchor="middle" font-size="9" font-weight="bold">CrewKube gate</text>
 <text x="164" y="46" text-anchor="middle" font-size="7">checks the caller</text>
 <text x="164" y="56" text-anchor="middle" font-size="7">sets every scope</text>
 <path d="M216 44 L242 44 M237.6 46.4 L242 44 L237.6 41.6 M220.4 41.6 L216 44 L220.4 46.4" stroke="#0d9488" stroke-width="1.2" fill="none"/>
@@ -20,5 +20,5 @@
 <rect x="180" y="98" width="150" height="36" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1" stroke-dasharray="4 3"/>
 <text x="255" y="113" text-anchor="middle" font-size="9" font-weight="bold">Long-term memory</text>
 <text x="255" y="123" text-anchor="middle" font-size="7">AgentMemory · alice only · memory store</text>
-<text x="170" y="154" text-anchor="middle" font-size="8">The runner keeps nothing between requests; the proxy loads and scopes the rest</text>
+<text x="170" y="154" text-anchor="middle" font-size="8">The runner keeps nothing between requests; the gate loads and scopes the rest</text>
 </svg>

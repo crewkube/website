@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 340 232" width="476" height="325" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Session turn: the caller sends a turn with a session ID; the proxy loads the history from the session store and locks the session, sends input and history to the runner, validates the typed result, appends the turn, and returns the result</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 340 232" width="476" height="325" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Session turn: the caller sends a turn with a session ID; the gate loads the history from the session store and locks the session, sends input and history to the runner, validates the typed result, appends the turn, and returns the result</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <path d="M50 50 V242" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="14.0" y="26" width="72.0" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
 <text x="50" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Caller</text>
 <path d="M130 50 V242" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="94.0" y="26" width="72.0" height="22" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
-<text x="130" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">CrewKube proxy</text>
+<text x="130" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">CrewKube gate</text>
 <path d="M210 50 V242" stroke="#8993a3" stroke-dasharray="3 3" fill="none"/>
 <rect x="174.0" y="26" width="72.0" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".12"/>
 <text x="210" y="38.75" text-anchor="middle" font-size="8.5" font-weight="bold">Session store</text>

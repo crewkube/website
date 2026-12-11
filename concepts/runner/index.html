@@ -758,10 +758,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-crewkube-proxy" class="md-nav__link">
+  <a href="#the-crewkube-gate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The CrewKube proxy
+        The CrewKube gate
       </span>
     </span>
   </a>
@@ -1125,10 +1125,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-crewkube-proxy" class="md-nav__link">
+  <a href="#the-crewkube-gate" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The CrewKube proxy
+        The CrewKube gate
       </span>
     </span>
   </a>
@@ -1258,11 +1258,11 @@
 
 <h1 id="runner">Runner<a class="headerlink" href="#runner" title="Permanent link">&para;</a></h1>
 <h2 id="runner_1">Runner<a class="headerlink" href="#runner_1" title="Permanent link">&para;</a></h2>
-<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube proxy, and the runtime contract is the boundary between them.</p>
+<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube gate, and the runtime contract is the boundary between them.</p>
 <figure id="figure-7-1">
-  <img alt="Every agent Pod runs the CrewKube proxy, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
+  <img alt="Every agent Pod runs the CrewKube gate, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
 <br />
-<figcaption>Figure 7.1 · The runtime contract separates the CrewKube proxy from any runner</figcaption>
+<figcaption>Figure 7.1 · The runtime contract separates the CrewKube gate from any runner</figcaption>
 </figure>
 <p>CrewKube sits one level above agent frameworks. Which framework runs an agent is an implementation detail, like choosing Spring Boot or Quarkus for a microservice.</p>
 <figure id="figure-7-2">
@@ -1279,7 +1279,7 @@
 <li><strong>No code needed.</strong> The built-in runner is generic: it builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>
 <li><strong>Local tools</strong> are Python functions in an image built on the CrewKube runner image.</li>
 </ul>
-<p>It is a Python service (Pydantic AI, FastAPI, Uvicorn, HTTPX, OpenTelemetry) with one asynchronous worker per container. It supports a documented subset of JSON Schema for output types; the proxy validates full JSON Schema 2020-12.</p>
+<p>It is a Python service (Pydantic AI, FastAPI, Uvicorn, HTTPX, OpenTelemetry) with one asynchronous worker per container. It supports a documented subset of JSON Schema for output types; the gate validates full JSON Schema 2020-12.</p>
 <figure id="figure-7-3">
   <img alt="Generic and custom runners: the built-in runner needs only YAML; a custom runner adds an adapter and its own code" src="../../assets/diagrams/generic-custom-runner.svg" />
 <br />
@@ -1291,7 +1291,7 @@
 <p>Custom runners will be documented as supported once a second runner passes the runtime contract tests (planned for v0.3).</p>
 </div>
 <figure id="figure-7-4">
-  <img alt="Runner ecosystem: every runner implements the runtime contract under the proxy" src="../../assets/diagrams/runner-ecosystem.svg" />
+  <img alt="Runner ecosystem: every runner implements the runtime contract under the gate" src="../../assets/diagrams/runner-ecosystem.svg" />
 <br />
 <figcaption>Figure 7.4 · Runner ecosystem</figcaption>
 </figure>
@@ -1314,7 +1314,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>incident-gate</code></td>
+<td><code>incident-check</code></td>
 <td>A minimal decision runner</td>
 <td>Decide quickly whether an incident needs attention</td>
 </tr>
@@ -1343,10 +1343,10 @@
 <p>You get the same pattern with the built-in runner, a small model, and an enum output schema. A dedicated decision runner pays off when a specialized model gives better calibrated confidence. Hosted decision models send the input outside your cluster.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
 <p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
-<h3 id="the-crewkube-proxy">The CrewKube proxy<a class="headerlink" href="#the-crewkube-proxy" title="Permanent link">&para;</a></h3>
-<p>Every agent Pod runs two containers: the runner and the <strong>CrewKube proxy</strong>, a sidecar that is the same for every runner. The proxy owns the agent's Service port; the runner listens on loopback only. <strong>The proxy is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
+<h3 id="the-crewkube-gate">The CrewKube gate<a class="headerlink" href="#the-crewkube-gate" title="Permanent link">&para;</a></h3>
+<p>Every agent Pod runs two containers: the runner and the <strong>CrewKube gate</strong>, a sidecar that is the same for every runner. It is the agent's only way in and out: every call into or out of the runner passes through it, and it enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners. The gate owns the agent's Service port; the runner listens on loopback only. <strong>The gate is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
 <figure id="figure-7-5">
-  <img alt="Agent Pod: the proxy is the infrastructure runtime, the runner the intelligence runtime" src="../../assets/diagrams/agent-pod.svg" />
+  <img alt="Agent Pod: the gate is the infrastructure runtime, the runner the intelligence runtime" src="../../assets/diagrams/agent-pod.svg" />
 <br />
 <figcaption>Figure 7.5 · Agent Pod: two runtimes, one contract</figcaption>
 </figure>
@@ -1354,7 +1354,7 @@
 <table>
 <thead>
 <tr>
-<th>CrewKube proxy</th>
+<th>CrewKube gate</th>
 <th>Runner</th>
 </tr>
 </thead>
@@ -1373,7 +1373,7 @@
 </tr>
 <tr>
 <td>Holds model and tool credentials, validates tool arguments, and forwards model, tool, and peer calls</td>
-<td>Builds the prompt, chooses tools, interprets their results; calls models and tools through the proxy</td>
+<td>Builds the prompt, chooses tools, interprets their results; calls models and tools through the gate</td>
 </tr>
 <tr>
 <td>Enforces deadlines and budgets; exports metrics and traces</td>
@@ -1381,11 +1381,11 @@
 </tr>
 </tbody>
 </table>
-<p>Security therefore never depends on runner code, and a custom runner only has to implement the agent loop: asynchronous runs, sessions, events, budgets, and authorization come from the proxy. <strong>The runner decides which tool to call; the proxy decides whether the call is permitted.</strong></p>
+<p>Security therefore never depends on runner code, and a custom runner only has to implement the agent loop: asynchronous runs, sessions, events, budgets, and authorization come from the gate. <strong>The runner decides which tool to call; the gate decides whether the call is permitted.</strong></p>
 <figure id="figure-7-6">
-  <img alt="One run: the proxy creates the run, the runner reasons, every model and tool call is authorized by the proxy, and the proxy validates the output" src="../../assets/diagrams/execution-lifecycle.svg" />
+  <img alt="One run: the gate creates the run, the runner reasons, every model and tool call is authorized by the gate, and the gate validates the output" src="../../assets/diagrams/execution-lifecycle.svg" />
 <br />
-<figcaption>Figure 7.6 · One run: the runner decides, the proxy permits</figcaption>
+<figcaption>Figure 7.6 · One run: the runner decides, the gate permits</figcaption>
 </figure>
 <h3 id="contract-areas">Contract areas<a class="headerlink" href="#contract-areas" title="Permanent link">&para;</a></h3>
 <table>
@@ -1398,15 +1398,15 @@
 <tbody>
 <tr>
 <td>Configuration</td>
-<td>The operator mounts the agent's effective configuration as one file. Credentials go to the proxy only.</td>
+<td>The operator mounts the agent's effective configuration as one file. Credentials go to the gate only.</td>
 </tr>
 <tr>
 <td>Inbound</td>
-<td>The proxy calls <code>POST /v1/execute</code> on the runner (<code>127.0.0.1:8081</code>) with the run ID, a short-lived execution token, the interface, the validated input, the remaining limits, and, for sessions, the earlier turns.</td>
+<td>The gate calls <code>POST /v1/execute</code> on the runner (<code>127.0.0.1:8081</code>) with the run ID, a short-lived execution token, the interface, the validated input, the remaining limits, and, for sessions, the earlier turns.</td>
 </tr>
 <tr>
 <td>Outbound</td>
-<td>The runner calls models and tools through loopback-only endpoints of the proxy, always with the run's execution token. Model calls use each provider's own API with the proxy as base URL; the proxy swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the proxy validates the arguments.</td>
+<td>The runner calls models and tools through loopback-only endpoints of the gate, always with the run's execution token. Model calls use each provider's own API with the gate as base URL; the gate swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the gate validates the arguments.</td>
 </tr>
 <tr>
 <td>Isolation</td>
@@ -1414,7 +1414,7 @@
 </tr>
 <tr>
 <td>Health</td>
-<td><code>GET /health/live</code> and <code>GET /health/ready</code>, reached through the proxy. Readiness fails on invalid configuration or missing capabilities.</td>
+<td><code>GET /health/live</code> and <code>GET /health/ready</code>, reached through the gate. Readiness fails on invalid configuration or missing capabilities.</td>
 </tr>
 <tr>
 <td>Capabilities</td>
@@ -1426,15 +1426,15 @@
 </tr>
 <tr>
 <td>Telemetry</td>
-<td>OpenTelemetry export through the proxy, using the GenAI semantic conventions. The runner has no network access of its own.</td>
+<td>OpenTelemetry export through the gate, using the GenAI semantic conventions. The runner has no network access of its own.</td>
 </tr>
 </tbody>
 </table>
 <p>Contract tests check a runner image against the contract; the built-in runner passes them from v0.2. Candidates for the second runner are LangGraph, CrewAI, the OpenAI Agents SDK, and the Claude Agent SDK.</p>
 <figure id="figure-7-7">
-  <img alt="Model calls go through the proxy: the runner sends the execution token, the proxy swaps in the real credential" src="../../assets/diagrams/model-invocation.svg" />
+  <img alt="Model calls go through the gate: the runner sends the execution token, the gate swaps in the real credential" src="../../assets/diagrams/model-invocation.svg" />
 <br />
-<figcaption>Figure 7.7 · Model calls go through the proxy</figcaption>
+<figcaption>Figure 7.7 · Model calls go through the gate</figcaption>
 </figure>
 <p>Tool calls take the same path; see <a href="../tools/#figure-4-2">Figure 4.2</a>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>

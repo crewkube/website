@@ -1260,9 +1260,9 @@
 </div>
 <p>An <strong>AgentPolicy</strong> sets rules for the agents of a namespace: which models they may use, how far their limits may go, and which guardrails they must have. Agent authors write agents; a namespace admin writes the policy, and authors cannot weaken it.</p>
 <figure id="figure-9-1">
-  <img alt="The agent author writes the Agent, the policy admin writes the AgentPolicy; the operator merges both into one effective configuration per agent and refuses violations; the CrewKube proxy enforces it on every request and calls optional guard agents" src="../../assets/diagrams/governance.svg" />
+  <img alt="The agent author writes the Agent, the policy admin writes the AgentPolicy; the operator merges both into one effective configuration per agent and refuses violations; the CrewKube gate enforces it on every request and calls optional guard agents" src="../../assets/diagrams/governance.svg" />
 <br />
-<figcaption>Figure 9.1 · Evaluated once by the operator, enforced on every request by the proxy</figcaption>
+<figcaption>Figure 9.1 · Evaluated once by the operator, enforced on every request by the gate</figcaption>
 </figure>
 <h2 id="limits-guardrails-and-policies">Limits, guardrails, and policies<a class="headerlink" href="#limits-guardrails-and-policies" title="Permanent link">&para;</a></h2>
 <p>Three things, each with one job:</p>
@@ -1382,12 +1382,12 @@
 <td>When an agent or a policy changes: merges them, and refuses or suspends agents that break a <code>Hard</code> rule.</td>
 </tr>
 <tr>
-<td><strong>CrewKube proxy</strong></td>
+<td><strong>CrewKube gate</strong></td>
 <td>On every request: limits, ceilings, and every guardrail. It never reads policies itself.</td>
 </tr>
 <tr>
 <td><strong>Guard agent</strong></td>
-<td>On request of a guardrail: answers allow or block with a reason. The proxy acts on it.</td>
+<td>On request of a guardrail: answers allow or block with a reason. The gate acts on it.</td>
 </tr>
 <tr>
 <td><strong>Runner</strong></td>
