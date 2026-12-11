@@ -1411,7 +1411,7 @@
 </table>
 <p>The built-in engine is deliberately small, and its limits are explicit: 20 steps per flow, 100 active runs per namespace, 256 KiB of step output per run (pass larger data as references), 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, runs kept for 7 days, and no open loops, sub-flows, or compensation steps. If you need more, switch the engine or call agents from any workflow engine directly. Adapters for Temporal and Dapr Workflow are candidates for later.</p>
 <h2 id="skip-expensive-steps">Skip expensive steps<a class="headerlink" href="#skip-expensive-steps" title="Permanent link">&para;</a></h2>
-<p>Put a fast <a href="../runner/#mix-runners-per-agent">decision agent</a> first, and run the expensive agents only when it says so:</p>
+<p>Put a fast agent with a <a href="../interfaces/#decisions">decision interface</a> first, and run the expensive agents only when it says so:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">steps</span><span class="p">:</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decide</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">call</span><span class="p">:</span>

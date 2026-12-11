@@ -740,6 +740,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#small-and-local-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small and local models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1107,6 +1118,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#small-and-local-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small and local models
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1315,7 +1337,7 @@
 <tbody>
 <tr>
 <td><code>incident-check</code></td>
-<td>A minimal decision runner</td>
+<td>Built-in, with a small local model</td>
 <td>Decide quickly whether an incident needs attention</td>
 </tr>
 <tr>
@@ -1330,17 +1352,19 @@
 </tr>
 </tbody>
 </table>
-<p>A <strong>decision runner</strong> has no agent loop and no tools. It makes one call to a decision or classification model (for example Jev from TypeSafe AI) or a small LLM, and returns a label from a fixed set:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">instructions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Decide whether an incident needs a human.</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/team/runner-decision:0.1.0</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">interfaces</span><span class="p">:</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decide</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">      </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span><span class="w">          </span><span class="c1"># output schema: {"decision": "escalate" | "auto-resolve" | "ignore", "confidence": number}</span>
+<h3 id="small-and-local-models">Small and local models<a class="headerlink" href="#small-and-local-models" title="Permanent link">&para;</a></h3>
+<p>The built-in runner works with any OpenAI-compatible endpoint, so a model running inside your cluster works like a hosted one:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">model</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen3:4b</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
 </span></code></pre></div>
-<p>You get the same pattern with the built-in runner, a small model, and an enum output schema. A dedicated decision runner pays off when a specialized model gives better calibrated confidence. Hosted decision models send the input outside your cluster.</p>
+<ul>
+<li><strong>Private.</strong> Inputs never leave the cluster. The CrewKube gate still forwards and counts every call.</li>
+<li><strong>Cheap and fast</strong> for small tasks: <a href="../interfaces/#decisions">decisions</a>, short extractions, classification.</li>
+<li><strong>Not for everything.</strong> Long tool loops and multi-step reasoning need larger models. Measure with evaluation before you choose.</li>
+</ul>
+<p>Run the model with Ollama, vLLM, or your model gateway. CrewKube connects to it; it does not deploy models.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
 <p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
 <h3 id="the-crewkube-gate">The CrewKube gate<a class="headerlink" href="#the-crewkube-gate" title="Permanent link">&para;</a></h3>
