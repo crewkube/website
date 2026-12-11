@@ -252,6 +252,8 @@
       
         
       
+        
+      
     
     
     
@@ -417,6 +419,8 @@
       
         
           
+        
+      
         
       
         
@@ -826,6 +830,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1139,6 +1170,8 @@
       
         
       
+        
+      
     
     
     
@@ -1342,12 +1375,13 @@
 <figcaption>Figure 3.6 · One session turn</figcaption>
 </figure>
 <ul>
-<li><strong>Your sessions only.</strong> A session belongs to the user in the user context (or to the calling service when there is no user). Another user with the same session ID gets <code>SessionNotFound</code>.</li>
+<li><strong>Your sessions only.</strong> A session belongs to the user in the user context (or to the calling service when there is no user). Another user with the same session ID gets <code>SessionNotFound</code>. For group conversations, a session can belong to the calling service instead (<a href="../memory/#session-memory">Memory</a>).</li>
 <li><strong>One turn at a time.</strong> A concurrent turn gets <code>SessionBusy</code>. <code>If-Match</code> with the expected turn count makes retries safe: a turn is never added twice.</li>
 <li><strong>Only successful turns count.</strong> A failed, cancelled, or interrupted turn leaves the history unchanged.</li>
 <li><strong>Inputs and outputs only.</strong> Tool results are not kept, so a prompt injection in one tool result cannot steer later turns.</li>
 <li><strong>Streaming.</strong> With <code>Accept: text/event-stream</code>, text arrives as it is written, followed by the validated output.</li>
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
+<li><strong>Session state.</strong> An optional <code>stateSchema</code> lets the agent carry a small, validated state from turn to turn (<a href="../memory/#session-memory">Memory</a>).</li>
 </ul>
 <p>Sessions need a session store (Redis or PostgreSQL). Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
 

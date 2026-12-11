@@ -20,7 +20,7 @@
         <link rel="prev" href="../security/">
       
       
-        <link rel="next" href="../../reference/">
+        <link rel="next" href="../memory/">
       
       
         
@@ -252,6 +252,8 @@
       
         
       
+        
+      
     
     
     
@@ -417,6 +419,8 @@
       
         
           
+        
+      
         
       
         
@@ -853,6 +857,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1193,6 +1224,8 @@
       
         
       
+        
+      
     
     
     
@@ -1282,9 +1315,10 @@
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nt">enforcement</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Soft</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">budget</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxDuration</span><span class="p">:</span><span class="w"> </span><span class="nv">2m</span><span class="p p-Indicator">,</span><span class="nt"> maxModelCalls</span><span class="p">:</span><span class="w"> </span><span class="nv">20</span><span class="p p-Indicator">,</span><span class="nt"> maxTokens</span><span class="p">:</span><span class="w"> </span><span class="nv">200000</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="nt">sessions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enforcement</span><span class="p">:</span><span class="w"> </span><span class="nv">Hard</span><span class="p p-Indicator">,</span><span class="nt"> maxTtl</span><span class="p">:</span><span class="w"> </span><span class="nv">7d</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="nt">guardrails</span><span class="p">:</span><span class="w">                    </span><span class="c1"># added to every matching agent</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[{</span><span class="nt"> check</span><span class="p">:</span><span class="w"> </span><span class="nv">pii</span><span class="p p-Indicator">,</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="nv">redact</span><span class="w"> </span><span class="p p-Indicator">}]</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> check</span><span class="p">:</span><span class="w"> </span><span class="nv">secrets</span><span class="p p-Indicator">,</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="nv">block</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> enforcement</span><span class="p">:</span><span class="w"> </span><span class="nv">Hard</span><span class="p p-Indicator">,</span><span class="nt"> maxRetention</span><span class="p">:</span><span class="w"> </span><span class="nv">90d</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="nt">guardrails</span><span class="p">:</span><span class="w">                    </span><span class="c1"># added to every matching agent</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[{</span><span class="nt"> check</span><span class="p">:</span><span class="w"> </span><span class="nv">pii</span><span class="p p-Indicator">,</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="nv">redact</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> check</span><span class="p">:</span><span class="w"> </span><span class="nv">secrets</span><span class="p p-Indicator">,</span><span class="nt"> action</span><span class="p">:</span><span class="w"> </span><span class="nv">block</span><span class="w"> </span><span class="p p-Indicator">}]</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -1317,6 +1351,10 @@
 <tr>
 <td><code>sessions.maxTtl</code></td>
 <td>The longest time a conversation may be kept.</td>
+</tr>
+<tr>
+<td><code>memory.maxRetention</code></td>
+<td>The longest time a <a href="../memory/">memory</a> used by the agents may keep a record (v0.4).</td>
 </tr>
 </tbody>
 </table>
@@ -1457,13 +1495,13 @@
         
         
           
-          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Reference">
+          <a href="../memory/" class="md-footer__link md-footer__link--next" aria-label="Next: Memory">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Reference
+                Memory
               </div>
             </div>
             <div class="md-footer__button md-icon">

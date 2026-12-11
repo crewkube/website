@@ -252,6 +252,8 @@
       
         
       
+        
+      
     
     
     
@@ -417,6 +419,8 @@
       
         
           
+        
+      
         
       
         
@@ -820,6 +824,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -1127,6 +1158,8 @@
       
         
       
+        
+      
     
     
     
@@ -1250,6 +1283,10 @@
 <tr>
 <td>Sessions</td>
 <td>A session belongs to one user (or one calling service). Every turn is checked against the owner, history keeps no tool results, and sessions expire and can be deleted.</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Long-term memory is kept per user or per calling service. The proxy picks the partition, never the model, so an agent cannot read another user's records. Every save is checked by guardrails; records expire and can be deleted.</td>
 </tr>
 <tr>
 <td>Delegation</td>

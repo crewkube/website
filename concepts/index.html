@@ -252,6 +252,8 @@
       
         
       
+        
+      
     
     
     
@@ -417,6 +419,8 @@
       
         
           
+        
+      
         
       
         
@@ -695,6 +699,33 @@
     
   
   Policies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Memory
 
     
   </span>
@@ -1014,6 +1045,8 @@
       
         
       
+        
+      
     
     
     
@@ -1094,6 +1127,10 @@
 <td>Rules a namespace admin sets for its agents: allowed models, limit ceilings, required guardrails.</td>
 </tr>
 <tr>
+<td><a href="memory/#long-term-memory">AgentMemory</a></td>
+<td>Long-term memory that agents share, kept per user or per calling service, scoped by the proxy.</td>
+</tr>
+<tr>
 <td>Application</td>
 <td>Optional grouping of agents with aggregate status.</td>
 </tr>
@@ -1124,6 +1161,10 @@
 <tr>
 <td><a href="interfaces/#sessions">Session</a></td>
 <td>A conversation with an agent. The proxy keeps each user's history in a session store; the runner stays stateless.</td>
+</tr>
+<tr>
+<td><a href="memory/">Memory</a></td>
+<td>What an agent remembers: within one run, within one session, and across sessions in an <code>AgentMemory</code>.</td>
 </tr>
 </tbody>
 </table>
