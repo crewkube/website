@@ -1336,7 +1336,7 @@
 <tbody>
 <tr>
 <td><a href="../tools/#how-a-tool-call-works">Tool</a></td>
-<td>One route for every target type. The gate validates the arguments, checks that the tool is declared, and forwards the call over HTTP or MCP with the agent's own token, the user context, and the trace. The runner needs no MCP client.</td>
+<td>One route for every target type. The gate validates the arguments, checks that the tool is declared, and forwards the call over HTTP, MCP, or A2A with the agent's own token, the user context, and the trace. The runner needs no MCP client. A tool that needs <a href="../tools/#approval">approval</a> waits for an approver first. With <a href="../tools/#many-tools">tool search</a>, the gate also serves <code>tools_search</code> and <code>tools_call</code>.</td>
 </tr>
 <tr>
 <td>Peer agent</td>
@@ -1358,7 +1358,7 @@
 <figcaption>Figure 7.4 · Model calls go through the gate</figcaption>
 </figure>
 <p>Tool calls take the same path; see <a href="../tools/#figure-4-2">Figure 4.2</a>.</p>
-<p><strong>On the way back</strong>, the gate validates the output against the schema, runs the output guardrails, checks a decision's confidence, appends a successful turn to the session, and writes the audit record.</p>
+<p><strong>On the way back</strong>, the gate validates the output against the schema, runs the output guardrails, checks a decision's confidence, appends a successful turn to the session, and writes the audit record. Along the way it records the run's <a href="../interfaces/#timeline-and-run-events">timeline</a>, which callers can follow as it grows.</p>
 <h2 id="ports">Ports<a class="headerlink" href="#ports" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

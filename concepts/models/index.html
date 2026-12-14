@@ -1214,7 +1214,7 @@
 <div class="admonition info">
 <p class="admonition-title">Planned for v0.1</p>
 </div>
-<p>Agents never hold a model endpoint or key. An agent names a <strong>ModelProvider</strong> in its namespace, and the CrewKube gate calls the model through it. For providers with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> that holds the keys, so agent Pods never see a key and never reach the internet.</p>
+<p><strong>Bring your own model.</strong> Agents never hold a model endpoint or key. An agent names a <strong>ModelProvider</strong> in its namespace, and the CrewKube gate calls the model through it. For providers with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> that holds the keys, so agent Pods never see a key and never reach the internet.</p>
 <figure id="figure-9-1">
   <img alt="Model gateway: each agent's gate calls the namespace's model gateway, which checks the agent, adds the provider key, and is the only workload that leaves the cluster" src="../../assets/diagrams/model-gateway.svg" />
 <br />

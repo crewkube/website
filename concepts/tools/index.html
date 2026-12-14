@@ -645,6 +645,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Approval
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#many-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools-or-flows" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1080,6 +1102,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Approval
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#many-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tools-or-flows" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1251,6 +1295,10 @@
 <td>One named tool on an existing MCP server.</td>
 </tr>
 <tr>
+<td><code>a2a</code></td>
+<td>One skill of an A2A agent that CrewKube does not run, with an <code>inputSchema</code> and an optional credential (v0.4). Agents outside the cluster are reached only through the egress gateway.</td>
+</tr>
+<tr>
 <td><code>local</code></td>
 <td>A trusted handler packaged in the runner image (Python functions for the built-in runner).</td>
 </tr>
@@ -1274,6 +1322,34 @@
 <figcaption>Figure 4.2 · One tool route for remote targets</figcaption>
 </figure>
 <p><code>local</code> tools run inside the runner, outside the gate's checks and budget, so keep them deterministic and free of credentials. Tools that need their own credentials run as a separate Service.</p>
+<h2 id="approval">Approval<a class="headerlink" href="#approval" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.4</p>
+</div>
+<p>Some calls should not happen without a person: a refund, a deletion, a message to a customer. Mark the tool:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">tools</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">refundOrder</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Refund an order.</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">approval</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">approvers</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-console</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15m</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">target</span><span class="p">:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">…</span>
+</span></code></pre></div>
+<p>When the agent calls it, the gate holds the call and the run shows <code>AwaitingApproval</code> with the tool and its arguments. An approver, for example a support console acting for a user, answers with <code>POST /v1/runs/{id}:approve</code> or <code>:reject</code>. Approved, the call goes out unchanged. Rejected or timed out, the agent gets a tool result that says so and why, and can continue another way. Every decision goes into the run's <a href="../interfaces/#timeline-and-run-events">timeline</a> and the audit log.</p>
+<p>The agent waits while the call is held, so approval works in asynchronous runs and within the run's deadline. For approvals that take hours or days, use an approval step in a <a href="../flows/">Flow</a>. An <a href="../policies/">agent policy</a> can require approval for matching tools.</p>
+<h2 id="many-tools">Many tools<a class="headerlink" href="#many-tools" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.3</p>
+</div>
+<p>Every declared tool costs prompt tokens, and a model with dozens of tools to choose from chooses worse, small models most of all. With <code>toolSearch</code>, the model sees only the tools you pin and finds the rest when it needs them:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">toolSearch</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span><span class="w">          </span><span class="c1"># applies when more than 20 tools are declared</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">pinned</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">lookupOrder</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># always shown</span>
+</span></code></pre></div>
+<p>The gate adds two tools: <code>tools_search</code> returns up to five matching tools with their descriptions and input schemas, and <code>tools_call</code> calls one of them. Search covers only the agent's declared tools, and every call is checked like a direct call, so nothing new becomes reachable. It works with every runner.</p>
 <h2 id="tools-or-flows">Tools or flows<a class="headerlink" href="#tools-or-flows" title="Permanent link">&para;</a></h2>
 <p>Tools describe what an agent <em>may</em> call; the agent decides at runtime. When steps <em>must</em> run in a fixed order, in parallel, or with approval, use a <a href="../flows/">Flow</a>, or have any workflow engine call agent interfaces like any other service.</p>
 
