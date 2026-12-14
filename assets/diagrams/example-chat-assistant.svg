@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" width="560" height="352" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Chat assistant: employees use a web chat that logs them in and passes the user to the it-helper agent; the agent has a session-enabled chat interface with streaming and guardrails; the gate keeps the conversation in the session store and the user memory and the shared IT knowledge in the memory store; a sync job run by IT staff keeps the knowledge up to date; the model is reached through the model gateway</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="20" y="6" width="80" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="19.6" text-anchor="middle" font-size="7.5" font-weight="bold">Employees</text>
+<rect x="8" y="38" width="324" height="152" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".03"/>
+<text x="324" y="184" text-anchor="end" font-size="7" font-weight="bold" fill="#64748b">KUBERNETES CLUSTER</text>
+<rect x="20" y="50" width="80" height="32" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="64.5" text-anchor="middle" font-size="7.5" font-weight="bold">Web chat</text>
+<text x="60.0" y="73.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">logs users in</text>
+<rect x="20" y="92" width="80" height="26" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="103.5" text-anchor="middle" font-size="7.5" font-weight="bold">Knowledge sync</text>
+<text x="60.0" y="112.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">job run by IT staff</text>
+<rect x="126" y="50" width="196" height="68" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="224" y="63" text-anchor="middle" font-size="8.5" font-weight="bold">it-helper</text>
+<rect x="134" y="70" width="88" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="178.0" y="77.8" text-anchor="middle" font-size="5.8">chat · session</text>
+<rect x="226" y="70" width="88" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="270.0" y="77.8" text-anchor="middle" font-size="5.8">streaming</text>
+<rect x="134" y="86" width="88" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="178.0" y="93.8" text-anchor="middle" font-size="5.8">guardrails: PII, secrets</text>
+<rect x="226" y="86" width="88" height="11" rx="3" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".15"/>
+<text x="270.0" y="93.8" text-anchor="middle" font-size="5.8">memory · knowledge</text>
+<text x="224" y="110" text-anchor="middle" font-size="6" fill-opacity=".75">gate · runner</text>
+<rect x="20" y="140" width="80" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="60.0" y="153.5" text-anchor="middle" font-size="7.5" font-weight="bold">Model gateway</text>
+<text x="60.0" y="162.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">holds the key</text>
+<rect x="126" y="140" width="92" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="172.0" y="153.5" text-anchor="middle" font-size="7.5" font-weight="bold">Session store</text>
+<text x="172.0" y="162.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">Redis · conversations</text>
+<rect x="230" y="140" width="92" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1" stroke-dasharray="4 3"/>
+<text x="276.0" y="153.5" text-anchor="middle" font-size="7.5" font-weight="bold">Memory store</text>
+<text x="276.0" y="162.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">user memory, IT knowledge</text>
+<rect x="20" y="196" width="80" height="14" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="60.0" y="205.6" text-anchor="middle" font-size="7.5" font-weight="bold">Model provider</text>
+<path d="M60 28 L60 49 M100 66 L125 66 M100 105 L125 105 M172 118 L172 139 M276 118 L276 139 M140 118 L140 130 L60 130 L60 139 M60 170 L60 195" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M56.6 45.6 L60 49 L63.4 45.6 M121.6 62.6 L125 66 L121.6 69.4 M121.6 101.6 L125 105 L121.6 108.4 M168.6 135.6 L172 139 L175.4 135.6 M272.6 135.6 L276 139 L279.4 135.6 M56.6 135.6 L60 139 L63.4 135.6 M56.6 191.6 L60 195 L63.4 191.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="64" y="36" text-anchor="start" font-size="6" fill-opacity=".75">chat</text>
+<text x="113" y="62" text-anchor="middle" font-size="6" fill-opacity=".75">turn</text>
+<text x="113" y="101" text-anchor="middle" font-size="6" fill-opacity=".75">facts</text>
+<text x="64" y="183" text-anchor="start" font-size="6" fill-opacity=".75">HTTPS</text>
+</svg>
