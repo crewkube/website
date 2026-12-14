@@ -1122,10 +1122,61 @@
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
 <p>CrewKube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
 <figure id="figure-1-1">
-  <img alt="An agentic microservice: ordinary callers use a typed HTTP/JSON interface; the agent runs as a Deployment and Service and uses models, tools, and peer agents" src="../assets/diagrams/core-architecture.svg" />
+  <img alt="An agentic microservice: an API gateway, services, and an event broker call the agent through named, versioned interfaces; the CrewKube gate checks every call and the runner reasons; through the gate the agent calls deterministic tools, delegates to peer agents, reaches its model through the model gateway, and keeps sessions and memory" src="../assets/diagrams/core-architecture.svg" />
 <br />
 <figcaption>Figure 1.1 · An agentic microservice</figcaption>
 </figure>
+<p>An agent fits into a microservice architecture the way a service does. Each part has a counterpart:</p>
+<table>
+<thead>
+<tr>
+<th>Microservice architecture</th>
+<th>CrewKube</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A service with its own Deployment, scaling, and identity</td>
+<td>An <a href="agent/">Agent</a></td>
+</tr>
+<tr>
+<td>A versioned API contract</td>
+<td><a href="interfaces/">Interfaces</a>: named and versioned, each synchronous, an asynchronous run, a session with streaming, an event, or a decision</td>
+</tr>
+<tr>
+<td>A service mesh sidecar: identity, policy, telemetry</td>
+<td>The <a href="runner/#the-crewkube-gate">CrewKube gate</a>, which also knows schemas, budgets, guardrails, and the user</td>
+</tr>
+<tr>
+<td>Business logic</td>
+<td>The <a href="runner/">runner</a> and its <a href="models/">model</a></td>
+</tr>
+<tr>
+<td>Calls to other services</td>
+<td><a href="tools/">Tools</a>: deterministic operations of services and MCP servers</td>
+</tr>
+<tr>
+<td>Requests to another team's service</td>
+<td>Peer agents: delegation, with a share of the budget and the call chain</td>
+</tr>
+<tr>
+<td>A database per service</td>
+<td><a href="memory/">Sessions and memory</a>, scoped by the gate</td>
+</tr>
+<tr>
+<td>Events from a message broker</td>
+<td>CloudEvents posted to an interface; CrewKube has no broker of its own</td>
+</tr>
+<tr>
+<td>Orchestration and sagas</td>
+<td><a href="flows/">Flows</a></td>
+</tr>
+<tr>
+<td>An egress gateway for external APIs</td>
+<td>The <a href="models/#the-model-gateway">model gateway</a> for model traffic</td>
+</tr>
+</tbody>
+</table>
 <p>Inside the cluster, it looks like this:</p>
 <figure id="figure-1-2">
   <img alt="CrewKube architecture: callers invoke agents directly; each agent Pod runs a gate and a runner; agents reach models, tools, and optional state through the gate; the control plane stays out of the request path" src="../assets/diagrams/architecture.svg" />
