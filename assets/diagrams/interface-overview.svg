@@ -11,10 +11,10 @@
 <rect x="150" y="8" width="180" height="112" rx="7" stroke="#397ac6" fill="#397ac6" fill-opacity=".04"/>
 <text x="158" y="21" font-size="8.5" font-weight="bold" fill="#397ac6">AGENT</text>
 <rect x="160" y="28" width="160" height="36" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
-<text x="240" y="42.75" text-anchor="middle" font-size="9" font-weight="bold">classify · v1</text>
+<text x="240" y="42.75" text-anchor="middle" font-size="9" font-weight="bold">classify</text>
 <text x="240" y="53.25" text-anchor="middle" font-size="7.5">input schema → output schema</text>
 <rect x="160" y="74" width="160" height="36" rx="5" stroke="#0d9488" fill="#0d9488" fill-opacity=".1"/>
-<text x="240" y="88.75" text-anchor="middle" font-size="9" font-weight="bold">summarize · v1</text>
+<text x="240" y="88.75" text-anchor="middle" font-size="9" font-weight="bold">summarize</text>
 <text x="240" y="99.25" text-anchor="middle" font-size="7.5">input schema → output schema</text>
 <path d="M102 32 L158 44 M153.2 45.4 L158 44 L154.2 40.7" stroke="#0d9488" stroke-width="1.2" fill="none"/>
 <path d="M102 68 L158 50 M154.6 53.6 L158 50 L153.1 49.1" stroke="#0d9488" stroke-width="1.2" fill="none"/>

@@ -1094,7 +1094,7 @@
 <h2 id="why-crewkube">Why CrewKube<a class="headerlink" href="#why-crewkube" title="Permanent link">&para;</a></h2>
 <p>CrewKube packages an agent as a Kubernetes service with a typed contract, caller authorization, and telemetry.</p>
 <figure id="home-agentic-microservice">
-  <img alt="An agentic microservice: an API gateway, services, and an event broker call the agent through named, versioned interfaces; the CrewKube gate checks every call and the runner reasons; through the gate the agent calls deterministic tools, delegates to peer agents, reaches its model through the model gateway, and keeps sessions and memory" src="assets/diagrams/core-architecture.svg" />
+  <img alt="Agents as microservices: clients reach services and agents through the same API gateway, and an event broker delivers events to agents; each agent is its own service with interfaces, a CrewKube gate, a runner, and tools; an agent calls existing services as tools and other agents as peers; only the model gateway reaches model providers such as OpenAI, Anthropic, Google, and Azure outside the cluster" src="assets/diagrams/core-architecture.svg" />
 <br />
 <figcaption><a href="concepts/#figure-1-1">Figure 1.1 · An agentic microservice</a></figcaption>
 </figure>
