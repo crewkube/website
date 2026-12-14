@@ -5,7 +5,7 @@
 <rect x="70" y="8" width="262" height="136" rx="7" stroke="#397ac6" fill="#397ac6" fill-opacity=".04"/>
 <text x="78" y="19" text-anchor="start" font-size="7" font-weight="bold" fill="#397ac6">AGENT POD</text>
 <rect x="80" y="24" width="166" height="112" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
-<text x="163" y="37" text-anchor="middle" font-size="9" font-weight="bold">CrewKube gate</text>
+<text x="163" y="37" text-anchor="middle" font-size="9" font-weight="bold">Gate</text>
 <text x="87" y="50" text-anchor="start" font-size="6" font-weight="bold" fill="#0d9488">IN</text>
 <text x="108" y="50" text-anchor="start" font-size="6">identity · allowed callers · user context</text>
 <text x="108" y="59" text-anchor="start" font-size="6">input schema · guardrails · budget</text>
