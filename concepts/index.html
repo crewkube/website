@@ -1111,7 +1111,7 @@
 </figure>
 <h2 id="building-blocks">Building blocks<a class="headerlink" href="#building-blocks" title="Permanent link">&para;</a></h2>
 <figure id="figure-1-4">
-  <img alt="Resource model: the Agent with embedded configuration, Skill, Flow, the optional AgentPolicy and AgentMemory, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" />
+  <img alt="Resource model: the Agent with embedded configuration, Skill, Flow, the optional AgentPolicy, AgentMemory, and AgentKnowledge, optional Application, and the generated Kubernetes resources" src="../assets/diagrams/resource-model.svg" />
 <br />
 <figcaption>Figure 1.4 · Resource model</figcaption>
 </figure>
@@ -1142,6 +1142,10 @@
 <tr>
 <td><a href="memory/#long-term-memory">AgentMemory</a></td>
 <td>Long-term memory that agents share, kept per user or per calling service, scoped by the gate.</td>
+</tr>
+<tr>
+<td><a href="memory/#knowledge">AgentKnowledge</a></td>
+<td>Shared knowledge: curated facts that are the same for every user, read-only for agents.</td>
 </tr>
 <tr>
 <td>Application</td>
@@ -1177,7 +1181,7 @@
 </tr>
 <tr>
 <td><a href="memory/">Memory</a></td>
-<td>What an agent remembers: within one run, within one session, and across sessions in an <code>AgentMemory</code>.</td>
+<td>What an agent remembers: within one run, within one session, across sessions in an <code>AgentMemory</code>, and the shared knowledge in an <code>AgentKnowledge</code>.</td>
 </tr>
 </tbody>
 </table>

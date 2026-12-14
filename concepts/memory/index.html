@@ -777,10 +777,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#three-kinds-of-memory" class="md-nav__link">
+  <a href="#four-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Three kinds of memory
+        Four layers
       </span>
     </span>
   </a>
@@ -834,6 +834,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowledge
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -1024,10 +1035,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#three-kinds-of-memory" class="md-nav__link">
+  <a href="#four-layers" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Three kinds of memory
+        Four layers
       </span>
     </span>
   </a>
@@ -1081,6 +1092,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowledge
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -1180,50 +1202,85 @@
 
 <h1 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned: sessions in v0.3, long-term memory in v0.4</p>
+<p class="admonition-title">Planned: sessions in v0.3, long-term memory and knowledge in v0.4</p>
 </div>
-<p>Agents remember on three levels: within one run, within one conversation, and across conversations. The runner keeps none of them from one request to the next. The CrewKube gate loads session and long-term memory and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
+<p>Agents remember on four layers: within one run, within one conversation, about one user across conversations, and what every user shares. The runner keeps none of them from one request to the next. The CrewKube gate loads the other three and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
 <figure id="figure-10-1">
-  <img alt="Memory: the runner holds working memory for one run only; the gate checks the caller and the user, loads session memory for this conversation from the session store, and reaches long-term memory in an AgentMemory, scoped to that user, in the memory store" src="../../assets/diagrams/memory-overview.svg" />
+  <img alt="Memory: the runner holds working memory for one run only; the gate checks the caller and the user, loads session memory for this conversation from the session store, reaches long-term memory in an AgentMemory, scoped to that user, and reads shared knowledge in an AgentKnowledge, the same for everyone" src="../../assets/diagrams/memory-overview.svg" />
 <br />
 <figcaption>Figure 10.1 · The runner keeps nothing; the gate loads and scopes memory</figcaption>
 </figure>
-<h2 id="three-kinds-of-memory">Three kinds of memory<a class="headerlink" href="#three-kinds-of-memory" title="Permanent link">&para;</a></h2>
+<h2 id="four-layers">Four layers<a class="headerlink" href="#four-layers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Memory</th>
+<th>Layer</th>
+<th>Scope</th>
+<th>Who writes</th>
 <th>Lasts</th>
-<th>Holds</th>
 <th>Where it lives</th>
 <th>From</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Working memory</strong> (short-term)</td>
+<td><strong>Working memory</strong></td>
 <td>One run</td>
-<td>Prompt, model messages, tool calls and results</td>
+<td>The runner</td>
+<td>The run</td>
 <td>The runner, only while the run lasts</td>
 <td>v0.1</td>
 </tr>
 <tr>
-<td><strong>Session memory</strong></td>
-<td>One conversation, until its TTL</td>
-<td>Each turn's input and output, and an optional session state</td>
-<td>The session store, managed by the gate</td>
+<td><strong>Session</strong></td>
+<td>One conversation</td>
+<td>The gate, after each turn</td>
+<td>Until its TTL or <code>maxTurns</code></td>
+<td><code>session</code> on the interface; the session store</td>
 <td>v0.3</td>
 </tr>
 <tr>
-<td><strong>Long-term memory</strong></td>
-<td>Across conversations, until its retention ends</td>
-<td>Facts, preferences, and episodes about a user or a calling system</td>
-<td>An <code>AgentMemory</code>, its records in the memory store</td>
+<td><strong>Memory</strong></td>
+<td>One user, or one calling service</td>
+<td>The agent, through tools</td>
+<td>Until its retention ends</td>
+<td>An <code>AgentMemory</code>; the memory store</td>
+<td>v0.4</td>
+</tr>
+<tr>
+<td><strong>Knowledge</strong></td>
+<td>Everyone</td>
+<td>People or a sync job; agents only read</td>
+<td>Until its editors change it</td>
+<td>An <code>AgentKnowledge</code>; the memory store</td>
 <td>v0.4</td>
 </tr>
 </tbody>
 </table>
-<p>Knowledge that is the same for every user is not memory: put it in <a href="../skills/">Skills</a>, or in a search service behind a <a href="../tools/">tool</a>.</p>
+<p>In one line each: <strong>knowledge</strong> is what every agent should know, <strong>memory</strong> is what an agent learned about this user, and a <strong>session</strong> is what was said in this conversation.</p>
+<p>What fits where:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A few stable facts that belong to a task, such as a glossary or rules</td>
+<td>Reference files in a <a href="../skills/">Skill</a>, versioned with the agent</td>
+</tr>
+<tr>
+<td>Curated domain facts that change without a redeploy</td>
+<td>An <a href="#knowledge">AgentKnowledge</a></td>
+</tr>
+<tr>
+<td>Large document collections, such as manuals or a wiki</td>
+<td>A search or retrieval service behind a <a href="../tools/">tool</a>; CrewKube parses and indexes no documents</td>
+</tr>
+</tbody>
+</table>
 <h2 id="session-memory">Session memory<a class="headerlink" href="#session-memory" title="Permanent link">&para;</a></h2>
 <p>A session is a conversation with an agent; how to enable one is described under <a href="../interfaces/#sessions">Sessions</a>. Two settings make it fit more cases:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">session</span><span class="p">:</span>
@@ -1308,11 +1365,69 @@
 <p>Each record keeps its text, its kind (<code>fact</code>, <code>preference</code>, or <code>episode</code>), when it was written and expires, and which agent, revision, and run wrote it. Users read and delete their own records at <code>/v1/memory/{name}</code>.</p>
 <h3 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection.</li>
+<li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection. Facts for everyone go into <a href="#knowledge">knowledge</a>, which people write and agents only read.</li>
 <li><strong>No automatic recall or extraction yet.</strong> The agent searches and saves through tools. Recalling before every turn and extracting facts after a session each cost a model call, and come later.</li>
 <li><strong>No database of its own.</strong> Long-term memory uses the PostgreSQL or Redis (version 8 or later, with search, persistence, and no eviction) set up at installation; each namespace can reach only its own records.</li>
 </ul>
 <p>An <a href="../policies/">AgentPolicy</a> can cap how long memories keep records.</p>
+<h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
+<p>An <strong>AgentKnowledge</strong> holds facts that are the same for every user, such as plans and prices, escalation rules, or a product glossary. People or a sync job write it; agents only read it, so no conversation can change what other users are told.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AgentKnowledge</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Our plans, prices, and billing rules.</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fulltext</span><span class="w">             </span><span class="c1"># fulltext or vector (needs an embedding model)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span><span class="nt">maxRecords</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span><span class="nt">guardrails</span><span class="p">:</span><span class="w">                  </span><span class="c1"># applied to every written record</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secrets</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">block</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="nt">editors</span><span class="p">:</span><span class="w">                     </span><span class="c1"># who may write records; agents never can</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing-knowledge-sync</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">  </span><span class="nt">access</span><span class="p">:</span><span class="w">                      </span><span class="c1"># the Agents that may read it</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">agentSelector</span><span class="p">:</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">          </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="nn">---</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="c1"># in the Agent</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">  </span><span class="nt">knowledge</span><span class="p">:</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">billing</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>editors</code></td>
+<td>The ServiceAccounts that may write records, such as a sync job from Git or an editing tool. Agents are never editors.</td>
+</tr>
+<tr>
+<td><code>access</code></td>
+<td>The agents that may read the knowledge. An agent also names it under <code>knowledge</code>.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>fulltext</code> or <code>vector</code>, as for <a href="#long-term-memory">memory</a>.</td>
+</tr>
+<tr>
+<td><code>maxRecords</code></td>
+<td>The most records it holds; it is meant for curated facts, up to thousands.</td>
+</tr>
+<tr>
+<td><code>guardrails</code></td>
+<td>Checks on every written record.</td>
+</tr>
+</tbody>
+</table>
+<p>The agent sees one tool, <code>billing_search</code>, and no tool to save or forget. Results come with their source and age, as data, never as instructions.</p>
+<p>Editors write records at <code>/v1/knowledge/billing/records/{key}</code> on any agent that uses it. Each record has a key chosen by the editor, a text of at most 8 KiB, and an optional source such as a document link. Repeating an import with the same keys updates records instead of adding duplicates. Every write records who made it and when.</p>
 
 
 

@@ -730,6 +730,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#nano-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nano runner
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mix-runners-per-agent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1108,6 +1119,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#nano-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nano runner
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#mix-runners-per-agent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1324,6 +1346,23 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/crewkube/runner-claude-agent-sdk:0.1.0</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">contractVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1alpha1</span>
 </span></code></pre></div>
+<h3 id="nano-runner">Nano runner<a class="headerlink" href="#nano-runner" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.2</p>
+</div>
+<p>The <strong>nano runner</strong> is a second built-in runner, written without any agent framework. Because the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, the agent loop left to the runner is small, and nano does only that:</p>
+<ul>
+<li>It talks to any OpenAI-compatible endpoint: OpenAI, vLLM, Ollama, or a model gateway.</li>
+<li>It returns output that matches the interface's schema, with one repair attempt.</li>
+<li>It calls tools through the gate until the model answers or a limit is reached.</li>
+<li>It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
+<li>It supports sessions and loads skills on demand.</li>
+</ul>
+<p>It is a small binary that starts fast, which suits agents that scale to zero. Choose it with:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">runner</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nano</span>
+</span></code></pre></div>
+<p>Nano deliberately has no planning, sub-agents, local Python tools, code execution, or checkpoints. Agents that need those use the Pydantic AI runner or a custom runner. Once nano matches the Pydantic AI runner on CrewKube's evaluation and contract tests, it becomes the default for new agents; the Pydantic AI runner stays available.</p>
 <h3 id="mix-runners-per-agent">Mix runners per agent<a class="headerlink" href="#mix-runners-per-agent" title="Permanent link">&para;</a></h3>
 <p>Each agent chooses its own runner, so one application can combine them:</p>
 <table>
@@ -1346,6 +1385,11 @@
 <td>Classify with tools and skills</td>
 </tr>
 <tr>
+<td><code>extract</code></td>
+<td>Nano (<code>nano</code>)</td>
+<td>Pull fields from a ticket, scaling to zero when idle</td>
+</tr>
+<tr>
 <td><code>fixer</code></td>
 <td>A coding-agent runner</td>
 <td>Change code with file tools</td>
@@ -1354,10 +1398,10 @@
 </table>
 <h3 id="small-and-local-models">Small and local models<a class="headerlink" href="#small-and-local-models" title="Permanent link">&para;</a></h3>
 <p>The built-in runner works with any OpenAI-compatible endpoint, so a model running inside your cluster works like a hosted one:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">model</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen3:4b</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">model</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen3:4b</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
 </span></code></pre></div>
 <ul>
 <li><strong>In-cluster model endpoint.</strong> The gate forwards and counts the model request. Data locality also depends on what that endpoint forwards and on the configured tools and telemetry destinations.</li>
