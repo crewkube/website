@@ -1211,11 +1211,11 @@
 </tr>
 <tr>
 <td>Credentials</td>
-<td>Model keys and tokens are mounted into the gate only. A runner that tries to call a model, tool, or peer around the gate has no credentials, and the destination refuses.</td>
+<td>Model keys live only in the namespace's <a href="../runner/#model-providers">model gateway</a>; the agent's tokens are mounted into the gate only. A runner that tries to call a model, tool, or peer around the gate has no credentials, and the destination refuses.</td>
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). NetworkPolicy cannot name external hosts such as a hosted model API, so an agent that calls one must opt in with <code>workload.allowInternetEgress: true</code>, which opens HTTPS for the whole Pod, runner included. To keep the runner off the internet, point <code>model.endpoint</code> at an in-cluster model gateway or egress proxy; then no opt-in is needed.</td>
+<td>A default-deny egress NetworkPolicy, and optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). Agent Pods never reach the internet: hosted models are called through the namespace's model gateway, the only workload with HTTPS to the internet.</td>
 </tr>
 </tbody>
 </table>
@@ -1274,11 +1274,11 @@
 </tr>
 <tr>
 <td>Secret references</td>
-<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names it (a comma-separated list such as <code>agent/triage,agent/classifier</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating an Agent is never a way around Secret permissions.</td>
+<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names its ModelProvider (a comma-separated list such as <code>modelprovider/openai,modelprovider/anthropic</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating a ModelProvider is never a way around Secret permissions.</td>
 </tr>
 <tr>
 <td>SSRF</td>
-<td>The gate forwards only to declared targets and the model endpoint, and refuses cloud metadata and link-local addresses.</td>
+<td>The gate forwards only to declared targets, the model gateway, and in-cluster model providers, and refuses cloud metadata and link-local addresses.</td>
 </tr>
 <tr>
 <td>Sessions</td>

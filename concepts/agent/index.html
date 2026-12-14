@@ -1254,7 +1254,7 @@
 </tr>
 <tr>
 <td><code>model</code></td>
-<td>Provider, model name, optional endpoint (for a gateway), and optional credential reference. The runner owns the model call.</td>
+<td>The <a href="../runner/#model-providers">ModelProvider</a> to use and the model name. The agent holds no endpoint or key.</td>
 </tr>
 <tr>
 <td><code>runner</code></td>
@@ -1282,7 +1282,7 @@
 </tr>
 <tr>
 <td><code>workload</code></td>
-<td>Execution mode, replicas or autoscaling, compute resources, and <code>allowInternetEgress</code>, which a model hosted outside the cluster needs (<a href="../security/">Security</a>).</td>
+<td>Execution mode, replicas or autoscaling, and compute resources.</td>
 </tr>
 </tbody>
 </table>
@@ -1328,7 +1328,7 @@
 </table>
 <p>In short, the runner shapes the loop inside one agent, tools connect agents dynamically, and Flows connect them in a fixed order. Runner-specific loop options go into <code>runner.config</code>.</p>
 <h2 id="the-smallest-agent">The smallest agent<a class="headerlink" href="#the-smallest-agent" title="Permanent link">&para;</a></h2>
-<p>Instructions and a model configure the agent. To invoke it, allow at least one caller. A model hosted outside the cluster also needs the agent to allow internet egress:</p>
+<p>Instructions and a model configure the agent; <code>provider</code> names a <a href="../runner/#model-providers">ModelProvider</a> in the namespace. To invoke it, allow at least one caller:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -1338,13 +1338,8 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nt">model</span><span class="p">:</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gpt-5</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nt">credentialsRef</span><span class="p">:</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">model-credentials</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">      </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api-key</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">callers</span><span class="p">:</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-api</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">workload</span><span class="p">:</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">allowInternetEgress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># the model is hosted outside the cluster</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">callers</span><span class="p">:</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-api</span>
 </span></code></pre></div>
 <p>Without <code>interfaces</code>, the agent gets a default interface <code>ask</code> version <code>v1</code>: JSON input with a string <code>prompt</code> and JSON output with a string <code>text</code>, at <code>POST /v1/interfaces/ask/v1</code>, callable by <code>callers</code>. Once you declare <code>interfaces</code>, list callers on each interface instead. Runner, resources, health checks, deadline, and concurrency have defaults. Nothing is open by default: without callers, no one can call the agent.</p>
 <h2 id="what-the-operator-creates">What the operator creates<a class="headerlink" href="#what-the-operator-creates" title="Permanent link">&para;</a></h2>
@@ -1354,7 +1349,7 @@
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>an immutable <strong>ConfigMap</strong> holding the effective configuration for each workload revision</li>
-<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong> that allows in-cluster destinations only, plus HTTPS to the internet if the agent sets <code>allowInternetEgress</code>, where the network plugin enforces them</li>
+<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong> that allows in-cluster destinations only, so the agent never reaches the internet, where the network plugin enforces them</li>
 <li>a <strong>PodDisruptionBudget</strong> when the agent runs more than one replica</li>
 </ul>
 <figure id="figure-2-2">

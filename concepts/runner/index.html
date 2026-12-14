@@ -762,6 +762,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#model-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model providers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-model-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced model gateways
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1151,6 +1173,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#model-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Model providers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advanced-model-gateways" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Advanced model gateways
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1352,7 +1396,7 @@
 </div>
 <p>The <strong>nano runner</strong> is a second built-in runner, written without any agent framework. Because the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, the agent loop left to the runner is small, and nano does only that:</p>
 <ul>
-<li>It talks to any OpenAI-compatible endpoint: OpenAI, vLLM, Ollama, or a model gateway.</li>
+<li>It talks to any OpenAI-compatible model provider: OpenAI, vLLM, Ollama, or a model gateway.</li>
 <li>It returns output that matches the interface's schema, with one repair attempt.</li>
 <li>It calls tools through the gate until the model answers or a limit is reached.</li>
 <li>It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
@@ -1397,26 +1441,101 @@
 </tbody>
 </table>
 <h3 id="small-and-local-models">Small and local models<a class="headerlink" href="#small-and-local-models" title="Permanent link">&para;</a></h3>
-<p>The built-in runner works with any OpenAI-compatible endpoint, so a model running inside your cluster works like a hosted one:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">model</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen3:4b</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">endpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
+<p>The built-in runner works with any OpenAI-compatible server, so a model running inside your cluster works like a hosted one:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelProvider</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai-compatible</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://ollama.models.svc:11434/v1</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nn">---</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># in the Agent</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nt">model</span><span class="p">:</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen3:4b</span>
 </span></code></pre></div>
 <ul>
-<li><strong>In-cluster model endpoint.</strong> The gate forwards and counts the model request. Data locality also depends on what that endpoint forwards and on the configured tools and telemetry destinations.</li>
+<li><strong>In-cluster model.</strong> The gate calls the server directly and counts the request; without a key, no model gateway is needed. Data locality also depends on what that endpoint forwards and on the configured tools and telemetry destinations.</li>
 <li><strong>Candidates</strong> for bounded tasks: <a href="../interfaces/#decisions">decisions</a>, short extractions, classification.</li>
 <li><strong>Not for everything.</strong> Long tool loops and multi-step reasoning need larger models. Measure with evaluation before you choose.</li>
 </ul>
 <p>Run the model with Ollama, vLLM, or your model gateway. CrewKube connects to it; it does not deploy models.</p>
+<h3 id="model-providers">Model providers<a class="headerlink" href="#model-providers" title="Permanent link">&para;</a></h3>
+<p>An agent never holds a model endpoint or key. It names a <strong>ModelProvider</strong> in its namespace, which connects to one model service:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelProvider</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic</span><span class="w">              </span><span class="c1"># anthropic, openai, gemini, azure-openai, or openai-compatible</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="nt">credentialRef</span><span class="p">:</span><span class="w">               </span><span class="c1"># a Secret in the same namespace</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic-key</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api-key</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="nt">access</span><span class="p">:</span><span class="w">                      </span><span class="c1"># optional; default: every Agent in the namespace</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">agentSelector</span><span class="p">:</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">          </span><span class="nt">app</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nn">---</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># in the Agent</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">  </span><span class="nt">model</span><span class="p">:</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic</span><span class="w">        </span><span class="c1"># the ModelProvider's name</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claude-sonnet-5-5</span>
+</span></code></pre></div>
+<p><code>type</code> sets the provider's URL and how its key is sent; <code>url</code> points elsewhere, such as a model in your cluster or an existing gateway. <code>access</code> limits which agents may use the provider. The Secret must allow it with the annotation <code>crewkube.com/usable-by: modelprovider/anthropic</code>.</p>
+<figure id="figure-7-5">
+  <img alt="Model gateway: each agent's gate calls the namespace's model gateway, which checks the agent, adds the provider key, and is the only workload that leaves the cluster" src="../../assets/diagrams/model-gateway.svg" />
+<br />
+<figcaption>Figure 7.5 · The gate permits the call; the model gateway adds the key</figcaption>
+</figure>
+<p>For a provider with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> in the namespace. It checks that the caller is an agent the provider admits, adds the key, and forwards the request unchanged, streaming the response back.</p>
+<ul>
+<li><strong>Keys stay out of agent Pods.</strong> One Secret per provider, in one place, rotated without touching any agent.</li>
+<li><strong>No internet for agents.</strong> Only the gateway reaches the providers; agent Pods never reach the internet.</li>
+<li><strong>Nothing to install.</strong> The gateway comes and goes with your model providers.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>The CrewKube gate decides</th>
+<th>The model gateway does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whether this run may call the model: its budget, deadline, and allowed models</td>
+<td>Checks the agent, adds the key, forwards the call</td>
+</tr>
+<tr>
+<td>Counting and tracing for the run</td>
+<td>Request metrics per agent and provider</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced-model-gateways">Advanced model gateways<a class="headerlink" href="#advanced-model-gateways" title="Permanent link">&para;</a></h3>
+<p>The built-in gateway only forwards. For shared quotas across teams, model aliases, fallback between providers, translation between APIs, exact cost, or providers that sign requests such as Bedrock, run an existing model gateway and point a model provider at it:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ModelProvider</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai-compatible</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://llm.ai-gateway.svc/v1</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">credentialRef</span><span class="p">:</span><span class="w">                 </span><span class="c1"># the gateway's own key, if it needs one</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway-key</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api-key</span>
+</span></code></pre></div>
+<p>CrewKube works with any gateway that offers the OpenAI-compatible API, answers <code>429</code> with <code>Retry-After</code>, honours deadlines, reports the model that answered, and passes token probabilities through for <a href="../interfaces/#decisions">decisions</a>. The gate records which model actually answered, so a switch behind an alias shows up in metrics, and it asks the gateway not to cache answers for runs on behalf of a user.</p>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
 <p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Its full specification is still in design.</p>
 <h3 id="the-crewkube-gate">The CrewKube gate<a class="headerlink" href="#the-crewkube-gate" title="Permanent link">&para;</a></h3>
 <p>Every agent Pod runs two containers: the runner and the <strong>CrewKube gate</strong>, a sidecar that is the same for every runner. It serves the agent's external API and mediates the runner's configured remote calls. It enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners. The gate owns the agent's Service port; the runner listens on loopback only. <strong>The gate is the infrastructure runtime, the runner is the intelligence runtime, and the runtime contract is the boundary between them.</strong></p>
-<figure id="figure-7-5">
+<figure id="figure-7-6">
   <img alt="Agent Pod: the gate is the infrastructure runtime, the runner the intelligence runtime" src="../../assets/diagrams/agent-pod.svg" />
 <br />
-<figcaption>Figure 7.5 · Agent Pod: two runtimes, one contract</figcaption>
+<figcaption>Figure 7.6 · Agent Pod: two runtimes, one contract</figcaption>
 </figure>
 <p>This splits the work:</p>
 <table>
@@ -1450,10 +1569,10 @@
 </tbody>
 </table>
 <p>A compatible runner relies on the gate for asynchronous runs, sessions, events, remote budgets, and caller authorization. The trust assumptions for runner code and network access are described in <a href="../security/#runner-trust">Security</a>. <strong>The runner decides which tool to call; the gate decides whether the call is permitted.</strong></p>
-<figure id="figure-7-6">
+<figure id="figure-7-7">
   <img alt="One run: the gate creates the run, the runner reasons, every model and tool call is authorized by the gate, and the gate validates the output" src="../../assets/diagrams/execution-lifecycle.svg" />
 <br />
-<figcaption>Figure 7.6 · One run: the runner decides, the gate permits</figcaption>
+<figcaption>Figure 7.7 · One run: the runner decides, the gate permits</figcaption>
 </figure>
 <h3 id="contract-areas">Contract areas<a class="headerlink" href="#contract-areas" title="Permanent link">&para;</a></h3>
 <table>
@@ -1499,10 +1618,10 @@
 </tbody>
 </table>
 <p>Contract tests check a runner image against the contract; the built-in runner passes them from v0.2. Candidates for the second runner are LangGraph, CrewAI, the OpenAI Agents SDK, and the Claude Agent SDK.</p>
-<figure id="figure-7-7">
-  <img alt="Model calls go through the gate: the runner sends the execution token, the gate swaps in the real credential" src="../../assets/diagrams/model-invocation.svg" />
+<figure id="figure-7-8">
+  <img alt="Model calls go through the gate: the runner sends the execution token, the gate checks it and forwards the call to the model gateway with its own token" src="../../assets/diagrams/model-invocation.svg" />
 <br />
-<figcaption>Figure 7.7 · Model calls go through the gate</figcaption>
+<figcaption>Figure 7.8 · Model calls go through the gate</figcaption>
 </figure>
 <p>Tool calls take the same path; see <a href="../tools/#figure-4-2">Figure 4.2</a>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
