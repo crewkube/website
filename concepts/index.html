@@ -256,6 +256,8 @@
       
         
       
+        
+      
     
     
     
@@ -421,6 +423,8 @@
       
         
           
+        
+      
         
       
         
@@ -622,6 +626,33 @@
     
   
   Flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gate
 
     
   </span>
@@ -1091,6 +1122,8 @@
       
         
       
+        
+      
     
     
     
@@ -1122,7 +1155,7 @@
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
 <p>CrewKube adds AI agents to applications that already run on Kubernetes as <strong>agentic microservices</strong>: probabilistic reasoning behind a versioned, typed service interface. Each agent is declared as a custom resource, deployed as its own workload, and called like any other service.</p>
 <figure id="figure-1-1">
-  <img alt="Agents as microservices: clients reach services and agents through the same API gateway, and an event broker delivers events to agents; each agent is its own service with interfaces, a CrewKube gate, a runner, and tools; an agent calls existing services as tools and other agents as peers; only the model gateway reaches model providers such as OpenAI, Anthropic, Google, and Azure outside the cluster" src="../assets/diagrams/core-architecture.svg" />
+  <img alt="Agents as microservices: clients reach services and agents through the same API gateway, and an event broker delivers events to agents; each agent is its own service with interfaces, tools, skills, memory, a CrewKube gate, and a runner; an agent calls existing services as tools and other agents as peers; only the model gateway reaches model providers such as OpenAI, Anthropic, Google, and Azure outside the cluster" src="../assets/diagrams/core-architecture.svg" />
 <br />
 <figcaption>Figure 1.1 · An agentic microservice</figcaption>
 </figure>
@@ -1145,7 +1178,7 @@
 </tr>
 <tr>
 <td>A service mesh sidecar: identity, policy, telemetry</td>
-<td>The <a href="runner/#the-crewkube-gate">CrewKube gate</a>, which also knows schemas, budgets, guardrails, and the user</td>
+<td>The <a href="gate/">CrewKube gate</a>, which also knows schemas, budgets, guardrails, and the user</td>
 </tr>
 <tr>
 <td>Business logic</td>
@@ -1260,7 +1293,7 @@
 <td>The versioned HTTP contract every runner implements, so the <code>Agent</code> API does not depend on one agent library.</td>
 </tr>
 <tr>
-<td><a href="runner/#the-crewkube-gate">CrewKube gate</a></td>
+<td><a href="gate/">CrewKube gate</a></td>
 <td>A sidecar in every agent Pod, the same for every runner. It serves the agent's external API and mediates the runner's configured remote calls. It enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners.</td>
 </tr>
 <tr>

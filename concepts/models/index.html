@@ -256,6 +256,8 @@
       
         
       
+        
+      
     
     
     
@@ -421,6 +423,8 @@
       
         
           
+        
+      
         
       
         
@@ -622,6 +626,33 @@
     
   
   Flows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gate
 
     
   </span>
@@ -1149,6 +1180,8 @@
       
         
       
+        
+      
     
     
     
@@ -1182,10 +1215,10 @@
 <p class="admonition-title">Planned for v0.1</p>
 </div>
 <p>Agents never hold a model endpoint or key. An agent names a <strong>ModelProvider</strong> in its namespace, and the CrewKube gate calls the model through it. For providers with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> that holds the keys, so agent Pods never see a key and never reach the internet.</p>
-<figure id="figure-8-1">
+<figure id="figure-9-1">
   <img alt="Model gateway: each agent's gate calls the namespace's model gateway, which checks the agent, adds the provider key, and is the only workload that leaves the cluster" src="../../assets/diagrams/model-gateway.svg" />
 <br />
-<figcaption>Figure 8.1 · The gate permits the call; the model gateway adds the key</figcaption>
+<figcaption>Figure 9.1 · The gate permits the call; the model gateway adds the key</figcaption>
 </figure>
 <h2 id="model-providers">Model providers<a class="headerlink" href="#model-providers" title="Permanent link">&para;</a></h2>
 <p>A <strong>ModelProvider</strong> connects a namespace to one model service. Agents name it in <code>model.provider</code>:</p>

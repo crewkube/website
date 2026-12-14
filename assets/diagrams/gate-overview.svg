@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" width="560" height="352" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">The CrewKube gate: callers reach the agent only through the gate, which checks identity, user context, schema, guardrails, and budget, records the run, and calls the runner on loopback; every call the runner makes to tools, peer agents, the model gateway, or memory goes back through the gate, which checks and forwards it; the result passes the output schema and guardrails on the way out</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="8" y="62" width="52" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="34" y="75" text-anchor="middle" font-size="7.5" font-weight="bold">Callers</text>
+<text x="34" y="85" text-anchor="middle" font-size="5.5" fill-opacity=".75">services · flows</text>
+<rect x="70" y="8" width="262" height="136" rx="7" stroke="#397ac6" fill="#397ac6" fill-opacity=".04"/>
+<text x="78" y="19" text-anchor="start" font-size="7" font-weight="bold" fill="#397ac6">AGENT POD</text>
+<rect x="80" y="24" width="166" height="112" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="163" y="37" text-anchor="middle" font-size="9" font-weight="bold">CrewKube gate</text>
+<text x="87" y="50" text-anchor="start" font-size="6" font-weight="bold" fill="#0d9488">IN</text>
+<text x="108" y="50" text-anchor="start" font-size="6">identity · allowed callers · user context</text>
+<text x="108" y="59" text-anchor="start" font-size="6">input schema · guardrails · budget</text>
+<text x="108" y="68" text-anchor="start" font-size="6">run ID · idempotency · session</text>
+<text x="87" y="88" text-anchor="start" font-size="6" font-weight="bold" fill="#0d9488">OUT</text>
+<text x="108" y="88" text-anchor="start" font-size="6">execution token · tool arguments</text>
+<text x="108" y="97" text-anchor="start" font-size="6">peers · model calls · memory scope</text>
+<text x="87" y="116" text-anchor="start" font-size="6" font-weight="bold" fill="#0d9488">BACK</text>
+<text x="108" y="116" text-anchor="start" font-size="6">output schema · guardrails · audit</text>
+<rect x="258" y="54" width="66" height="46" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".14"/>
+<text x="291" y="72" text-anchor="middle" font-size="8.5" font-weight="bold">Runner</text>
+<text x="291" y="82" text-anchor="middle" font-size="5.5">reasons, picks tools</text>
+<text x="291" y="91" text-anchor="middle" font-size="5.5" fill-opacity=".75">loopback only</text>
+<rect x="10" y="166" width="74" height="28" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="47" y="178" text-anchor="middle" font-size="7.5" font-weight="bold">Tools</text>
+<text x="47" y="188" text-anchor="middle" font-size="5.5" fill-opacity=".75">services · MCP</text>
+<rect x="92" y="166" width="74" height="28" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="129" y="178" text-anchor="middle" font-size="7.5" font-weight="bold">Peer agents</text>
+<text x="129" y="188" text-anchor="middle" font-size="5.5" fill-opacity=".75">call chain · budget share</text>
+<rect x="174" y="166" width="74" height="28" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="211" y="178" text-anchor="middle" font-size="7.5" font-weight="bold">Model gateway</text>
+<text x="211" y="188" text-anchor="middle" font-size="5.5" fill-opacity=".75">holds the keys</text>
+<rect x="256" y="166" width="74" height="28" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1" stroke-dasharray="4 3"/>
+<text x="293" y="178" text-anchor="middle" font-size="7.5" font-weight="bold">Memory</text>
+<text x="293" y="188" text-anchor="middle" font-size="5.5" fill-opacity=".75">sessions · knowledge</text>
+<path d="M60 77 H79 M246 70 H257 M258 84 H247 M163 136 V152 M47 152 H293 M47 152 V165 M129 152 V165 M211 152 V165 M293 152 V165" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M75.6 73.6 L79 77 L75.6 80.4 M253.6 66.6 L257 70 L253.6 73.4 M250.4 80.6 L247 84 L250.4 87.4 M43.6 161.6 L47 165 L50.4 161.6 M125.6 161.6 L129 165 L132.4 161.6 M207.6 161.6 L211 165 L214.4 161.6 M289.6 161.6 L293 165 L296.4 161.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="170" y="208" text-anchor="middle" font-size="7.5">The runner decides; the gate permits</text>
+</svg>
