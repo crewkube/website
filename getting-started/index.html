@@ -254,6 +254,8 @@
       
         
       
+        
+      
     
     
     
@@ -539,6 +541,8 @@
       
         
       
+        
+      
     
     
     
@@ -742,6 +746,33 @@
     
   
   Runner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
 
     
   </span>
@@ -1140,7 +1171,7 @@
 <p>A successful call returns a JSON object with a string <code>text</code>, for example <code>{"text":"billing"}</code>. If readiness times out, inspect <code>kubectl describe agent classifier</code> for reference or workload conditions, then check the gate and runner container logs. If a call is rejected, check the selected namespace, ServiceAccount allowlist, and token and port-forward permissions.</p>
 <h2 id="define-an-agent-with-a-peer-tool-planned-for-v02">Define an agent with a peer tool (planned for v0.2)<a class="headerlink" href="#define-an-agent-with-a-peer-tool-planned-for-v02" title="Permanent link">&para;</a></h2>
 <p>The smallest agent needs only instructions, a model, and its allowed callers; see <a href="../concepts/agent/#the-smallest-agent">the smallest agent</a>. This example shows the planned v0.2 peer-tool path. A first v0.1 agent uses the default interface without a peer target.</p>
-<p>An agent is one YAML resource. It declares what the agent does, which model runs it, which interfaces callers can invoke, and which tools it may use. This example assumes a <a href="../concepts/runner/#model-providers">ModelProvider</a> named <code>anthropic</code> in the namespace.</p>
+<p>An agent is one YAML resource. It declares what the agent does, which model runs it, which interfaces callers can invoke, and which tools it may use. This example assumes a <a href="../concepts/models/#model-providers">ModelProvider</a> named <code>anthropic</code> in the namespace.</p>
 <div class="language-yaml highlight"><span class="filename">triage.yaml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nt">metadata</span><span class="p">:</span>

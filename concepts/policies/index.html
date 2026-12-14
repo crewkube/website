@@ -254,6 +254,8 @@
       
         
       
+        
+      
     
     
     
@@ -419,6 +421,8 @@
       
         
           
+        
+      
         
       
         
@@ -645,6 +649,33 @@
     
   
   Runner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
 
     
   </span>
@@ -1226,6 +1257,8 @@
       
         
       
+        
+      
     
     
     
@@ -1259,10 +1292,10 @@
 <p class="admonition-title">Planned for v0.3</p>
 </div>
 <p>An <strong>AgentPolicy</strong> sets rules for the agents of a namespace: which models they may use, how far their limits may go, and which guardrails they must have. Agent authors write agents; a namespace admin writes the policy, and authors cannot weaken it.</p>
-<figure id="figure-9-1">
+<figure id="figure-10-1">
   <img alt="The agent author writes the Agent, the policy admin writes the AgentPolicy; the operator derives revision-specific workload configuration and a separate policy overlay; the gate enforces it on every request and calls optional guard agents" src="../../assets/diagrams/governance.svg" />
 <br />
-<figcaption>Figure 9.1 · Evaluated once by the operator, enforced on every request by the gate</figcaption>
+<figcaption>Figure 10.1 · Evaluated once by the operator, enforced on every request by the gate</figcaption>
 </figure>
 <h2 id="limits-guardrails-and-policies">Limits, guardrails, and policies<a class="headerlink" href="#limits-guardrails-and-policies" title="Permanent link">&para;</a></h2>
 <p>Three things, each with one job:</p>
@@ -1344,7 +1377,7 @@
 </tr>
 <tr>
 <td><code>models</code></td>
-<td>Agents may use only these <a href="../runner/#model-providers">model providers</a> and models.</td>
+<td>Agents may use only these <a href="../models/#model-providers">model providers</a> and models.</td>
 </tr>
 <tr>
 <td><code>enforcement</code></td>

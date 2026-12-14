@@ -254,6 +254,8 @@
       
         
       
+        
+      
     
     
     
@@ -419,6 +421,8 @@
       
         
           
+        
+      
         
       
         
@@ -780,6 +784,33 @@
     
   
   Runner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
 
     
   </span>
@@ -1204,6 +1235,8 @@
       
         
       
+        
+      
     
     
     
@@ -1254,7 +1287,7 @@
 </tr>
 <tr>
 <td><code>model</code></td>
-<td>The <a href="../runner/#model-providers">ModelProvider</a> to use and the model name. The agent holds no endpoint or key.</td>
+<td>The <a href="../models/#model-providers">ModelProvider</a> to use and the model name. The agent holds no endpoint or key.</td>
 </tr>
 <tr>
 <td><code>runner</code></td>
@@ -1328,7 +1361,7 @@
 </table>
 <p>In short, the runner shapes the loop inside one agent, tools connect agents dynamically, and Flows connect them in a fixed order. Runner-specific loop options go into <code>runner.config</code>.</p>
 <h2 id="the-smallest-agent">The smallest agent<a class="headerlink" href="#the-smallest-agent" title="Permanent link">&para;</a></h2>
-<p>Instructions and a model configure the agent; <code>provider</code> names a <a href="../runner/#model-providers">ModelProvider</a> in the namespace. To invoke it, allow at least one caller:</p>
+<p>Instructions and a model configure the agent; <code>provider</code> names a <a href="../models/#model-providers">ModelProvider</a> in the namespace. To invoke it, allow at least one caller:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">metadata</span><span class="p">:</span>

@@ -254,6 +254,8 @@
       
         
       
+        
+      
     
     
     
@@ -419,6 +421,8 @@
       
         
           
+        
+      
         
       
         
@@ -645,6 +649,33 @@
     
   
   Runner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
 
     
   </span>
@@ -1058,6 +1089,8 @@
       
         
       
+        
+      
     
     
     
@@ -1136,7 +1169,7 @@
 <td>Steps that call agents and services in order, in parallel, or after approval. Each run is a <code>FlowRun</code>.</td>
 </tr>
 <tr>
-<td><a href="runner/#model-providers">ModelProvider</a></td>
+<td><a href="models/#model-providers">ModelProvider</a></td>
 <td>One connection to a model service: its type, URL, and key. Agents name it; a generated model gateway holds the key.</td>
 </tr>
 <tr>
@@ -1162,6 +1195,10 @@
 <tr>
 <td><a href="tools/">Tool</a></td>
 <td>An operation an agent may use, bound to one target: a peer agent, an HTTP service, an MCP tool, or a local handler.</td>
+</tr>
+<tr>
+<td><a href="models/">Model</a></td>
+<td>A model an agent uses, connected through a <code>ModelProvider</code>; keys stay in a generated model gateway.</td>
 </tr>
 <tr>
 <td><a href="runner/">Runner</a></td>

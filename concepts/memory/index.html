@@ -254,6 +254,8 @@
       
         
       
+        
+      
     
     
     
@@ -419,6 +421,8 @@
       
         
           
+        
+      
         
       
         
@@ -645,6 +649,33 @@
     
   
   Runner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
 
     
   </span>
@@ -1172,6 +1203,8 @@
       
         
       
+        
+      
     
     
     
@@ -1205,10 +1238,10 @@
 <p class="admonition-title">Planned: sessions in v0.3, long-term memory and knowledge in v0.4</p>
 </div>
 <p>Agents remember on four layers: within one run, within one conversation, about one user across conversations, and what every user shares. The runner keeps none of them from one request to the next. The CrewKube gate loads the other three and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
-<figure id="figure-10-1">
+<figure id="figure-11-1">
   <img alt="Memory: the runner holds working memory for one run only; the gate checks the caller and the user, loads session memory for this conversation from the session store, reaches long-term memory in an AgentMemory, scoped to that user, and reads shared knowledge in an AgentKnowledge, the same for everyone" src="../../assets/diagrams/memory-overview.svg" />
 <br />
-<figcaption>Figure 10.1 · The runner keeps nothing; the gate loads and scopes memory</figcaption>
+<figcaption>Figure 11.1 · The runner keeps nothing; the gate loads and scopes memory</figcaption>
 </figure>
 <h2 id="four-layers">Four layers<a class="headerlink" href="#four-layers" title="Permanent link">&para;</a></h2>
 <table>
