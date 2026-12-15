@@ -1567,7 +1567,12 @@
 <tr>
 <td><code>8080</code></td>
 <td>Callers, through the agent's Service on port 80</td>
-<td>Interfaces, runs, sessions, memory, and discovery</td>
+<td>Interfaces, runs, sessions, memory, and discovery; <code>/health/*</code> for the kubelet, the only routes without a caller token</td>
+</tr>
+<tr>
+<td><code>9090</code></td>
+<td>Prometheus, from the monitoring namespaces</td>
+<td>Metrics at <code>/metrics</code></td>
 </tr>
 <tr>
 <td><code>127.0.0.1:8082</code></td>
@@ -1581,7 +1586,7 @@
 </tr>
 </tbody>
 </table>
-<p>The generated NetworkPolicy admits only the gate's port. Credentials are mounted into the gate container only; the runner never sees a key.</p>
+<p>The generated NetworkPolicy admits only the gate's ports: <code>8080</code> from the cluster, <code>9090</code> only from the monitoring namespaces. Credentials are mounted into the gate container only; the runner never sees a key.</p>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
 <p>The operator generates the gate's configuration from the Agent, so it is never written by hand. Agent changes roll out as a new <a href="../agent/#lifecycle">revision</a>. <a href="../policies/#when-a-policy-changes">Policy</a> changes do not restart Pods: the gate reloads them from its own file, and every run records the policy digest that applied.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>

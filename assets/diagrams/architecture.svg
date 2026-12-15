@@ -21,7 +21,7 @@
 <text x="69.0" y="163.0" text-anchor="middle" font-size="6" fill-opacity=".8">keys · telemetry</text>
 <rect x="126" y="111" width="78" height="57" rx="4" stroke="#397ac6" fill="#397ac6" fill-opacity=".14"/>
 <text x="165.0" y="120" text-anchor="middle" font-size="7" font-weight="bold">Runner</text>
-<text x="165.0" y="129.0" text-anchor="middle" font-size="6" fill-opacity=".8">Pydantic AI · nano</text>
+<text x="165.0" y="129.0" text-anchor="middle" font-size="6" fill-opacity=".8">built-in: nano</text>
 <text x="165.0" y="137.5" text-anchor="middle" font-size="6" fill-opacity=".8">or a custom image</text>
 <text x="165.0" y="146.0" text-anchor="middle" font-size="6" fill-opacity=".8">prompt · reasoning</text>
 <text x="165.0" y="154.5" text-anchor="middle" font-size="6" fill-opacity=".8">tool choice · output</text>

@@ -799,17 +799,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#nano-runner" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Nano runner
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#mix-runners-per-agent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1365,17 +1354,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#nano-runner" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Nano runner
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#mix-runners-per-agent" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1554,15 +1532,17 @@
 <figcaption>Figure 8.2 · CrewKube sits one level above agent frameworks</figcaption>
 </figure>
 <h3 id="built-in-runner">Built-in runner<a class="headerlink" href="#built-in-runner" title="Permanent link">&para;</a></h3>
-<p>By default, every agent uses the built-in CrewKube runner, built on <a href="https://ai.pydantic.dev/">Pydantic AI</a>. You don't configure it: leave out the <code>runner</code> section and name a model.</p>
+<p>By default, every agent uses the built-in CrewKube runner, <strong>nano</strong>. You don't configure it: leave out the <code>runner</code> section and name a model. Nano is written in Go without an agent framework: the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, so the agent loop left to the runner is small, and nano does only that.</p>
 <ul>
-<li><strong>LLM-agnostic.</strong> Anthropic, OpenAI, Gemini, and OpenAI-compatible servers such as local models or gateways, connected through <a href="../models/">model providers</a>. Switching models changes the <code>model</code> field, not your callers; re-run your evaluation, because quality changes with the model.</li>
-<li><strong>Typed.</strong> Output is validated against the interface's output schema before it is returned. The schema guarantees structure, not correctness.</li>
+<li><strong>LLM-agnostic.</strong> It speaks the OpenAI-compatible API, which OpenAI, Azure OpenAI, Gemini, vLLM, Ollama, and model gateways offer, and Anthropic's own API, connected through <a href="../models/">model providers</a>. Switching models changes the <code>model</code> field, not your callers; re-run your evaluation, because quality changes with the model.</li>
+<li><strong>Typed.</strong> Output must match the interface's output schema, with one repair attempt; the gate validates it against full JSON Schema 2020-12 before it is returned. The schema guarantees structure, not correctness.</li>
+<li><strong>Tools through the gate.</strong> It calls tools until the model answers or a limit is reached.</li>
+<li><strong>Decisions.</strong> It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
+<li><strong>Sessions and skills.</strong> It gets the conversation from the gate and loads skills on demand.</li>
 <li><strong>Stateless.</strong> Each request runs independently, so replicas scale freely behind one Service.</li>
-<li><strong>No code needed.</strong> The built-in runner is generic: it builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>
-<li><strong>Local tools</strong> are Python functions in an image built on the CrewKube runner image.</li>
+<li><strong>No code needed.</strong> It builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>
 </ul>
-<p>It is a Python service (Pydantic AI, FastAPI, Uvicorn, HTTPX, OpenTelemetry) with one asynchronous worker per container. It supports a documented subset of JSON Schema for output types; the gate validates full JSON Schema 2020-12.</p>
+<p>It is one small binary that starts fast, which suits agents that scale to zero. Nano deliberately has no planning, sub-agents, local tools, code execution, or checkpoints; agents that need those use a custom runner.</p>
 <figure id="figure-8-3">
   <img alt="Generic and custom runners: the built-in runner needs only YAML; a custom runner adds an adapter and its own code" src="../../assets/diagrams/generic-custom-runner.svg" />
 <br />
@@ -1578,30 +1558,13 @@
 <br />
 <figcaption>Figure 8.4 · Runner ecosystem</figcaption>
 </figure>
-<p><strong>Bring your own agent.</strong> CrewKube is harness-agnostic by design: <strong>another harness needs only an adapter.</strong> A runner image is a harness (the agent loop) plus a thin adapter that implements the runtime contract. The built-in runner is built the same way: Pydantic AI plus the CrewKube adapter. With a custom runner you can deploy an agent built with another library, or a coding agent with skills and file tools, and callers see the same API.</p>
+<p><strong>Bring your own agent.</strong> CrewKube is harness-agnostic by design: <strong>another harness needs only an adapter.</strong> A runner image is a harness (the agent loop) plus a thin adapter that implements the runtime contract. The built-in runner implements the same contract. With a custom runner you can deploy an agent built with another library, or a coding agent with skills and file tools, and callers see the same API.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claude-agent-sdk</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/crewkube/runner-claude-agent-sdk:0.1.0</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">contractVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1alpha1</span>
 </span></code></pre></div>
-<h3 id="nano-runner">Nano runner<a class="headerlink" href="#nano-runner" title="Permanent link">&para;</a></h3>
-<div class="admonition info">
-<p class="admonition-title">Planned for v0.2</p>
-</div>
-<p>The <strong>nano runner</strong> is a second built-in runner, written without any agent framework. Because the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, the agent loop left to the runner is small, and nano does only that:</p>
-<ul>
-<li>It talks to any OpenAI-compatible model provider: OpenAI, vLLM, Ollama, or a model gateway.</li>
-<li>It returns output that matches the interface's schema, with one repair attempt.</li>
-<li>It calls tools through the gate until the model answers or a limit is reached.</li>
-<li>It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
-<li>It supports sessions and loads skills on demand.</li>
-</ul>
-<p>It is a small binary that starts fast, which suits agents that scale to zero. Choose it with:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">runner</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nano</span>
-</span></code></pre></div>
-<p>Nano deliberately has no planning, sub-agents, local Python tools, code execution, or checkpoints. Agents that need those use the Pydantic AI runner or a custom runner. Once nano matches the Pydantic AI runner on CrewKube's evaluation and contract tests, it becomes the default for new agents; the Pydantic AI runner stays available.</p>
 <h3 id="mix-runners-per-agent">Mix runners per agent<a class="headerlink" href="#mix-runners-per-agent" title="Permanent link">&para;</a></h3>
 <p>Each agent chooses its own runner, so one application can combine them:</p>
 <table>
@@ -1620,13 +1583,18 @@
 </tr>
 <tr>
 <td><code>triage</code></td>
-<td>Built-in (<code>pydantic-ai</code>)</td>
+<td>Built-in</td>
 <td>Classify with tools and skills</td>
 </tr>
 <tr>
 <td><code>extract</code></td>
-<td>Nano (<code>nano</code>)</td>
-<td>Pull fields from a ticket, scaling to zero when idle</td>
+<td>Built-in, scaling to zero when idle</td>
+<td>Pull fields from a ticket</td>
+</tr>
+<tr>
+<td><code>research</code></td>
+<td>A custom runner on an agent framework</td>
+<td>Plan and search across sources</td>
 </tr>
 <tr>
 <td><code>fixer</code></td>
