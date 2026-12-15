@@ -1236,6 +1236,67 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Design principles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-agent-is-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An agent is a service
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trust-and-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trust and safety
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bounded-and-reliable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bounded and reliable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scope
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1516,12 +1577,33 @@
 </figure>
 <h2 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h2>
 <p><em>Simple by default. Scalable by design. Secure by construction. Extensible by contract. Kubernetes-native by choice.</em></p>
+<p>Every design decision in CrewKube is checked against these principles.</p>
+<h3 id="an-agent-is-a-service">An agent is a service<a class="headerlink" href="#an-agent-is-a-service" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Kubernetes-native.</strong> CRDs, controllers, ServiceAccounts, NetworkPolicies, and GitOps. No parallel control plane.</li>
-<li><strong>Standards over inventions.</strong> MCP for tools, OpenTelemetry GenAI conventions for telemetry, plain HTTP for invocation.</li>
-<li><strong>Small core.</strong> A handful of resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
-<li><strong>Secure by default.</strong> Per-agent identity, caller allowlists, native tools denied unless allowed, restricted Pods.</li>
-<li><strong>Enforced outside the agent.</strong> Authorization, budgets, and credentials live in the CrewKube gate, never in runner code.</li>
+<li><strong>One agent, one service.</strong> Each agent has its own workload, identity, interfaces, scaling, and lifecycle, and is called like any other service.</li>
+<li><strong>Contract first.</strong> Callers see typed, versioned interfaces over plain HTTP and JSON. A change that would break callers needs a new version; the gate validates input and output against the schema.</li>
+<li><strong>What, not how.</strong> The Agent declares what it does; the runner decides how it reasons. Runners are replaceable behind the runtime contract without any change for callers.</li>
+<li><strong>Deterministic where you can.</strong> Known steps belong in services, tools, and Flows; the model decides only where judgment is needed. Prefer a Flow when you know the steps in advance.</li>
+</ol>
+<h3 id="trust-and-safety">Trust and safety<a class="headerlink" href="#trust-and-safety" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Nothing open by default.</strong> Every agent has its own identity; no one can call it, and it can call nothing, until both sides allow it.</li>
+<li><strong>Enforced outside the agent.</strong> Authorization, schemas, budgets, guardrails, and credentials live in the <a href="gate/">gate</a>, never in runner code. Nothing the model writes changes a permission.</li>
+<li><strong>No keys in the agent.</strong> Credentials stay in the gate and the <a href="models/#the-model-gateway">model gateway</a>. The gate is the agent's only way in and out; the model gateway is the only way out of the cluster.</li>
+<li><strong>Model output is untrusted.</strong> Output is validated against its schema, guardrails check input, output, and tool results, and tool and peer results are treated as untrusted input.</li>
+<li><strong>People decide what matters.</strong> Consequential actions can require approval, on a tool call or as a Flow step.</li>
+</ol>
+<h3 id="bounded-and-reliable">Bounded and reliable<a class="headerlink" href="#bounded-and-reliable" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Everything has a limit.</strong> Budgets cover the whole call chain, every repetition has a maximum, and calls cannot go in a circle. The largest possible run is known before it starts.</li>
+<li><strong>Safe to repeat.</strong> Every call carries an idempotency key; retries and repeated steps must not repeat side effects. Work that changes something comes last, after review or approval.</li>
+<li><strong>Fail predictably.</strong> Stable error codes say whether a retry helps; overload is refused early with <code>Retry-After</code> instead of slowing everyone down.</li>
+<li><strong>State has one owner.</strong> The runner keeps nothing between requests. Sessions, memory, and knowledge are scoped by the gate, never by the model.</li>
+</ol>
+<h3 id="operations">Operations<a class="headerlink" href="#operations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Every call is a run.</strong> Each call has an ID, a timeline, a trace, and the agent revision that served it, so any answer can be explained afterwards.</li>
+<li><strong>Declarative.</strong> Everything is a Kubernetes resource that GitOps can manage; the operator reconciles it and records revisions.</li>
 <li>
 <p><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</p>
 <p><figure markdown="span" id="figure-1-6">
@@ -1530,8 +1612,16 @@
 </figure></p>
 </li>
 <li>
-<p><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, service meshes, and dashboards stay what the cluster already runs. CrewKube's own views come as a read-only Headlamp plugin and Grafana dashboards (planned).</p>
+<p><strong>Tested, not assumed.</strong> Runners pass contract tests, agents are evaluated against test cases, and portability across models is tested.</p>
 </li>
+</ol>
+<h3 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Kubernetes-native.</strong> CRDs, controllers, ServiceAccounts, NetworkPolicies, and GitOps. No parallel control plane.</li>
+<li><strong>Small core.</strong> A handful of resource kinds. A new kind is added only when it has its own owner, lifecycle, or permission boundary.</li>
+<li><strong>Start small.</strong> One agent needs no database, broker, or workflow engine. Features come in <a href="#start-small">levels</a>, and a lower level never needs a higher one.</li>
+<li><strong>Standards over inventions.</strong> MCP for tools, OpenTelemetry GenAI conventions for telemetry, CloudEvents for events, plain HTTP for invocation.</li>
+<li><strong>Integrate, don't rebuild.</strong> Model gateways, brokers, workflow engines, service meshes, and dashboards stay what the cluster already runs. CrewKube's own views come as a read-only Headlamp plugin and Grafana dashboards (planned).</li>
 </ol>
 <h2 id="reading-the-diagrams">Reading the diagrams<a class="headerlink" href="#reading-the-diagrams" title="Permanent link">&para;</a></h2>
 <p>Every diagram uses the same colours and line styles. Each concept-page diagram has a figure number, so you can refer to it, for example "Figure 3.1", and link to it with <code>#figure-3-1</code>.</p>
