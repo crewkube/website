@@ -1535,7 +1535,7 @@
 <p>By default, every agent uses the built-in CrewKube runner, <strong>nano</strong>. You don't configure it: leave out the <code>runner</code> section and name a model. Nano is written in Go without an agent framework: the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, so the agent loop left to the runner is small, and nano does only that.</p>
 <ul>
 <li><strong>LLM-agnostic.</strong> It speaks the OpenAI-compatible API, which OpenAI, Azure OpenAI, Gemini, vLLM, Ollama, and model gateways offer, and Anthropic's own API, connected through <a href="../models/">model providers</a>. Switching models changes the <code>model</code> field, not your callers; re-run your evaluation, because quality changes with the model.</li>
-<li><strong>Typed.</strong> Output must match the interface's output schema, with one repair attempt; the gate validates it against full JSON Schema 2020-12 before it is returned. The schema guarantees structure, not correctness.</li>
+<li><strong>Typed.</strong> Output must match the interface's output schema, with one repair attempt; a plain <code>{text}</code> output is asked for as text. The gate validates the output against full JSON Schema 2020-12 before it is returned. The schema guarantees structure, not correctness.</li>
 <li><strong>Tools through the gate.</strong> It calls tools until the model answers or a limit is reached.</li>
 <li><strong>Decisions.</strong> It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
 <li><strong>Sessions and skills.</strong> It gets the conversation from the gate and loads skills on demand.</li>
