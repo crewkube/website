@@ -67,6 +67,9 @@
         <loc>https://crewkube.com/getting-started/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/getting-started/assistant/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/getting-started/cluster-calls/</loc>
       </url>
       <url>
@@ -85,6 +88,9 @@
         <loc>https://crewkube.com/getting-started/operate/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/getting-started/prompts/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/getting-started/skills/</loc>
       </url>
       <url>
@@ -92,5 +98,29 @@
       </url>
       <url>
         <loc>https://crewkube.com/reference/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/agent/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/conditions/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/http-api/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/kubectl-plugin/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/modelprovider/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/skill/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/telemetry/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/versioning/</loc>
       </url>
 </urlset>

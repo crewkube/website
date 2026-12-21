@@ -153,3 +153,8 @@
 .ck-hero h1 .headerlink {
   display: none;
 }
+
+/* Field names in the first column of a table stay on one line (reference pages). */
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
+}
