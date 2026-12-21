@@ -1407,7 +1407,8 @@
 
 <h1 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.1</p>
+<p class="admonition-title">In v0.1</p>
+<p>ModelProviders of every type, the generated model gateway, and the <code>usable-by</code> check are implemented. Token probabilities and the served-model record follow in v0.2.</p>
 </div>
 <p><strong>Bring your own model.</strong> Agents never hold a model endpoint or key. An agent names a <strong>ModelProvider</strong> in its namespace, and the CrewKube gate calls the model through it. For providers with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> that holds the keys, so agent Pods never see a key and never reach the internet.</p>
 <figure id="figure-9-1">

@@ -1451,7 +1451,8 @@
 
 <h1 id="gate">Gate<a class="headerlink" href="#gate" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.1</p>
+<p class="admonition-title">In v0.1</p>
+<p>The gate checks caller tokens and allowed callers, validates input and output, enforces the deadline, model-call and token limits, and concurrency, mediates model calls, serves discovery and OpenAPI, and writes metrics, traces, and an audit line. Guardrails, sessions, memory, tool calls, and asynchronous runs follow with the versions named below.</p>
 </div>
 <p>Every agent Pod runs two containers: the <a href="../runner/">runner</a> and the <strong>CrewKube gate</strong>, a sidecar that is the same for every runner. The gate is the agent's only way in and out. It serves the agent's external API and mediates every remote call the runner makes. It enforces identity, schemas, guardrails, budgets, and policies, holds all credentials, and keeps runs, sessions, and memory scoped to their owners.</p>
 <figure id="figure-7-1">
