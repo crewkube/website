@@ -1532,13 +1532,13 @@
 <figcaption>Figure 8.2 · CrewKube sits one level above agent frameworks</figcaption>
 </figure>
 <h3 id="built-in-runner">Built-in runner<a class="headerlink" href="#built-in-runner" title="Permanent link">&para;</a></h3>
-<p>By default, every agent uses the built-in CrewKube runner, <strong>nano</strong>. You don't configure it: leave out the <code>runner</code> section and name a model. Nano is written in Go without an agent framework: the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, so the agent loop left to the runner is small, and nano does only that.</p>
+<p>By default, every agent uses the built-in CrewKube runner, <strong>nano</strong>, and in v0.1 it is the only runner. You don't configure it: leave out the <code>runner</code> section and name a model. Nano is written in Go without an agent framework: the CrewKube gate already handles identity, schemas, budgets, tool calls, sessions, memory, and guardrails, so the agent loop left to the runner is small, and nano does only that.</p>
 <ul>
 <li><strong>LLM-agnostic.</strong> It speaks the OpenAI-compatible API, which OpenAI, Azure OpenAI, Gemini, vLLM, Ollama, and model gateways offer, and Anthropic's own API, connected through <a href="../models/">model providers</a>. Switching models changes the <code>model</code> field, not your callers; re-run your evaluation, because quality changes with the model.</li>
 <li><strong>Typed.</strong> Output must match the interface's output schema, with one repair attempt; a plain <code>{text}</code> output is asked for as text. The gate validates the output against full JSON Schema 2020-12 before it is returned. The schema guarantees structure, not correctness.</li>
-<li><strong>Tools through the gate.</strong> It calls tools until the model answers or a limit is reached.</li>
-<li><strong>Decisions.</strong> It runs <a href="../interfaces/#decisions">decision interfaces</a> with confidence from token probabilities.</li>
-<li><strong>Sessions and skills.</strong> It gets the conversation from the gate and loads skills on demand.</li>
+<li><strong>Tools through the gate</strong> (v0.2). It calls tools until the model answers or a limit is reached.</li>
+<li><strong>Decisions.</strong> It runs <a href="../interfaces/#decisions">decision interfaces</a>; confidence from token probabilities follows in v0.2.</li>
+<li><strong>Skills and sessions.</strong> It loads skills on demand; from v0.3 it gets the conversation of a session from the gate.</li>
 <li><strong>Stateless.</strong> Each request runs independently, so replicas scale freely behind one Service.</li>
 <li><strong>No code needed.</strong> It builds the agent from your YAML, with one tool per declared tool and the output type from your schema.</li>
 </ul>
@@ -1650,7 +1650,7 @@
 </tr>
 </tbody>
 </table>
-<p>Contract tests check a runner image against the contract; the built-in runner passes them from v0.2. Candidates for the second runner are LangGraph, CrewAI, the OpenAI Agents SDK, and the Claude Agent SDK.</p>
+<p>Contract tests check a runner image against the contract; the built-in runner passes them on every build. The reusable suite for other runner images ships in v0.2. Candidates for the second runner are Pydantic AI, LangGraph, CrewAI, the OpenAI Agents SDK, and the Claude Agent SDK.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>Every runner receives the agent's <a href="../skills/">skills</a> as read-only files and places them where its agent loop expects them. The built-in runner loads instructions and reference files; runners with code execution may also run skill scripts.</p>
 
