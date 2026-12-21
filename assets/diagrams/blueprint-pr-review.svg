@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" width="560" height="296" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Pull request review: a step in the CI pipeline sends the pull request's diff to the pr-review agent, whose review interface answers with a verdict and typed findings; the agent loads the team's review guidelines skill and uses a model in the cluster or a hosted one; the pipeline posts the findings on the pull request and fails the build when changes are requested</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="20" y="48" width="70" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="55.0" y="63.5" text-anchor="middle" font-size="7.5" font-weight="bold">CI pipeline</text>
+<text x="55.0" y="72.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">review step</text>
+<rect x="116" y="20" width="108" height="90" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="170" y="33" text-anchor="middle" font-size="8.5" font-weight="bold">pr-review</text>
+<text x="170" y="44" text-anchor="middle" font-size="6" fill-opacity=".75">typed review interface</text>
+<rect x="122" y="50" width="96" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="170" y="57.8" text-anchor="middle" font-size="5.8">review: diff in, findings out</text>
+<rect x="122" y="65" width="96" height="11" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="170" y="72.8" text-anchor="middle" font-size="5.8">skill: review guidelines</text>
+<rect x="122" y="80" width="96" height="11" rx="3" stroke="#d97706" fill="#d97706" fill-opacity=".15"/>
+<text x="170" y="87.8" text-anchor="middle" font-size="5.8">limits: size, time, model calls</text>
+<text x="170" y="103" text-anchor="middle" font-size="6" fill-opacity=".75">gate · runner</text>
+<rect x="250" y="48" width="72" height="34" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="286.0" y="63.5" text-anchor="middle" font-size="7.5" font-weight="bold">Model</text>
+<text x="286.0" y="72.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">in the cluster or hosted</text>
+<rect x="20" y="150" width="128" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="84.0" y="163.6" text-anchor="middle" font-size="7.5" font-weight="bold">Comments on the pull request</text>
+<rect x="192" y="150" width="128" height="22" rx="5" stroke="#dc2626" fill="#dc2626" fill-opacity=".1"/>
+<text x="256.0" y="163.6" text-anchor="middle" font-size="7.5" font-weight="bold">Build fails: changes requested</text>
+<path d="M90 60 L115 60 M115 72 L90 72 M224 65 L249 65 M55 82 L55 128 L84 128 L84 149 M55 128 L256 128 L256 149" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M111.6 56.6 L115 60 L111.6 63.4 M93.4 68.6 L90 72 L93.4 75.4 M245.6 61.6 L249 65 L245.6 68.4 M80.6 145.6 L84 149 L87.4 145.6 M252.6 145.6 L256 149 L259.4 145.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="102" y="56" text-anchor="middle" font-size="6" fill-opacity=".75">diff</text>
+<text x="102" y="80" text-anchor="middle" font-size="6" fill-opacity=".75">findings</text>
+<text x="236" y="61" text-anchor="middle" font-size="6" fill-opacity=".75">model</text>
+<text x="59" y="121" text-anchor="start" font-size="6" fill-opacity=".75">acts on the verdict</text>
+</svg>

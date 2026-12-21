@@ -4,6 +4,21 @@
         <loc>https://crewkube.com/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/blueprints/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/chat-assistant/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/log-monitoring/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/pr-review/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/ticket-triage/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/community/</loc>
       </url>
       <url>
@@ -49,19 +64,28 @@
         <loc>https://crewkube.com/datenschutz/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/examples/</loc>
-      </url>
-      <url>
-        <loc>https://crewkube.com/examples/chat-assistant/</loc>
-      </url>
-      <url>
-        <loc>https://crewkube.com/examples/log-monitoring/</loc>
-      </url>
-      <url>
-        <loc>https://crewkube.com/examples/ticket-triage/</loc>
-      </url>
-      <url>
         <loc>https://crewkube.com/getting-started/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/cluster-calls/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/first-agent/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/hosted-model/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/install/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/interfaces/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/operate/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/getting-started/skills/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/impressum/</loc>
