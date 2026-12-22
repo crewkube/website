@@ -12,7 +12,7 @@
       
       
       
-        <link rel="canonical" href="https://crewkube.com/reference/assistant-skill/">
+        <link rel="canonical" href="https://crewkube.com/reference/assistants/">
       
       
       
@@ -31,7 +31,7 @@
     
     
       
-        <title>Assistant skill - CrewKube</title>
+        <title>Coding assistants - CrewKube</title>
       
     
     
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Assistant skill
+              Coding assistants
             
           </span>
         </div>
@@ -1695,7 +1695,7 @@
   <span class="md-ellipsis">
     
   
-  Assistant skill
+  Coding assistants
 
     
   </span>
@@ -1712,7 +1712,7 @@
   <span class="md-ellipsis">
     
   
-  Assistant skill
+  Coding assistants
 
     
   </span>
@@ -1749,10 +1749,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-skill-makes-the-assistant-do" class="md-nav__link">
+  <a href="#what-the-assistant-does-with-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the skill makes the assistant do
+        What the assistant does with it
       </span>
     </span>
   </a>
@@ -1942,10 +1942,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-skill-makes-the-assistant-do" class="md-nav__link">
+  <a href="#what-the-assistant-does-with-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the skill makes the assistant do
+        What the assistant does with it
       </span>
     </span>
   </a>
@@ -2057,20 +2057,24 @@
                   
 
 
-<h1 id="assistant-skill">Assistant skill<a class="headerlink" href="#assistant-skill" title="Permanent link">&para;</a></h1>
-<p>The <strong>crewkube skill</strong> teaches an AI coding assistant, such as Claude Code or Codex, to install CrewKube and to write ModelProviders, Agents, and Skills that match the v0.1 API. It is a standard Agent Skill: a <code>SKILL.md</code> with the workflows and a reference of every field.</p>
+<h1 id="coding-assistants">Coding assistants<a class="headerlink" href="#coding-assistants" title="Permanent link">&para;</a></h1>
+<p>CrewKube publishes instructions that teach an AI coding assistant, such as Claude Code or Codex, to install CrewKube and to write ModelProviders, Agents, and Skills that match the v0.1 API. They come in the Agent Skills format that these assistants read: a <code>SKILL.md</code> with the workflows and a reference of every field.</p>
+<div class="admonition note">
+<p class="admonition-title">Not a CrewKube Skill</p>
+<p>These files run in your coding assistant on your machine. They are not a CrewKube <a href="../skill/">Skill</a>, the resource that gives instructions to an agent in the cluster.</p>
+</div>
 <h2 id="install-it">Install it<a class="headerlink" href="#install-it" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Claude Code</label><label for="__tabbed_1_2">Codex</label><label for="__tabbed_1_3">Other assistants</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.claude/skills
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-sSfL<span class="w"> </span>https://crewkube.com/skills/crewkube.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>-xz<span class="w"> </span>-C<span class="w"> </span>~/.claude/skills
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-sSfL<span class="w"> </span>https://crewkube.com/assistants/crewkube.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>-xz<span class="w"> </span>-C<span class="w"> </span>~/.claude/skills
 </span></code></pre></div>
 <p>For one project only, unpack it into the project's <code>.claude/skills</code> instead.</p>
 </div>
 <div class="tabbed-block">
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.codex/skills
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-sSfL<span class="w"> </span>https://crewkube.com/skills/crewkube.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>-xz<span class="w"> </span>-C<span class="w"> </span>~/.codex/skills
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-sSfL<span class="w"> </span>https://crewkube.com/assistants/crewkube.tar.gz<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>-xz<span class="w"> </span>-C<span class="w"> </span>~/.codex/skills
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2078,8 +2082,8 @@
 </div>
 </div>
 </div>
-<p>Start a new session, so the assistant finds the skill. It loads the skill by itself when you ask about CrewKube.</p>
-<h2 id="what-the-skill-makes-the-assistant-do">What the skill makes the assistant do<a class="headerlink" href="#what-the-skill-makes-the-assistant-do" title="Permanent link">&para;</a></h2>
+<p>Start a new session, so the assistant finds the files. It loads the instructions by itself when you ask about CrewKube.</p>
+<h2 id="what-the-assistant-does-with-it">What the assistant does with it<a class="headerlink" href="#what-the-assistant-does-with-it" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Check the current <code>kubectl</code> context, and show every command that changes the cluster before it runs it.</li>
 <li>Write resources to files, such as <code>hello.yaml</code>, so you keep them, and wait for <code>Ready</code> after each apply.</li>
@@ -2088,7 +2092,7 @@
 </ul>
 <p>The assistant runs commands with your permissions. Read what it proposes before you allow it, as you would with any command.</p>
 <h2 id="use-it">Use it<a class="headerlink" href="#use-it" title="Permanent link">&para;</a></h2>
-<p>Ask for what you need in your own words, for example "connect OpenAI to the namespace shop as a ModelProvider called hosted" or "hello is not ready, find out why". The skill writes the same resources as the <a href="../../getting-started/">Getting started</a> steps and checks them against this reference.</p>
+<p>Ask for what you need in your own words, for example "connect OpenAI to the namespace shop as a ModelProvider called hosted" or "hello is not ready, find out why". The assistant writes the same resources as the <a href="../../getting-started/">Getting started</a> steps and checks them against this reference.</p>
 
 
 
