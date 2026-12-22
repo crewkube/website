@@ -2210,7 +2210,7 @@
 <tbody>
 <tr>
 <td><a href="../tools/#how-a-tool-call-works">Tool</a></td>
-<td>One route for every target type. The gate validates the arguments, checks that the tool is declared, and forwards the call over HTTP, MCP, or A2A with the agent's own token, the user context, and the trace. The runner needs no MCP client. A tool that needs <a href="../tools/#approval">approval</a> waits for an approver first. With <a href="../tools/#many-tools">tool search</a>, the gate also serves <code>tools_search</code> and <code>tools_call</code>.</td>
+<td>One route for every target type. The gate validates the arguments, checks that the tool is declared, and forwards the call over HTTP, MCP, or A2A with the agent's own token, the user context, and the trace. The runner needs no MCP client; for harnesses that take tools only from MCP servers, the gate offers the same route as an MCP server (v0.3). A tool that needs <a href="../tools/#approval">approval</a> waits for an approver first. With <a href="../tools/#many-tools">tool search</a>, the gate also serves <code>tools_search</code> and <code>tools_call</code>.</td>
 </tr>
 <tr>
 <td>Peer agent</td>

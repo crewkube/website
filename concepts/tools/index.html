@@ -2130,7 +2130,7 @@
 <h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h1>
 <p>A <strong>tool</strong> is an operation an agent may call: a peer agent, an HTTP service, a tool of an MCP server, or a local handler. It is the outbound side of an agent. The inbound side, what callers may ask the agent, is its <a href="../interfaces/#interfaces-and-tools">interfaces</a>.</p>
 <figure id="figure-4-1">
-  <img alt="An agent declares tools, each bound to one target; agent, service, and MCP targets are called through the gate; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
+  <img alt="An agent declares tools, each bound to one target; agent and service targets are called through the gate, tools on an MCP server or A2A agent name a ToolProvider, which sets the server address, credential, and access once for all of them; local tools run inside the runner" src="../../assets/diagrams/tool-overview.svg" />
 <br />
 <figcaption>Figure 4.1 · An agent reaches other systems only through its declared tools</figcaption>
 </figure>
@@ -2230,12 +2230,13 @@
 <li><strong>Servers outside the cluster</strong> are reached only through the egress gateway (v0.4).</li>
 </ul>
 <h2 id="how-a-tool-call-works">How a tool call works<a class="headerlink" href="#how-a-tool-call-works" title="Permanent link">&para;</a></h2>
-<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity (a token scoped to the peer's namespace for agent calls, or to the target Service for HTTP and MCP calls) and the user context, counts the call against the budget, records it in the run, and forwards it. A service that verifies the token knows which agent is calling. It accepts user context only from agents it explicitly trusts to assert users and authorizes the operation for that user. The runner never holds a credential and needs no MCP client.</p>
+<p><strong>The agent decides which tool to call; the CrewKube gate decides whether it may.</strong> The runner reaches every target except <code>local</code> through one route on the gate. The gate validates the arguments, adds the agent's identity (a token scoped to the peer's namespace for agent calls, to the target Service for HTTP calls, or to the ToolProvider for MCP and A2A calls, which may use the ToolProvider's credential instead) and the user context, counts the call against the budget, records it in the run, and forwards it. A service that verifies the token knows which agent is calling. It accepts user context only from agents it explicitly trusts to assert users and authorizes the operation for that user. The runner never holds a credential and needs no MCP client.</p>
 <figure id="figure-4-2">
-  <img alt="One tool route for remote targets: a generic tool adapter in the runner; argument validation and authorization in the gate" src="../../assets/diagrams/tool-adapter.svg" />
+  <img alt="One tool route for remote targets: a generic tool adapter in the runner; argument validation, authorization, and the ToolProvider credential in the gate" src="../../assets/diagrams/tool-adapter.svg" />
 <br />
 <figcaption>Figure 4.2 · One tool route for remote targets</figcaption>
 </figure>
+<p>The <strong>tool adapter</strong> is the part of the runner that offers the agent's tools to the model. It reads the tool definitions (name, description, input schema) from the gate, and sends each call the model makes to the gate's one tool route with the run's execution token. It is the same for every target type, so a runner needs no code per target, and new target types need no runner change. A runner whose harness takes tools only from MCP servers needs no tool adapter: the gate offers the same tools, with the same checks, as an MCP server on its loopback port (v0.3).</p>
 <p><code>local</code> tools run inside the runner, outside the gate's checks and budget, so keep them deterministic and free of credentials. Tools that need their own credentials run as a separate Service.</p>
 <h2 id="approval">Approval<a class="headerlink" href="#approval" title="Permanent link">&para;</a></h2>
 <div class="admonition info">

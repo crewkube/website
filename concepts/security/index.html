@@ -2213,7 +2213,7 @@
 </tr>
 <tr>
 <td>Secret references</td>
-<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names its ModelProvider, ToolProvider, or StateStore (a comma-separated list such as <code>modelprovider/openai,toolprovider/github</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating any of them is never a way around Secret permissions.</td>
+<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names its ModelProvider, ToolProvider, StateStore, or, for a skill from a private registry, its Skill (a comma-separated list such as <code>modelprovider/openai,toolprovider/github</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating any of them is never a way around Secret permissions.</td>
 </tr>
 <tr>
 <td>SSRF</td>
@@ -2275,7 +2275,7 @@
 <figcaption>Figure 10.2 · What stops a runner that bypasses the gate</figcaption>
 </figure>
 <h2 id="budgets-across-call-chains">Budgets across call chains<a class="headerlink" href="#budgets-across-call-chains" title="Permanent link">&para;</a></h2>
-<p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. CrewKube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed. A call that would come back to an agent already in the chain is refused with <code>CallCycle</code>, so agents cannot call each other in a circle.</p>
+<p>Limits per agent are not enough: if each agent may call three peers, one request already becomes 13 agent executions two levels down. CrewKube's budget covers the whole chain. Each child call receives a share of its caller's remaining budget, so the total can never exceed what the first caller allowed. When the child answers, its gate reports what it used, and the caller gets the unused part back for its next calls. A call that would come back to an agent already in the chain is refused with <code>CallCycle</code>, so agents cannot call each other in a circle.</p>
 <figure id="figure-10-3">
   <img alt="One request fans out into 13 agent executions" src="../../assets/diagrams/cascading-agent-calls.svg" />
 <br />

@@ -2310,7 +2310,7 @@
 <ul>
 <li><strong>Options with descriptions.</strong> The descriptions tell the model what each option means. Keep the list short; small models do best with fewer than 10.</li>
 <li><strong>Examples</strong> show the model typical inputs and the right decision. They help small models most.</li>
-<li><strong>Confidence (v0.2)</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. The gate omits <code>confidence</code> when the selected provider, model, and structured-output mode do not supply usable token probabilities. OpenAI returns token probabilities; Anthropic and Ollama do not. The full list of supported combinations will be verified before v0.2.</li>
+<li><strong>Confidence (v0.2)</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. The gate omits <code>confidence</code> when the selected provider, model, and structured-output mode do not supply usable token probabilities. For an option of several tokens, it is the probability of the whole option. OpenAI and vLLM return token probabilities; Anthropic and Ollama do not. The full list of supported combinations will be verified before v0.2.</li>
 <li><strong>When unsure (v0.2).</strong> With <code>minConfidence</code>, a decision below the threshold becomes <code>whenUnsure</code>, marked <code>unsure: true</code>. On a model without token probabilities, <code>minConfidence</code> is refused when you apply the Agent, so a decision is never unsure on every call.</li>
 <li><strong>Versions.</strong> Adding or renaming an option needs a new interface version, because callers and <a href="../flows/#patterns">flows</a> may not handle it.</li>
 <li><strong>Metrics (v0.2)</strong> count every decision per option, so a dashboard shows how often each outcome happens.</li>
@@ -2341,7 +2341,7 @@
 </span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cel</span><span class="p">:</span><span class="w"> </span><span class="s">"self.refund.amount</span><span class="nv"> </span><span class="s">&lt;=</span><span class="nv"> </span><span class="s">500"</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Built-in checks</strong> (<code>check</code>) for secrets, personal data, and size need no model call.</li>
+<li><strong>Built-in checks</strong> (<code>check</code>) need no model call: <code>secrets</code> (private keys, tokens, API keys), <code>pii</code> (email addresses, phone numbers, IBANs, card numbers, IP addresses), <code>size</code>, and <code>denylist</code>. <code>redact</code> replaces a match with <code>[REDACTED:&lt;type&gt;]</code>.</li>
 <li><strong>CEL rules</strong> (<code>cel</code>) state business rules on typed input or output, which free-text guardrails cannot do exactly.</li>
 <li><strong>Guard agents</strong> (v0.3) handle model-based checks such as prompt injection: any agent or service whose interface returns <code>{allow, reason}</code>.</li>
 <li><strong>Actions.</strong> <code>block</code> (the default) stops the call with <code>GuardrailViolation</code> for an input or <code>OutputBlocked</code> for an output. <code>redact</code> replaces matches for built-in checks. The gate revalidates the transformed payload before passing it on. <code>flag</code> only records it. Every decision is recorded with the run.</li>

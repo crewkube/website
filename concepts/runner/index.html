@@ -2243,6 +2243,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/crewkube/runner-claude-agent-sdk:0.1.0</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">contractVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1alpha1</span>
 </span></code></pre></div>
+<p><strong>Tools for any harness.</strong> The adapter gives the harness the agent's tools in one of two ways. Most libraries register them as their own function tools, each sending its calls to the gate's tool route. A harness that takes tools only from MCP servers, such as a coding agent run headless, points its MCP client at the gate instead (v0.3); for each run it connects with that run's execution token. Both ways give the same tools with the same checks, and the harness never connects to a tool server itself.</p>
 <h3 id="mix-runners-per-agent">Mix runners per agent<a class="headerlink" href="#mix-runners-per-agent" title="Permanent link">&para;</a></h3>
 <p>Each agent chooses its own runner, so one application can combine them:</p>
 <table>
@@ -2304,7 +2305,7 @@
 </tr>
 <tr>
 <td>Outbound</td>
-<td>The runner calls models and tools through loopback-only endpoints of the gate, always with the run's execution token. Model calls use each provider's own API with the gate as base URL; the gate swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the gate validates the arguments.</td>
+<td>The runner calls models and tools through loopback-only endpoints of the gate, always with the run's execution token. Model calls use each provider's own API with the gate as base URL; the gate swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the gate validates the arguments. A harness that takes tools only from MCP servers reaches the same route as an MCP server on the gate (v0.3).</td>
 </tr>
 <tr>
 <td>Isolation</td>
