@@ -1284,6 +1284,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#state-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        State stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2041,6 +2052,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#state-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        State stores
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2306,7 +2328,7 @@
 <ul>
 <li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection. Facts for everyone go into <a href="#knowledge">knowledge</a>, which people write and agents only read.</li>
 <li><strong>No automatic recall or extraction yet.</strong> The agent searches and saves through tools. Recalling before every turn and extracting facts after a session each cost a model call, and come later.</li>
-<li><strong>No database of its own.</strong> Long-term memory uses the PostgreSQL or Redis (version 8 or later, with search, persistence, and no eviction) set up at installation; each namespace can reach only its own records.</li>
+<li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL, or Redis 8 or later with search, persistence, and no eviction; each namespace can reach only its own records.</li>
 </ul>
 <p>An <a href="../policies/">AgentPolicy</a> can cap how long memories keep records.</p>
 <h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
@@ -2367,6 +2389,30 @@
 </table>
 <p>The agent sees one tool, <code>billing_search</code>, and no tool to save or forget. Results come with their source and age, as data, never as instructions.</p>
 <p>Editors write records at <code>/v1/knowledge/billing/records/{key}</code> on any agent that uses it. Each record has a key chosen by the editor, a text of at most 8 KiB, and an optional source such as a document link. Repeating an import with the same keys updates records instead of adding duplicates. Every write records who made it and when.</p>
+<h2 id="state-stores">State stores<a class="headerlink" href="#state-stores" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Planned for v0.3</p>
+</div>
+<p>Sessions, long-term memory, and knowledge live in a database you already run, Redis or PostgreSQL. A <code>StateStore</code> tells CrewKube where it is for one namespace, and what it holds:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redis</span><span class="w">                   </span><span class="c1"># redis or postgresql</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rediss://redis.data.svc:6379</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">credentialRef</span><span class="p">:</span><span class="w">                </span><span class="c1"># a Secret annotated crewkube.com/usable-by: statestore/redis</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-redis</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">password</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="nt">serves</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">sessions</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">memory</span><span class="p p-Indicator">]</span><span class="w">    </span><span class="c1"># sessions, memory (with knowledge), runs (PostgreSQL)</span>
+</span></code></pre></div>
+<ul>
+<li><strong>One credential per namespace.</strong> It may reach only this namespace's keys or schema. CrewKube checks that before any data lands, and a store whose credential reaches further is not ready.</li>
+<li><strong>Checked, not assumed.</strong> For memory, CrewKube also checks that Redis has search, persistence, and no eviction. An agent that needs a store the namespace does not have, or one that is not ready, is not deployed.</li>
+<li><strong>Agents need no field.</strong> An agent with sessions uses the store serving <code>sessions</code>; one with memory or knowledge uses the store serving <code>memory</code>.</li>
+<li><strong>Grant it carefully.</strong> A state store decides where users' conversations are kept, so allow changing it as you would access to Secrets. Changing it does not move existing sessions or records.</li>
+</ul>
 
 
 

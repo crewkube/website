@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 2 340 170" width="476" height="238" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Governance: the agent author writes the Agent with its limits and guardrails; the policy admin writes the AgentPolicy with ceilings and required guardrails; the operator derives workload configuration and a separate policy overlay per agent; the gate enforces it on every request and calls optional guard agents for model-based checks</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
 <rect x="10" y="10" width="90" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
 <text x="55" y="24.25" text-anchor="middle" font-size="9" font-weight="bold">Agent author</text>
-<text x="55" y="33.75" text-anchor="middle" font-size="6.5">role crewkube-agent-author</text>
+<text x="55" y="33.75" text-anchor="middle" font-size="6.5">application team</text>
 <rect x="10" y="58" width="90" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
 <text x="55" y="72.25" text-anchor="middle" font-size="9" font-weight="bold">Policy admin</text>
-<text x="55" y="81.75" text-anchor="middle" font-size="6.5">role crewkube-policy-admin</text>
+<text x="55" y="81.75" text-anchor="middle" font-size="6.5">namespace admin</text>
 <rect x="118" y="10" width="100" height="34" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
 <text x="168" y="24" text-anchor="middle" font-size="9" font-weight="bold">Agent</text>
 <text x="168" y="34" text-anchor="middle" font-size="7">limits · guardrails</text>

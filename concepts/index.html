@@ -2207,12 +2207,32 @@
 <td>Optional grouping of agents with aggregate status.</td>
 </tr>
 <tr>
+<td><a href="tools/#tool-providers">ToolProvider</a></td>
+<td>One connection to an MCP server: its address, an optional credential, and which agents may use it. Agent tools pick one of its tools.</td>
+</tr>
+<tr>
+<td><a href="memory/#state-stores">StateStore</a></td>
+<td>The Redis or PostgreSQL a namespace uses for sessions, memory, and knowledge.</td>
+</tr>
+<tr>
+<td><a href="interfaces/#runs">AgentTrigger</a></td>
+<td>Calls an agent interface on a schedule.</td>
+</tr>
+<tr>
+<td><a href="interfaces/#define-an-interface">InterfaceContract</a></td>
+<td>An interface's schemas, shared by every agent or service that implements it.</td>
+</tr>
+<tr>
+<td>AgentProfile</td>
+<td>Shared defaults for agents: model, runner, limits, resources.</td>
+</tr>
+<tr>
 <td><a href="interfaces/">Interface</a></td>
 <td>A named, versioned operation an agent offers to callers.</td>
 </tr>
 <tr>
 <td><a href="tools/">Tool</a></td>
-<td>An operation an agent may use, bound to one target: a peer agent, an HTTP service, an MCP tool, or a local handler.</td>
+<td>An operation an agent may use, bound to one target: a peer agent, an HTTP service, a tool of a ToolProvider, or a local handler.</td>
 </tr>
 <tr>
 <td><a href="models/">Model</a></td>

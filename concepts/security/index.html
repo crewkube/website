@@ -2213,7 +2213,7 @@
 </tr>
 <tr>
 <td>Secret references</td>
-<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names its ModelProvider (a comma-separated list such as <code>modelprovider/openai,modelprovider/anthropic</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating a ModelProvider is never a way around Secret permissions.</td>
+<td>An agent can use a Secret only if the Secret's annotation <code>crewkube.com/usable-by</code> names its ModelProvider, ToolProvider, or StateStore (a comma-separated list such as <code>modelprovider/openai,toolprovider/github</code>, or <code>*</code>). Whoever controls the Secret decides, the same with <code>kubectl</code> and GitOps, so creating any of them is never a way around Secret permissions.</td>
 </tr>
 <tr>
 <td>SSRF</td>

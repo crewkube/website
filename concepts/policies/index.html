@@ -2382,7 +2382,7 @@
 </span></code></pre></div>
 <p>Each agent shows the condition <code>PolicyCompliant</code>, the policies that apply to it, and its effective limits. Every run records which policies applied and every guardrail decision, with its source.</p>
 <h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
-<p>The Helm chart includes two roles: <code>crewkube-agent-author</code> may manage agents, skills, and flows; <code>crewkube-policy-admin</code> may also manage policies.</p>
+<p>The Helm chart includes one role, <code>crewkube-author</code>, for every CrewKube resource. To keep agent authors from changing policies, leave <code>AgentPolicy</code> out of their RBAC.</p>
 <h2 id="guard-agents-for-many-agents">Guard agents for many agents<a class="headerlink" href="#guard-agents-for-many-agents" title="Permanent link">&para;</a></h2>
 <p>A guard agent checks callers like any agent. So that one guard can serve every agent a policy covers, allow them by selector:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">allowedCallers</span><span class="p">:</span>
