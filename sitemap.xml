@@ -67,9 +67,6 @@
         <loc>https://crewkube.com/getting-started/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/assistant/</loc>
-      </url>
-      <url>
         <loc>https://crewkube.com/getting-started/cluster-calls/</loc>
       </url>
       <url>
@@ -88,10 +85,10 @@
         <loc>https://crewkube.com/getting-started/operate/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/prompts/</loc>
+        <loc>https://crewkube.com/getting-started/skills/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/skills/</loc>
+        <loc>https://crewkube.com/getting-started/uninstall/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/impressum/</loc>
@@ -101,6 +98,9 @@
       </url>
       <url>
         <loc>https://crewkube.com/reference/agent/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/reference/assistant-skill/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/reference/conditions/</loc>
