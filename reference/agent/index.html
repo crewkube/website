@@ -2270,7 +2270,17 @@
 <tr>
 <td><code>spec.tools[]</code></td>
 <td>list of <a href="#tool">Tool</a></td>
-<td>Operations the agent's model may call, at most 64.</td>
+<td>Operations the agent's model may call, at most 64. The names <code>tools_search</code> and <code>tools_call</code> are reserved.</td>
+</tr>
+<tr>
+<td><code>spec.toolSearch.threshold</code></td>
+<td>int, 1–64</td>
+<td>With more declared tools than this, the model sees only the pinned tools plus <code>tools_search</code> and <code>tools_call</code>, served by the gate (<a href="../../concepts/tools/#many-tools">Many tools</a>).</td>
+</tr>
+<tr>
+<td><code>spec.toolSearch.pinned[]</code></td>
+<td>strings</td>
+<td>Declared tools the model always sees, at most 16.</td>
 </tr>
 <tr>
 <td><code>spec.applicationRef.name</code></td>
