@@ -2461,7 +2461,7 @@
 <li>a <strong>ClusterIP Service</strong>, the agent's stable address</li>
 <li>a <strong>ServiceAccount</strong>, the agent's identity</li>
 <li>an immutable <strong>ConfigMap</strong> holding the effective configuration for each workload revision</li>
-<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong> that allows in-cluster destinations only, so the agent never reaches the internet, where the network plugin enforces them</li>
+<li>an <strong>ingress NetworkPolicy</strong> that admits only the gate, and an <strong>egress NetworkPolicy</strong> that allows only the Agent's declared destinations (its model or the model gateway, its tools, its skill registries, the trace collector), so the agent reaches no other Pod and never the internet, where the network plugin enforces them</li>
 <li>a <strong>PodDisruptionBudget</strong> when the agent runs more than one replica</li>
 </ul>
 <figure id="figure-2-2">

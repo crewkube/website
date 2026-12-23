@@ -2108,7 +2108,7 @@
 <tr>
 <td><code>spec.source.oci.pullSecretRef.name</code></td>
 <td>string</td>
-<td>A Secret of type <code>kubernetes.io/dockerconfigjson</code> for a private registry. It must list <code>skill/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation.</td>
+<td>A Secret of type <code>kubernetes.io/dockerconfigjson</code> for a private registry. It must list <code>skill/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
 </tr>
 <tr>
 <td><code>spec.source.oci.plainHTTP</code></td>
