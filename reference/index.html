@@ -378,6 +378,8 @@
       
         
       
+        
+      
     
     
     
@@ -1447,6 +1449,8 @@
       
         
       
+        
+      
     
     
     
@@ -1599,6 +1603,33 @@
     
   
   ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./statestore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  StateStore
 
     
   </span>
@@ -2090,6 +2121,8 @@
       
         
       
+        
+      
     
     
     
@@ -2145,6 +2178,10 @@
 <td>v0.2</td>
 </tr>
 <tr>
+<td><code>StateStore</code> API (Redis)</td>
+<td>v0.3; sessions use it in v0.3, PostgreSQL in v0.4</td>
+</tr>
+<tr>
 <td><code>Application</code> API</td>
 <td>v0.2</td>
 </tr>
@@ -2162,7 +2199,11 @@
 </tr>
 <tr>
 <td>Runtime contract <code>0.3</code> (history and state, streaming, tool route over MCP, model settings; runs <code>0.2</code> runners)</td>
-<td>In progress (v0.3)</td>
+<td>In progress (v0.3): all but streaming</td>
+</tr>
+<tr>
+<td>Custom runners</td>
+<td>v0.3</td>
 </tr>
 <tr>
 <td><code>Flow</code> and <code>FlowRun</code> APIs</td>
@@ -2203,6 +2244,14 @@
 <tr>
 <td><a href="toolprovider/">ToolProvider</a></td>
 <td>Connections to MCP servers</td>
+</tr>
+<tr>
+<td><a href="statestore/">StateStore</a></td>
+<td>The Redis connection for a namespace's sessions, and its checks</td>
+</tr>
+<tr>
+<td><a href="custom-runners/">Custom runners</a></td>
+<td>Writing a runner image for another agent library</td>
 </tr>
 <tr>
 <td><a href="skill/">Skill</a></td>
