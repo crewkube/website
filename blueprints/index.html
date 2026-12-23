@@ -2178,6 +2178,72 @@
 <td>v0.2, runnable (<code>blueprints/supervisor</code>)</td>
 </tr>
 <tr>
+<td>Content moderation</td>
+<td>Keep, flag, or remove community posts; unsure ones go to a moderator</td>
+<td>A decision interface with confidence, PII redaction</td>
+<td>v0.2, runnable (<code>blueprints/content-moderation</code>)</td>
+</tr>
+<tr>
+<td>Lead qualification</td>
+<td>Rate sales leads with what the CRM knows</td>
+<td>A CRM's MCP server as a ToolProvider, a decision interface</td>
+<td>v0.2, runnable (<code>blueprints/lead-qualification</code>)</td>
+</tr>
+<tr>
+<td>Contract review</td>
+<td>Check contracts against the legal team's playbook</td>
+<td>A skill as playbook, clauses rated by risk</td>
+<td>v0.1, runnable (<code>blueprints/contract-review</code>)</td>
+</tr>
+<tr>
+<td>Product catalog enrichment</td>
+<td>Write product listings from raw supplier data</td>
+<td>Asynchronous batches, backpressure, a token budget</td>
+<td>v0.2, runnable (<code>blueprints/catalog-enrichment</code>)</td>
+</tr>
+<tr>
+<td>Translation with a glossary</td>
+<td>Translate texts and keep fixed terms</td>
+<td>A skill as glossary, locales in the input schema</td>
+<td>v0.1, runnable (<code>blueprints/translation</code>)</td>
+</tr>
+<tr>
+<td>HR policy assistant</td>
+<td>Answer employees' HR questions with their own data</td>
+<td>User context passed to the HR system, never to the prompt</td>
+<td>v0.2, runnable (<code>blueprints/hr-assistant</code>)</td>
+</tr>
+<tr>
+<td>Insurance claim intake</td>
+<td>Prepare and route claims; a person decides</td>
+<td>A peer agent with a decision interface, a shared budget</td>
+<td>v0.2, runnable (<code>blueprints/claim-intake</code>)</td>
+</tr>
+<tr>
+<td>Meeting notes to action items</td>
+<td>Summarize a meeting and file its tasks</td>
+<td>A task tracker's API as a tool, typed action items</td>
+<td>v0.2, runnable (<code>blueprints/meeting-notes</code>)</td>
+</tr>
+<tr>
+<td>Customer review analysis</td>
+<td>Rate the sentiment of product reviews</td>
+<td>A decision interface and its metric, PII redaction</td>
+<td>v0.2, runnable (<code>blueprints/review-analysis</code>)</td>
+</tr>
+<tr>
+<td>Rubric grading</td>
+<td>Suggest grades and feedback; the teacher decides</td>
+<td>A skill as rubric, typed scores</td>
+<td>v0.1, runnable (<code>blueprints/rubric-grading</code>)</td>
+</tr>
+<tr>
+<td>Shipment exception handling</td>
+<td>Decide the next step for failed deliveries</td>
+<td>A decision interface with examples</td>
+<td>v0.1, runnable (<code>blueprints/shipment-exceptions</code>)</td>
+</tr>
+<tr>
 <td><a href="log-monitoring/">Log monitoring</a></td>
 <td>Explain alerts from Loki and Grafana</td>
 <td>Events, Loki as a tool, decisions</td>
