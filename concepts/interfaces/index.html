@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1550,6 +1556,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1664,6 +1676,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/skill/" class="md-nav__link">
         
   
@@ -1672,6 +1711,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -2301,19 +2394,19 @@
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">            </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Disk full on db-1</span>
 </span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">            </span><span class="nt">errorRate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.4</span>
 </span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">          </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">escalate</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">      </span><span class="nt">minConfidence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">            </span><span class="c1"># optional, from v0.2</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">      </span><span class="nt">minConfidence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">            </span><span class="c1"># optional</span>
 </span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">      </span><span class="nt">whenUnsure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">escalate</span><span class="w">          </span><span class="c1"># required with minConfidence</span>
 </span></code></pre></div>
-<p>A successful response contains one of the options. This example includes the optional v0.2 confidence result:</p>
+<p>A successful response contains one of the options. This example includes the optional confidence:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"escalate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Error rate above 30 % on a database host"</span><span class="p">,</span><span class="w"> </span><span class="nt">"confidence"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.93</span><span class="p">,</span><span class="w"> </span><span class="nt">"unsure"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Options with descriptions.</strong> The descriptions tell the model what each option means. Keep the list short; small models do best with fewer than 10.</li>
 <li><strong>Examples</strong> show the model typical inputs and the right decision. They help small models most.</li>
-<li><strong>Confidence (v0.2)</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. The gate omits <code>confidence</code> when the selected provider, model, and structured-output mode do not supply usable token probabilities. For an option of several tokens, it is the probability of the whole option. OpenAI and vLLM return token probabilities; Anthropic and Ollama do not. The full list of supported combinations will be verified before v0.2.</li>
-<li><strong>When unsure (v0.2).</strong> With <code>minConfidence</code>, a decision below the threshold becomes <code>whenUnsure</code>, marked <code>unsure: true</code>. On a model without token probabilities, <code>minConfidence</code> is refused when you apply the Agent, so a decision is never unsure on every call.</li>
+<li><strong>Confidence</strong> comes from the model's token probabilities, not from asking the model, because models are bad at judging their own certainty. The gate omits <code>confidence</code> when the selected provider, model, and structured-output mode do not supply usable token probabilities. For an option of several tokens, it is the probability of the whole option. OpenAI and vLLM return token probabilities; Anthropic and Ollama do not. <code>openai</code> and <code>azure-openai</code> providers have them; declare them on an <code>openai-compatible</code> provider with <code>capabilities: [tokenProbabilities]</code>.</li>
+<li><strong>When unsure.</strong> With <code>minConfidence</code>, a decision below the threshold becomes <code>whenUnsure</code>, marked <code>unsure: true</code>. On a model without token probabilities, <code>minConfidence</code> is refused when you apply the Agent, so a decision is never unsure on every call.</li>
 <li><strong>Versions.</strong> Adding or renaming an option needs a new interface version, because callers and <a href="../flows/#patterns">flows</a> may not handle it.</li>
-<li><strong>Metrics (v0.2)</strong> count every decision per option, so a dashboard shows how often each outcome happens.</li>
+<li><strong>Metrics</strong> count every decision per option, so a dashboard shows how often each outcome happens.</li>
 </ul>
 <p>Small models served inside the cluster, such as Qwen3 4B on vLLM or Ollama, are candidates for bounded decisions; <code>examples</code> help them most. Verify accuracy and confidence support on your selected configuration. The model request is sent to the configured in-cluster endpoint. Data locality also depends on that endpoint and on tool and telemetry destinations. See <a href="../models/#small-and-local-models">Small and local models</a>.</p>
 <h3 id="other-protocols">Other protocols<a class="headerlink" href="#other-protocols" title="Permanent link">&para;</a></h3>
@@ -2325,7 +2418,8 @@
 </figure>
 <h2 id="guardrails">Guardrails<a class="headerlink" href="#guardrails" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.2</p>
+<p class="admonition-title">In v0.2</p>
+<p>Built-in checks and CEL rules on input and output. Guard agents, guardrails on tool results, and guardrails required by an AgentPolicy follow in v0.3.</p>
 </div>
 <p>Schemas check structure. <strong>Guardrails</strong> check content: personal data in an input, a leaked secret in an output, a business rule on a typed result. The CrewKube gate enforces them, whichever runner the agent uses.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">interfaces</span><span class="p">:</span>
@@ -2359,7 +2453,7 @@
 <br />
 <figcaption>Figure 3.3 · Synchronous and asynchronous runs</figcaption>
 </figure>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Synchronous</label><label for="__tabbed_1_2">Asynchronous (v0.2)</label><label for="__tabbed_1_3">Events (v0.3)</label><label for="__tabbed_1_4">Schedules (v0.3)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Synchronous</label><label for="__tabbed_1_2">Asynchronous</label><label for="__tabbed_1_3">Events (v0.3)</label><label for="__tabbed_1_4">Schedules (v0.3)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>The response carries the output. Fits short tasks such as classifying a document.</p>

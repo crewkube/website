@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1661,6 +1754,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API versioning
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1676,6 +1786,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading-from-v01-to-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.1 to v0.2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1837,6 +1978,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1848,6 +1994,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#upgrading-from-v01-to-v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.1 to v0.2
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1913,6 +2078,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1946,6 +2117,28 @@
 <li><strong>v1alpha1</strong>: no compatibility guarantee; fields may change between releases.</li>
 <li><strong>v1beta1</strong>: follows the <a href="https://kubernetes.io/docs/reference/using-api/deprecation-policy/">Kubernetes API deprecation policy</a>, with conversion between versions.</li>
 </ul>
+<h2 id="upgrading-from-v01-to-v02">Upgrading from v0.1 to v0.2<a class="headerlink" href="#upgrading-from-v01-to-v02" title="Permanent link">&para;</a></h2>
+<p>v0.2 only adds fields and kinds; every v0.1 resource stays valid.</p>
+<ol>
+<li>
+<p><strong>CRDs first.</strong> Helm installs CRDs only on install, never on upgrade. Apply them from the chart before upgrading:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span>--untar
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>crewkube/crds/
+</span></code></pre></div>
+</li>
+<li>
+<p><strong>Then the chart</strong>: <code>helm upgrade crewkube oci://ghcr.io/crewkube/charts/crewkube --version 0.2.0 --namespace crewkube-system</code>.</p>
+</li>
+<li>
+<p><strong>Every agent rolls out once.</strong> The runtime contract moved to <code>0.2</code>; gate and runner must share it, so the operator replaces each agent's Pods with the v0.2 gate and runner images. A custom <code>spec.runner.image</code> must implement contract <code>0.2</code>. Synchronous calls in flight finish during the drain; Pods restart one at a time per the Deployment's rolling update.</p>
+</li>
+<li>
+<p><strong>Replicas.</strong> An Agent without <code>workload.replicas</code> now leaves the replica count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set <code>workload.replicas</code> if you relied on the operator resetting it.</p>
+</li>
+<li>
+<p><strong>RBAC.</strong> The chart adds the ClusterRole <code>crewkube-author</code> for the new kinds; bind it to the people and pipelines that write CrewKube resources.</p>
+</li>
+</ol>
 
 
 

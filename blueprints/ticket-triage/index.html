@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1494,6 +1500,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1608,6 +1620,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/skill/" class="md-nav__link">
         
   
@@ -1616,6 +1655,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -2072,7 +2165,7 @@
 <h1 id="ticket-triage">Ticket triage<a class="headerlink" href="#ticket-triage" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Runs on v0.1</p>
-<p>Ready to run: the YAML, sample tickets, and a script that routes them are in the repository folder <code>blueprints/ticket-triage</code>. The v0.1 version leaves out <code>minConfidence</code>, <code>whenUnsure</code>, and <code>capabilities</code>: confidence and per-option metrics follow in v0.2. In v0.1 the answer has no <code>confidence</code>, and <code>unsure</code> is always <code>false</code>.</p>
+<p>Ready to run: the YAML, sample tickets, and a script that routes them are in the repository folder <code>blueprints/ticket-triage</code>. The repository version leaves out <code>minConfidence</code>, <code>whenUnsure</code>, and <code>capabilities</code>, because Ollama returns no token probabilities; add them for a provider that does (vLLM, OpenAI). Without them the answer has no <code>confidence</code>, and <code>unsure</code> is always <code>false</code>.</p>
 </div>
 <p>A helpdesk receives tickets for billing, technical problems, accounts, and sales. Today someone reads each one and moves it to the right queue. An agent can do the first pass: it picks one team, or says it is unsure so that a person decides.</p>
 <figure id="figure-13-1">
@@ -2127,7 +2220,7 @@
 </span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">          </span><span class="nt">sales</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">New contracts, upgrades, quotes</span>
 </span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">          </span><span class="nt">triage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Unclear, or needs several teams</span>
 </span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">        </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">        </span><span class="nt">minConfidence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">          </span><span class="c1"># from v0.2</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">        </span><span class="nt">minConfidence</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span><span class="w">          </span><span class="c1"># needs token probabilities</span>
 </span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">        </span><span class="nt">whenUnsure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span><span class="w">          </span><span class="c1"># required with minConfidence</span>
 </span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">      </span><span class="nt">allowedCallers</span><span class="p">:</span>
 </span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">serviceAccount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">helpdesk</span>
@@ -2144,7 +2237,7 @@
 </span></code></pre></div>
 </li>
 <li>
-<p>The helpdesk moves the ticket to the billing queue; <code>triage</code> tickets go to the triage desk. Grafana shows how many tickets went to each team and how many were unsure (v0.2).</p>
+<p>The helpdesk moves the ticket to the billing queue; <code>triage</code> tickets go to the triage desk. Grafana shows how many tickets went to each team and how many were unsure.</p>
 </li>
 </ol>
 <h2 id="concepts-used">Concepts used<a class="headerlink" href="#concepts-used" title="Permanent link">&para;</a></h2>

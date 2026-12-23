@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1533,10 +1545,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guardrail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#caller" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Caller
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tool
       </span>
     </span>
   </a>
@@ -1586,6 +1620,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1594,6 +1655,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1931,10 +2046,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guardrail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guardrail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#caller" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Caller
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tool
       </span>
     </span>
   </a>
@@ -1987,6 +2124,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -2066,7 +2209,7 @@
 <tr>
 <td><code>spec.runner.harness</code></td>
 <td>string</td>
-<td>The runner. Only <code>nano</code>, the built-in runner, is supported in v0.1 (default).</td>
+<td>The runner. Only <code>nano</code>, the built-in runner, is supported (default).</td>
 </tr>
 <tr>
 <td><code>spec.runner.image</code></td>
@@ -2094,9 +2237,19 @@
 <td>The allowed callers of the default interface. Refused together with <code>interfaces</code>.</td>
 </tr>
 <tr>
+<td><code>spec.tools[]</code></td>
+<td>list of <a href="#tool">Tool</a></td>
+<td>Operations the agent's model may call, at most 64.</td>
+</tr>
+<tr>
+<td><code>spec.applicationRef.name</code></td>
+<td>string</td>
+<td>Makes the agent a member of an <a href="../application/">Application</a> in its namespace.</td>
+</tr>
+<tr>
 <td><code>spec.limits.concurrency</code></td>
 <td>int</td>
-<td>Calls one replica serves at once. Default 4. More calls get <code>503 Overloaded</code> with <code>Retry-After</code>.</td>
+<td>Calls one replica serves at once, synchronous and asynchronous together. Default 4. More synchronous calls get <code>503 Overloaded</code> with <code>Retry-After</code>.</td>
 </tr>
 <tr>
 <td><code>spec.limits.budget.maxDuration</code></td>
@@ -2114,9 +2267,24 @@
 <td>Most tokens one call may use.</td>
 </tr>
 <tr>
+<td><code>spec.limits.budget.maxToolCalls</code></td>
+<td>int</td>
+<td>Most tool calls one call may make.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDelegationDepth</code></td>
+<td>int, 0–32</td>
+<td>How many levels of peer agent calls may follow below this agent; <code>0</code> allows none.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxAgentInvocations</code></td>
+<td>int</td>
+<td>Most peer agent calls the whole call tree below this agent may make.</td>
+</tr>
+<tr>
 <td><code>spec.workload.replicas</code></td>
 <td>int</td>
-<td>Replicas. Default 1.</td>
+<td>Replicas. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set, the operator keeps it; above 1 it adds a PodDisruptionBudget.</td>
 </tr>
 <tr>
 <td><code>spec.workload.resources.gate</code></td>
@@ -2139,12 +2307,23 @@
 <td>Digest of the effective configuration the agent runs; recorded in every audit line.</td>
 </tr>
 <tr>
+<td><code>status.revision</code></td>
+<td>int</td>
+<td>Number of the revision the agent runs: a ControllerRevision named <code>&lt;agent&gt;-&lt;configDigest&gt;</code>. The newest ten are kept.</td>
+</tr>
+<tr>
+<td><code>status.images[]</code></td>
+<td><code>{container, imageID}</code></td>
+<td>The image digests the running Pods report, so a moved tag is visible.</td>
+</tr>
+<tr>
 <td><code>status.conditions</code></td>
 <td>list</td>
-<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>; see <a href="../conditions/">condition reasons</a>.</td>
+<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>, <code>Degraded</code>; see <a href="../conditions/">condition reasons</a>.</td>
 </tr>
 </tbody>
 </table>
+<p>A budget arriving with a call from a peer (<code>Crewkube-Budget</code>, see <a href="../http-api/#headers">HTTP API</a>) lowers these limits for that call; it never raises them.</p>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2201,13 +2380,70 @@
 <td>Example inputs and their decisions for the model. Each input must match <code>inputSchema</code>, each decision must be an option.</td>
 </tr>
 <tr>
+<td><code>decision.minConfidence</code></td>
+<td>number, 0 &lt; x ≤ 1</td>
+<td>The lowest confidence a decision may have. Needs a provider with token probabilities, else <code>ConfidenceUnsupported</code>.</td>
+</tr>
+<tr>
+<td><code>decision.whenUnsure</code></td>
+<td>string</td>
+<td>The option a decision below <code>minConfidence</code>, or without a confidence, becomes. Required with <code>minConfidence</code>.</td>
+</tr>
+<tr>
+<td><code>guardrails.input[]</code>, <code>guardrails.output[]</code></td>
+<td>list of <a href="#guardrail">Guardrail</a></td>
+<td>Checks on the input before the runner sees it and on the output before the caller does, at most 16 each.</td>
+</tr>
+<tr>
 <td><code>allowedCallers[]</code></td>
 <td>list of <a href="#caller">Caller</a></td>
 <td>Who may call this interface. Without callers, nobody can.</td>
 </tr>
+<tr>
+<td><code>requireUserContext</code></td>
+<td>bool</td>
+<td>Refuses calls without <code>Crewkube-User</code> with <code>400 UserContextRequired</code>.</td>
+</tr>
 </tbody>
 </table>
-<p>A decision interface answers <code>{"decision": &lt;option&gt;, "unsure": false}</code>, plus <code>"reason"</code> when <code>decision.reason</code> is set. Its generated schema appears in OpenAPI. Confidence and <code>unsure: true</code> follow in v0.2.</p>
+<p>A decision interface answers <code>{"decision": &lt;option&gt;, "unsure": false}</code>, plus <code>"reason"</code> when <code>decision.reason</code> is set and <code>"confidence"</code> when the model reports token probabilities. Confidence is the joint probability of the tokens that spell the chosen option. Below <code>minConfidence</code>, the answer is <code>whenUnsure</code> with <code>"unsure": true</code>. Its generated schema appears in OpenAPI.</p>
+<h2 id="guardrail">Guardrail<a class="headerlink" href="#guardrail" title="Permanent link">&para;</a></h2>
+<p>Each entry is a built-in <code>check</code> or a <code>cel</code> rule. Guardrails run in order; input guardrails before an asynchronous run is stored.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td><code>secrets</code> (private keys, cloud, Git host, and model provider tokens, JWTs), <code>pii</code> (see <code>types</code>), <code>size</code>, or <code>denylist</code>. Applies to every string of the JSON value.</td>
+</tr>
+<tr>
+<td><code>cel</code></td>
+<td>A rule on the JSON value, named <code>self</code>, that must be true, such as <code>self.refund.amount &lt;= 500</code>. A rule that cannot be evaluated fails.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td><code>block</code> (default; input <code>422 GuardrailViolation</code>, output <code>502 OutputBlocked</code>), <code>redact</code> (replaces each match with <code>[REDACTED:&lt;type&gt;]</code>, then checks the schema again; for <code>secrets</code>, <code>pii</code>, <code>denylist</code>), or <code>flag</code> (only records it).</td>
+</tr>
+<tr>
+<td><code>types</code></td>
+<td>For <code>pii</code>: any of <code>email</code>, <code>phone</code>, <code>iban</code>, <code>card</code>, <code>ip</code>. Default all.</td>
+</tr>
+<tr>
+<td><code>maxBytes</code>, <code>maxLength</code></td>
+<td>For <code>size</code>: the whole value in bytes, every string in characters.</td>
+</tr>
+<tr>
+<td><code>words</code>, <code>patterns</code></td>
+<td>For <code>denylist</code>: whole words ignoring case, and RE2 regular expressions.</td>
+</tr>
+</tbody>
+</table>
+<p>The decision of every guardrail that matched is in the audit line and the metric <code>crewkube_guardrail_decisions_total</code>, never the matched content.</p>
 <h2 id="caller">Caller<a class="headerlink" href="#caller" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2225,9 +2461,72 @@
 <td><code>agent</code></td>
 <td>An Agent of the agent's namespace; it calls with its own ServiceAccount.</td>
 </tr>
+<tr>
+<td><code>assertsUser</code></td>
+<td>Trusts the caller to send a user context (<code>Crewkube-User</code>). From any other caller, a call with one is refused with <code>403 Forbidden</code>.</td>
+</tr>
 </tbody>
 </table>
 <p>Removing a caller revokes its access as soon as the agent's gate has the new configuration; the caller needs no change.</p>
+<h2 id="tool">Tool<a class="headerlink" href="#tool" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string, required</td>
+<td>The name the model calls the tool by.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string, required</td>
+<td>What the tool does and when to use it. The model sees this description, never a server's.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>required</td>
+<td>Exactly one of <code>agent</code>, <code>service</code>, or <code>toolProvider</code>.</td>
+</tr>
+<tr>
+<td><code>budgetShare</code></td>
+<td>int, 1–100</td>
+<td>For an <code>agent</code> target: the percent of the remaining budget a call gets. Default: an equal share of what remains among the calls in flight and the caller.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Fields</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent</code></td>
+<td><code>name</code>, <code>interface</code> (default <code>ask</code>), <code>version</code> (default <code>v1</code>)</td>
+<td>An interface of another Agent of the namespace; its input schema is the tool's. The peer must list this agent in the interface's <code>allowedCallers</code>.</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td><code>serviceRef {name, port}</code>, <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code></td>
+<td>One HTTP operation of a Service of the namespace; the arguments are its JSON body. A response that does not match <code>outputSchema</code> is a failed call.</td>
+</tr>
+<tr>
+<td><code>toolProvider</code></td>
+<td><code>name</code>, <code>tool</code>, <code>inputSchema</code>, <code>outputSchema</code></td>
+<td>One tool of a <a href="../toolprovider/">ToolProvider</a>. A pinned <code>inputSchema</code> refuses calls while the server's differs.</td>
+</tr>
+</tbody>
+</table>
+<p>The gate makes every tool call with the agent's own token (audience <code>crewkube.com/&lt;namespace&gt;</code> for peers, <code>crewkube.com/&lt;namespace&gt;/&lt;service&gt;</code> for Services), the call chain, an idempotency key, and the user context. A call chain that comes back to an agent ends the call with <code>422 CallCycle</code>.</p>
 
 
 

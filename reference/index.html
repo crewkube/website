@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="./toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="./skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1927,6 +2020,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1956,7 +2055,7 @@
 
 
 <h1 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h1>
-<p>This page describes the API that v0.1 implements: the resources in <code>crewkube.com/v1alpha1</code>, the HTTP API of every agent, and the <code>kubectl crewkube</code> plugin. <a href="../concepts/">Concepts</a> describe the complete design, including what later versions add.</p>
+<p>This page describes the API that v0.2 implements: the resources in <code>crewkube.com/v1alpha1</code>, the HTTP API of every agent, and the <code>kubectl crewkube</code> plugin. <a href="../concepts/">Concepts</a> describe the complete design, including what later versions add.</p>
 <table>
 <thead>
 <tr>
@@ -1967,27 +2066,35 @@
 <tbody>
 <tr>
 <td><code>Agent</code> API</td>
-<td>v0.1</td>
+<td>v0.2</td>
 </tr>
 <tr>
 <td><code>ModelProvider</code> API</td>
-<td>v0.1</td>
+<td>v0.2</td>
 </tr>
 <tr>
-<td><code>Skill</code> API (inline skills)</td>
-<td>v0.1; OCI sources in v0.2</td>
+<td><code>ToolProvider</code> API (MCP)</td>
+<td>v0.2; A2A in v0.4</td>
 </tr>
 <tr>
-<td>Agent HTTP API</td>
-<td>v0.1</td>
-</tr>
-<tr>
-<td>Runtime contract (synchronous execution)</td>
-<td>v0.1; conformance suite for custom runners in v0.2</td>
+<td><code>Skill</code> API (inline and OCI skills)</td>
+<td>v0.2</td>
 </tr>
 <tr>
 <td><code>Application</code> API</td>
-<td>In design (v0.2)</td>
+<td>v0.2</td>
+</tr>
+<tr>
+<td><code>AgentRun</code> API (asynchronous runs)</td>
+<td>v0.2</td>
+</tr>
+<tr>
+<td>Agent HTTP API</td>
+<td>v0.2</td>
+</tr>
+<tr>
+<td>Runtime contract <code>0.2</code> (synchronous execution, tool route)</td>
+<td>v0.2</td>
 </tr>
 <tr>
 <td><code>Flow</code> and <code>FlowRun</code> APIs</td>
@@ -2019,27 +2126,39 @@
 <tbody>
 <tr>
 <td><a href="agent/">Agent</a></td>
-<td>Agent fields, interfaces, decisions, callers</td>
+<td>Agent fields, interfaces, decisions, guardrails, callers, tools</td>
 </tr>
 <tr>
 <td><a href="modelprovider/">ModelProvider</a></td>
-<td>Model connection, credentials, the model gateway</td>
+<td>Model connection, credentials, the model gateway, existing gateways</td>
+</tr>
+<tr>
+<td><a href="toolprovider/">ToolProvider</a></td>
+<td>Connections to MCP servers</td>
 </tr>
 <tr>
 <td><a href="skill/">Skill</a></td>
-<td>Inline skills and their limits</td>
+<td>Inline and OCI skills and their limits</td>
+</tr>
+<tr>
+<td><a href="application/">Application</a></td>
+<td>Grouping agents with aggregate status</td>
+</tr>
+<tr>
+<td><a href="agentrun/">AgentRun</a></td>
+<td>Stored asynchronous runs</td>
 </tr>
 <tr>
 <td><a href="conditions/">Condition reasons</a></td>
-<td>Why an Agent, ModelProvider, or Skill is not ready</td>
+<td>Why a resource is not ready</td>
 </tr>
 <tr>
 <td><a href="http-api/">HTTP API</a></td>
-<td>Routes and error codes of every agent</td>
+<td>Routes, headers, asynchronous runs, and error codes of every agent</td>
 </tr>
 <tr>
 <td><a href="telemetry/">Telemetry</a></td>
-<td>Metrics, traces, the audit log</td>
+<td>Metrics, dashboards, traces, the audit log</td>
 </tr>
 <tr>
 <td><a href="kubectl-plugin/">kubectl crewkube</a></td>
@@ -2047,7 +2166,7 @@
 </tr>
 <tr>
 <td><a href="versioning/">API versioning</a></td>
-<td>What v1alpha1 promises</td>
+<td>What v1alpha1 promises, upgrading from v0.1</td>
 </tr>
 <tr>
 <td><a href="assistants/">Coding assistants</a></td>

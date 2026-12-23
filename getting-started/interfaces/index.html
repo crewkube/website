@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1472,6 +1478,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1586,6 +1598,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/skill/" class="md-nav__link">
         
   
@@ -1594,6 +1633,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -2144,7 +2237,7 @@
 </span></code></pre></div>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span><span class="nt">"decision"</span><span class="p">:</span><span class="s2">"account"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"The team cannot log in."</span><span class="p">,</span><span class="nt">"unsure"</span><span class="p">:</span><span class="kc">false</span><span class="p">}</span>
 </span></code></pre></div>
-<p>The answer is always one of the options; anything else fails the generated schema. Adding or renaming an option changes the contract, so it needs a new version. In v0.1, <code>unsure</code> is always <code>false</code>; confidence from token probabilities follows in v0.2.</p>
+<p>The answer is always one of the options; anything else fails the generated schema. Adding or renaming an option changes the contract, so it needs a new version. <code>unsure</code> stays <code>false</code> unless you set <code>minConfidence</code>, which needs a provider with token probabilities (<a href="../../reference/agent/#interface">reference</a>).</p>
 <p>The agent serves its whole contract, the decision's generated schema included, as OpenAPI 3.1 at <code>GET /v1/openapi.json</code>; step 11 reads it from a Pod.</p>
 
 

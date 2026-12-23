@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1607,6 +1700,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Telemetry
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1622,6 +1732,59 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Traces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit log
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1837,6 +2000,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1848,6 +2016,47 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Metrics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Traces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#audit-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit log
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1913,6 +2122,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1942,11 +2157,54 @@
 
 
 <h1 id="telemetry">Telemetry<a class="headerlink" href="#telemetry" title="Permanent link">&para;</a></h1>
-<ul>
-<li><strong>Metrics</strong> on port 9090 at <code>/metrics</code>, admitted only from the namespaces in the chart value <code>agents.metricsNamespaces</code> (default <code>monitoring</code>): <code>crewkube_gate_calls_total</code>, <code>crewkube_gate_call_duration_seconds</code>, <code>crewkube_gate_calls_in_flight</code>; the model gateway adds <code>crewkube_model_gateway_requests_total</code> and <code>crewkube_model_gateway_request_duration_seconds</code>.</li>
-<li><strong>Traces</strong> with OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector.</li>
-<li><strong>Audit log</strong>: one line per call from the gate (agent, revision, interface, caller, run ID, status, error code, duration, model calls, skills loaded), never the input or output, never sampled.</li>
-</ul>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>On port 9090 at <code>/metrics</code>, admitted only from the namespaces in the chart value <code>agents.metricsNamespaces</code> (default <code>monitoring</code>). The chart value <code>agents.podMonitor.enabled</code> adds a PodMonitor that labels them with <code>agent</code>; <code>dashboards.enabled</code> adds a Grafana dashboard as a ConfigMap for the Grafana sidecar.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crewkube_gate_calls_total</code>, <code>crewkube_gate_call_duration_seconds</code></td>
+<td>Calls by interface, version, and result.</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_calls_in_flight</code>, <code>crewkube_gate_concurrency_limit</code></td>
+<td>Calls running now and the replica's limit. <code>blueprints/hello-agent/autoscaling.yaml</code> scales on calls in flight (needs a custom metrics adapter).</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_async_runs_queued</code></td>
+<td>Asynchronous runs waiting for a replica.</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_model_retries_total</code>, <code>crewkube_gate_model_breaker_open</code></td>
+<td>Retries after a provider <code>429</code>, and whether the circuit breaker is open.</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_model_answers_total</code></td>
+<td>Model answers by requested and served model.</td>
+</tr>
+<tr>
+<td><code>crewkube_decisions_total</code></td>
+<td>Decisions by interface, version, option, and <code>unsure</code>.</td>
+</tr>
+<tr>
+<td><code>crewkube_guardrail_decisions_total</code></td>
+<td>Guardrail matches by point, check, and action.</td>
+</tr>
+<tr>
+<td><code>crewkube_model_gateway_requests_total</code>, <code>crewkube_model_gateway_request_duration_seconds</code></td>
+<td>Requests through the model gateway.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
+<p>With OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector. Model calls record the requested and the served model.</p>
+<h2 id="audit-log">Audit log<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>
+<p>One line per call from the gate (<code>"msg":"audit"</code>): agent, revision, interface, version, caller, run ID, status, error code, duration, model calls, tool calls, skills loaded, the digest of the tool definitions per ToolProvider (<code>toolDefinitions</code>), requested and served model, and guardrail decisions. Never the input, output, or user context; never sampled.</p>
 
 
 

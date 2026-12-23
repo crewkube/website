@@ -20,7 +20,7 @@
         <link rel="prev" href="../agent/">
       
       
-        <link rel="next" href="../skill/">
+        <link rel="next" href="../toolprovider/">
       
       
         
@@ -348,6 +348,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1527,6 +1539,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1535,6 +1574,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1913,6 +2006,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1975,6 +2074,11 @@
 <td>Which Agents of the namespace may use the provider; an Agent matching any entry may. Default: every Agent.</td>
 </tr>
 <tr>
+<td><code>spec.capabilities[]</code></td>
+<td>strings</td>
+<td><code>tokenProbabilities</code>: an <code>openai-compatible</code> provider returns token probabilities (logprobs), which decision confidence needs. <code>openai</code> and <code>azure-openai</code> have them by type.</td>
+</tr>
+<tr>
 <td><code>status.gateway</code></td>
 <td>bool</td>
 <td><code>true</code> when Agents reach the provider through the namespace's model gateway.</td>
@@ -1992,6 +2096,7 @@
 </tbody>
 </table>
 <p>A provider with a key, or with a URL outside the cluster, is reached through a model gateway that CrewKube runs in the namespace. The gateway holds the key and is the only workload with internet access. A provider in the cluster without a key is called directly by each agent's gate.</p>
+<p><strong>Existing gateways.</strong> A gateway such as LiteLLM is a provider of type <code>openai-compatible</code>. The gate sends it <code>Crewkube-Agent</code>, <code>Crewkube-Run-Id</code>, the remaining deadline as <code>Crewkube-Budget: duration=&lt;ms&gt;ms</code>, and <code>traceparent</code>, and records the model it answered with (<code>servedModel</code>), so a model switched behind an alias shows. The gate is the only one that retries a <code>429</code>: at most three times, after <code>Retry-After</code>, within the call's deadline; the gateway should not retry. <code>make gateway-contract URL=… MODEL=…</code> checks a gateway against this contract.</p>
 
 
 
@@ -2048,13 +2153,13 @@
         
         
           
-          <a href="../skill/" class="md-footer__link md-footer__link--next" aria-label="Next: Skill">
+          <a href="../toolprovider/" class="md-footer__link md-footer__link--next" aria-label="Next: ToolProvider">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Skill
+                ToolProvider
               </div>
             </div>
             <div class="md-footer__button md-icon">

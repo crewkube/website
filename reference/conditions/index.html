@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../skill/">
+        <link rel="prev" href="../agentrun/">
       
       
         <link rel="next" href="../http-api/">
@@ -348,6 +348,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1913,6 +2006,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1973,14 +2072,24 @@
 <td>The Deployment is rolling out, or all replicas are available.</td>
 </tr>
 <tr>
+<td><code>DependencyFailing</code>, <code>Healthy</code></td>
+<td><code>Degraded</code></td>
+<td>A gate reported its model, a tool, or a tool server failing within the last five minutes; the message names them (<code>model</code>, <code>tool/&lt;name&gt;</code>, <code>toolprovider/&lt;name&gt;</code>). <code>Degraded</code> never changes readiness or traffic.</td>
+</tr>
+<tr>
 <td><code>ModelProviderNotFound</code>, <code>ModelProviderNotReady</code>, <code>ModelProviderAccessDenied</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>The ModelProvider is missing, not ready, or does not admit this Agent.</td>
 </tr>
 <tr>
+<td><code>ConfidenceUnsupported</code></td>
+<td><code>ResolvedRefs</code></td>
+<td><code>minConfidence</code> is set, but the provider has no token probabilities.</td>
+</tr>
+<tr>
 <td><code>SkillNotFound</code>, <code>SkillNotReady</code>, <code>SkillsTooLarge</code></td>
 <td><code>ResolvedRefs</code></td>
-<td>A skill is missing or invalid, or the skills together are too large.</td>
+<td>A skill is missing, invalid, or not fetched yet, or the inline skills together are too large.</td>
 </tr>
 <tr>
 <td><code>SkillToolMissing</code></td>
@@ -1993,14 +2102,29 @@
 <td>A skill has scripts, the runner cannot run code, and <code>ignoreScripts</code> is not set.</td>
 </tr>
 <tr>
+<td><code>ToolTargetNotFound</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A tool's peer Agent, its interface version, or its Service or port does not exist.</td>
+</tr>
+<tr>
+<td><code>InvalidTool</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A tool is invalid, for example a schema that does not compile or an agent calling itself.</td>
+</tr>
+<tr>
+<td><code>ToolProviderNotFound</code>, <code>ToolProviderNotReady</code>, <code>ToolProviderAccessDenied</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>The ToolProvider is missing, not ready, or does not admit this Agent.</td>
+</tr>
+<tr>
 <td><code>UnsupportedRunner</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>A runner other than <code>nano</code>.</td>
 </tr>
 <tr>
-<td><code>InvalidSchema</code>, <code>InvalidLimits</code></td>
+<td><code>InvalidSchema</code>, <code>InvalidLimits</code>, <code>InvalidGuardrail</code></td>
 <td><code>ResolvedRefs</code></td>
-<td>An interface or a limit is invalid.</td>
+<td>An interface, a limit, or a guardrail (CEL rule, pattern) is invalid.</td>
 </tr>
 <tr>
 <td><code>IncompatibleInterfaceChange</code></td>
@@ -2014,7 +2138,10 @@
 </tr>
 </tbody>
 </table>
-<p>ModelProvider: <code>SecretNotFound</code>, <code>SecretKeyMissing</code>, <code>SecretNotUsable</code>, <code>GatewayUnavailable</code>. Skill: <code>InvalidSkill</code>.</p>
+<p>ModelProvider: <code>SecretNotFound</code>, <code>SecretKeyMissing</code>, <code>SecretNotUsable</code>, <code>GatewayUnavailable</code>.</p>
+<p>ToolProvider: <code>ServiceNotFound</code>, <code>InvalidURL</code>, <code>EgressGatewayRequired</code> (address outside the cluster), <code>UnsupportedProtocol</code>, <code>SecretNotFound</code>, <code>SecretNotUsable</code>; <code>Degraded</code> with <code>DependencyFailing</code> or <code>Healthy</code>.</p>
+<p>Skill: <code>InvalidSkill</code>; for OCI skills also <code>EgressGatewayRequired</code> (registry outside the cluster), <code>PullFailed</code> (retried every minute), <code>SecretNotFound</code>, <code>SecretNotUsable</code>.</p>
+<p>Application: <code>AllReady</code>, <code>MembersNotReady</code>, <code>NoMembers</code>.</p>
 
 
 
@@ -2054,7 +2181,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../skill/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Skill">
+          <a href="../agentrun/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AgentRun">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2064,7 +2191,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Skill
+                AgentRun
               </div>
             </div>
           </a>

@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../modelprovider/">
+        <link rel="prev" href="../toolprovider/">
       
       
-        <link rel="next" href="../conditions/">
+        <link rel="next" href="../application/">
       
       
         
@@ -348,6 +348,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1514,6 +1526,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1542,6 +1581,60 @@
 
       </a>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1913,6 +2006,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1945,6 +2044,7 @@
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Skill</span>
 </span></code></pre></div>
+<p>A skill is inline (<code>description</code> and <code>instructions</code>) or comes from an OCI artifact (<code>source</code>), never both.</p>
 <table>
 <thead>
 <tr>
@@ -1956,32 +2056,53 @@
 <tbody>
 <tr>
 <td><code>spec.description</code></td>
-<td>string, required</td>
-<td>What the skill is for and when to use it; all the model sees until it loads the skill.</td>
+<td>string</td>
+<td>What the skill is for and when to use it; all the model sees until it loads the skill. Required for an inline skill.</td>
 </tr>
 <tr>
 <td><code>spec.instructions</code></td>
-<td>string, required</td>
-<td>The steps the agent follows once it loads the skill. Together with the description it becomes <code>SKILL.md</code>.</td>
+<td>string</td>
+<td>The steps the agent follows once it loads the skill. Together with the description it becomes <code>SKILL.md</code>. Required for an inline skill.</td>
 </tr>
 <tr>
 <td><code>spec.files</code></td>
 <td>map of path to text</td>
-<td>Other files by clean relative path, such as <code>references/api.md</code>. Files under <code>scripts/</code> are scripts.</td>
+<td>Other files by clean relative path, such as <code>references/api.md</code>. Files under <code>scripts/</code> are scripts. Inline only.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.reference</code></td>
+<td>string</td>
+<td>An Agent Skills OCI artifact pinned by digest, <code>&lt;registry&gt;/&lt;repository&gt;@sha256:&lt;digest&gt;</code>. Tags are refused.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.pullSecretRef.name</code></td>
+<td>string</td>
+<td>A Secret of type <code>kubernetes.io/dockerconfigjson</code> for a private registry. It must list <code>skill/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.plainHTTP</code></td>
+<td>bool</td>
+<td>The registry speaks HTTP without TLS.</td>
 </tr>
 <tr>
 <td><code>spec.requires.tools[]</code></td>
 <td>strings</td>
-<td>Tools an Agent must declare to use the skill. Agents declare no tools in v0.1, so a skill with this field cannot be used yet.</td>
+<td>Tools an Agent must declare to use the skill (<code>SkillToolMissing</code>).</td>
 </tr>
 <tr>
-<td><code>status.source</code>, <code>status.digest</code>, <code>status.files</code>, <code>status.scripts</code>, <code>status.usedBy</code></td>
+<td><code>status.source</code></td>
+<td>string</td>
+<td><code>inline</code> or <code>oci</code>.</td>
+</tr>
+<tr>
+<td><code>status.description</code>, <code>status.digest</code>, <code>status.files</code>, <code>status.scripts</code>, <code>status.usedBy</code></td>
 <td></td>
-<td>Where the skill comes from (<code>inline</code>), its content digest, its files, whether it has scripts, and how many Agents use it.</td>
+<td>The description (from <code>SKILL.md</code> for OCI), the content or manifest digest, the files, whether it has scripts, and how many Agents use it.</td>
 </tr>
 </tbody>
 </table>
 <p>The skill name has lowercase letters, digits, and single hyphens, at most 64 characters. An inline skill has at most 256 KiB.</p>
+<p><strong>OCI skills.</strong> The artifact uses the Agent Skills OCI format (artifact type <code>application/vnd.agentskills.skill.v1</code>): one tar+gzip layer, at most 10 MiB, holding the skill folder or <code>SKILL.md</code> at its root. <code>SKILL.md</code> needs a <code>description</code> in its frontmatter; a <code>name</code> there must equal the Skill's. Agent Pods have no internet access, so the registry must run inside the cluster, such as a pull-through mirror at <code>registry.skills.svc:5000</code>, until the egress gateway (v0.4). The operator checks the artifact once per digest; each agent Pod that uses it fetches it again in an init container, checks the digests, and gives the runner the files read-only. Only that init container sees the pull secret.</p>
 
 
 
@@ -2021,7 +2142,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../modelprovider/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ModelProvider">
+          <a href="../toolprovider/" class="md-footer__link md-footer__link--prev" aria-label="Previous: ToolProvider">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2031,20 +2152,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                ModelProvider
+                ToolProvider
               </div>
             </div>
           </a>
         
         
           
-          <a href="../conditions/" class="md-footer__link md-footer__link--next" aria-label="Next: Condition reasons">
+          <a href="../application/" class="md-footer__link md-footer__link--next" aria-label="Next: Application">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Condition reasons
+                Application
               </div>
             </div>
             <div class="md-footer__button md-icon">

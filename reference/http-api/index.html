@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1580,6 +1673,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1595,6 +1705,59 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Headers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asynchronous-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Asynchronous runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Errors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1837,6 +2000,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1848,6 +2016,47 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#headers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Headers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asynchronous-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Asynchronous runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Errors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1893,6 +2102,12 @@
       
         
           
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1968,12 +2183,69 @@
 <td>An OpenAPI 3.1 document of every interface version the caller may call.</td>
 </tr>
 <tr>
+<td><code>GET /v1/runs/{id}</code></td>
+<td>An asynchronous run: its status, and the output or error once it ended.</td>
+</tr>
+<tr>
+<td><code>POST /v1/runs/{id}:cancel</code></td>
+<td>Cancels an asynchronous run.</td>
+</tr>
+<tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
 <td>Probes.</td>
 </tr>
 </tbody>
 </table>
-<p>The response header <code>Crewkube-Run-Id</code> carries the run ID, which the audit line and traces record.</p>
+<h2 id="headers">Headers<a class="headerlink" href="#headers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Direction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Crewkube-Run-Id</code></td>
+<td>response</td>
+<td>The run ID, which the audit line and traces record.</td>
+</tr>
+<tr>
+<td><code>Prefer: respond-async</code></td>
+<td>request</td>
+<td>Runs the call asynchronously; see below.</td>
+</tr>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>request</td>
+<td>With <code>Prefer: respond-async</code>: the same caller, interface, and key return the existing run instead of a new one.</td>
+</tr>
+<tr>
+<td><code>Crewkube-User</code>, <code>Crewkube-User-Issuer</code></td>
+<td>request</td>
+<td>The end user the call acts for, percent-encoded. Accepted only from callers with <code>assertsUser</code>, passed unchanged to every tool call, never to the model.</td>
+</tr>
+<tr>
+<td><code>Crewkube-Budget</code></td>
+<td>request</td>
+<td>The remaining budget of the caller's call tree, such as <code>duration=40s, depth=2, toolCalls=10, modelCalls=5, tokens=20000, agentInvocations=3</code>. It lowers the agent's limits for this call. Gates send it on peer calls.</td>
+</tr>
+<tr>
+<td><code>Crewkube-Budget-Used</code></td>
+<td>response</td>
+<td>What the call used, in the same form; the calling gate refunds the rest of the share it reserved.</td>
+</tr>
+<tr>
+<td><code>Crewkube-Call-Chain</code></td>
+<td>request</td>
+<td>The agents the call passed through, comma-separated. A chain that already holds this agent is refused with <code>CallCycle</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="asynchronous-runs">Asynchronous runs<a class="headerlink" href="#asynchronous-runs" title="Permanent link">&para;</a></h2>
+<p>With <code>Prefer: respond-async</code>, the gate checks the call (token, caller, input schema, input guardrails), stores it as an <a href="../agentrun/">AgentRun</a>, and answers <code>202 Accepted</code> with <code>{"runId", "status"}</code>, <code>Location: /v1/runs/{id}</code>, and <code>Crewkube-Run-Id</code>. Any replica of the agent runs it when a concurrency slot is free. Only the caller (and user) that started a run can read or cancel it; for anyone else it is <code>404 NotFound</code>. A run ends <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code>; an interrupted run is not resumed.</p>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>
 <thead>
@@ -1987,7 +2259,12 @@
 <tr>
 <td>400</td>
 <td><code>InvalidInput</code></td>
-<td>The input does not match the interface's schema.</td>
+<td>The input does not match the interface's schema, or a header is invalid.</td>
+</tr>
+<tr>
+<td>400</td>
+<td><code>UserContextRequired</code></td>
+<td>The interface requires <code>Crewkube-User</code>.</td>
 </tr>
 <tr>
 <td>401</td>
@@ -1997,27 +2274,52 @@
 <tr>
 <td>403</td>
 <td><code>Forbidden</code></td>
-<td>The caller is not allowed on this interface.</td>
+<td>The caller is not allowed on this interface, or sent a user context without <code>assertsUser</code>.</td>
 </tr>
 <tr>
 <td>404</td>
 <td><code>NotFound</code></td>
-<td>Unknown interface or version.</td>
+<td>Unknown interface, version, or run.</td>
 </tr>
 <tr>
 <td>413</td>
 <td><code>PayloadTooLarge</code></td>
-<td>The body is larger than 1 MiB.</td>
+<td>The body is larger than 1 MiB, or larger than 256 KiB for an asynchronous run.</td>
 </tr>
 <tr>
 <td>422</td>
 <td><code>BudgetExceeded</code></td>
-<td>The call reached <code>maxModelCalls</code> or <code>maxTokens</code>.</td>
+<td>The call reached a budget limit, here or in a peer agent below it.</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>CallCycle</code></td>
+<td>A tool call would come back to an agent already in the call chain.</td>
+</tr>
+<tr>
+<td>422</td>
+<td><code>GuardrailViolation</code></td>
+<td>An input guardrail blocked the call.</td>
+</tr>
+<tr>
+<td>429</td>
+<td><code>RateLimited</code></td>
+<td>The agent's queue of asynchronous runs is full; retry after <code>Retry-After</code>.</td>
 </tr>
 <tr>
 <td>502</td>
 <td><code>InvalidOutput</code></td>
 <td>The model's output does not match the schema, also after one repair.</td>
+</tr>
+<tr>
+<td>502</td>
+<td><code>OutputBlocked</code></td>
+<td>An output guardrail blocked the answer.</td>
+</tr>
+<tr>
+<td>502</td>
+<td><code>ToolFailed</code></td>
+<td>A tool failed in a way the runner could not recover from.</td>
 </tr>
 <tr>
 <td>503</td>
@@ -2027,7 +2329,7 @@
 <tr>
 <td>503</td>
 <td><code>ModelUnavailable</code></td>
-<td>The model provider did not answer or refused.</td>
+<td>The model provider did not answer or refused, or the gate's circuit breaker is open after three failures in a row (<code>Retry-After</code>).</td>
 </tr>
 <tr>
 <td>504</td>

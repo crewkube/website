@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1400,6 +1406,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1517,6 +1529,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../skill/" class="md-nav__link">
         
   
@@ -1525,6 +1564,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -1913,6 +2006,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1943,8 +2042,10 @@
 
 <h1 id="kubectl-crewkube">kubectl crewkube<a class="headerlink" href="#kubectl-crewkube" title="Permanent link">&para;</a></h1>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl crewkube call &lt;agent&gt; &lt;interface&gt;/&lt;version&gt; --caller &lt;serviceaccount&gt; [-f &lt;file&gt;|-] [-n &lt;namespace&gt;]
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl crewkube catalog [--application &lt;name&gt;] [-n &lt;namespace&gt;]
 </span></code></pre></div>
-<p>Creates a 10-minute token for the caller ServiceAccount, port-forwards to a ready Pod of the agent, sends the input from the file or standard input, and prints the output. An error status is printed with its problem details. You need permission to create tokens for the ServiceAccount and to port-forward to Pods.</p>
+<p><code>call</code> creates a 10-minute token for the caller ServiceAccount, port-forwards to a ready Pod of the agent, sends the input from the file or standard input, and prints the output. An error status is printed with its problem details. You need permission to create tokens for the ServiceAccount and to port-forward to Pods.</p>
+<p><code>catalog</code> prints one OpenAPI 3.1 document with the interfaces of every Agent in the namespace, or of one <a href="../application/">Application</a>'s Agents. Paths, operation IDs, and schemas are prefixed with the agent's name. It reads the ConfigMap <code>crewkube-catalog</code>, which the operator keeps current; you need permission to read it.</p>
 
 
 

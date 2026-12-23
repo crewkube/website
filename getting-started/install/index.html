@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1483,6 +1489,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1597,6 +1609,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/skill/" class="md-nav__link">
         
   
@@ -1605,6 +1644,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -2057,7 +2150,7 @@
 
 <h1 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h1>
 <h2 id="1-install-crewkube">1. Install CrewKube<a class="headerlink" href="#1-install-crewkube" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>install<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.1.0<span class="w"> </span><span class="se">\</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>install<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--create-namespace<span class="w"> </span>--wait
 </span></code></pre></div>
 <p>The chart installs the operator, the CRDs <code>Agent</code>, <code>ModelProvider</code>, and <code>Skill</code>, and an admission webhook. The operator manages the webhook's certificate itself, so you do not need cert-manager.</p>
@@ -2067,8 +2160,8 @@
 </span></code></pre></div>
 <h2 id="2-install-the-kubectl-plugin">2. Install the kubectl plugin<a class="headerlink" href="#2-install-the-kubectl-plugin" title="Permanent link">&para;</a></h2>
 <p>Each <a href="https://github.com/crewkube/crewkube/releases">release</a> has an archive of the <code>kubectl crewkube</code> plugin for Linux, macOS, and Windows, plus <code>checksums.txt</code>. For example, on Linux amd64:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.1.0/kubectl-crewkube_0.1.0_linux_amd64.tar.gz
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.1.0_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.2.0/kubectl-crewkube_0.2.0_linux_amd64.tar.gz
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.2.0_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>kubectl-crewkube<span class="w"> </span>/usr/local/bin/
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span>-h
 </span></code></pre></div>

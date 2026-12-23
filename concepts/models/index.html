@@ -368,6 +368,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1494,6 +1500,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1608,6 +1620,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/toolprovider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/skill/" class="md-nav__link">
         
   
@@ -1616,6 +1655,60 @@
     
   
   Skill
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentrun/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
 
     
   </span>
@@ -2085,8 +2178,8 @@
 
 <h1 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">In v0.1</p>
-<p>ModelProviders of every type, the generated model gateway, and the <code>usable-by</code> check are implemented. Token probabilities and the served-model record follow in v0.2.</p>
+<p class="admonition-title">In v0.2</p>
+<p>ModelProviders of every type, the generated model gateway, the <code>usable-by</code> check, token probabilities, and the served-model record are implemented.</p>
 </div>
 <p><strong>Bring your own model.</strong> Agents never hold a model endpoint or key. An agent names a <strong>ModelProvider</strong> in its namespace, and the CrewKube gate calls the model through it. For providers with a key or outside the cluster, CrewKube generates a small <strong>model gateway</strong> that holds the keys, so agent Pods never see a key and never reach the internet.</p>
 <figure id="figure-9-1">
@@ -2213,7 +2306,7 @@
 <li><strong>In-cluster model.</strong> The gate calls the server directly and counts the request; without a key, no model gateway is needed. Data locality also depends on what that endpoint forwards and on the configured tools and telemetry destinations.</li>
 <li><strong>Candidates</strong> for bounded tasks: <a href="../interfaces/#decisions">decisions</a>, short extractions, classification.</li>
 <li><strong>Not for everything.</strong> Long tool loops and multi-step reasoning need larger models. Measure with evaluation before you choose.</li>
-<li><strong>Decision confidence (v0.2)</strong> needs token probabilities. vLLM returns them, Ollama does not. Declare them on the provider with <code>capabilities: [tokenProbabilities]</code>; without it, <code>minConfidence</code> is refused.</li>
+<li><strong>Decision confidence</strong> needs token probabilities. vLLM returns them, Ollama does not. Declare them on the provider with <code>capabilities: [tokenProbabilities]</code>; without it, <code>minConfidence</code> is refused.</li>
 </ul>
 <p>Run the model with Ollama, vLLM, or your model gateway. CrewKube connects to it; it does not deploy models.</p>
 
