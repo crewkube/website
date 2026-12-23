@@ -2497,7 +2497,7 @@
 </tr>
 <tr>
 <td><code>OnDemand</code> (v0.3)</td>
-<td>Agents called rarely. Scales to zero through KEDA or Knative; the first call waits for a cold start.</td>
+<td>Agents called rarely. Scales to zero through <a href="https://keda.sh/">KEDA</a>, which must be installed in the cluster; without it, such an Agent is not deployed and says why. The first call waits for a cold start.</td>
 </tr>
 <tr>
 <td><code>Job</code> (v0.4)</td>

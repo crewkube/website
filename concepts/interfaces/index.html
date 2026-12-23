@@ -2502,7 +2502,7 @@
   <img alt="Event sources reach agents through existing event systems as CloudEvents over HTTP" src="../../assets/diagrams/event-driven-agents.svg" />
   <figcaption>Figure 3.4 · Events start asynchronous runs</figcaption>
 </figure></p>
-<p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. The gate deduplicates by event source and ID within the authenticated caller, interface version, and run retention window. CrewKube has no message broker of its own.</p>
+<p>Event systems such as Knative Eventing, Argo Events, or a KEDA-scaled consumer post CloudEvents to an interface as asynchronous runs. They call like any other caller: with a Kubernetes ServiceAccount token, admitted by <code>allowedCallers</code>. Knative Eventing sends one with its OIDC sender identity; Argo Events sensors send a projected token. The gate deduplicates by event source and ID within the authenticated caller, interface version, and run retention window. CrewKube has no message broker of its own, and none of these systems is required: without one, call the interface over HTTP.</p>
 </div>
 <div class="tabbed-block">
 <p>An <code>AgentTrigger</code> calls an interface on a schedule, as its own caller:</p>
@@ -2569,7 +2569,7 @@
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
 <li><strong>Session state.</strong> An optional <code>stateSchema</code> lets the agent carry a small, validated state from turn to turn (<a href="../memory/#session-memory">Memory</a>).</li>
 </ul>
-<p>Sessions need a <a href="../memory/#state-stores">state store</a> (Redis or PostgreSQL) in the agent's namespace. Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
+<p>Sessions need a <a href="../memory/#state-stores">state store</a> (Redis in v0.3, PostgreSQL from v0.4) in the agent's namespace. Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
 
 
 
