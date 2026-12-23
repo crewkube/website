@@ -376,6 +376,8 @@
       
         
       
+        
+      
     
     
     
@@ -1593,6 +1595,8 @@
       
         
       
+        
+      
     
     
     
@@ -1688,6 +1692,33 @@
     
   
   ModelProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/custom-runners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Custom runners
 
     
   </span>
@@ -2353,7 +2384,7 @@
 <h3 id="custom-runners">Custom runners<a class="headerlink" href="#custom-runners" title="Permanent link">&para;</a></h3>
 <div class="admonition info">
 <p class="admonition-title">Advanced</p>
-<p>Custom runners will be documented as supported once a second runner passes the runtime contract tests (planned for v0.3).</p>
+<p>Custom runners are supported from v0.3. <a href="../../reference/custom-runners/">Custom runners</a> describes how to write one; the repository has a working example on Pydantic AI.</p>
 </div>
 <figure id="figure-8-4">
   <img alt="Runner ecosystem: every runner implements the runtime contract under the gate" src="../../assets/diagrams/runner-ecosystem.svg" />
@@ -2363,11 +2394,9 @@
 <p><strong>Bring your own agent.</strong> CrewKube is harness-agnostic by design: <strong>another harness needs only an adapter.</strong> A runner image is a harness (the agent loop) plus a thin adapter that implements the runtime contract. The built-in runner implements the same contract. With a custom runner you can deploy an agent built with another library, or a coding agent with skills and file tools, and callers see the same API.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">harness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claude-agent-sdk</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/crewkube/runner-claude-agent-sdk:0.1.0</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">contractVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1alpha1</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/team/pydantic-ai-runner:1.0.0</span>
 </span></code></pre></div>
-<p><strong>Tools for any harness.</strong> The adapter gives the harness the agent's tools in one of two ways. Most libraries register them as their own function tools, each sending its calls to the gate's tool route. A harness that takes tools only from MCP servers, such as a coding agent run headless, points its MCP client at the gate instead (v0.3); for each run it connects with that run's execution token. Both ways give the same tools with the same checks, and the harness never connects to a tool server itself.</p>
+<p><strong>Tools for any harness.</strong> The adapter gives the harness the agent's tools in one of two ways. Most libraries register them as their own function tools, each sending its calls to the gate's tool route. A harness that takes tools only from MCP servers, such as a coding agent run headless, points its MCP client at the gate instead; for each run it connects with that run's execution token. Both ways give the same tools with the same checks, and the harness never connects to a tool server itself.</p>
 <h3 id="mix-runners-per-agent">Mix runners per agent<a class="headerlink" href="#mix-runners-per-agent" title="Permanent link">&para;</a></h3>
 <p>Each agent chooses its own runner, so one application can combine them:</p>
 <table>
@@ -2407,7 +2436,7 @@
 </tbody>
 </table>
 <h2 id="runtime-contract">Runtime contract<a class="headerlink" href="#runtime-contract" title="Permanent link">&para;</a></h2>
-<p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Version 0.2 (synchronous execution and the tool route) is implemented and tested. Version 0.3 adds session history and state, streaming, the tool route as an MCP server, and per-model settings; they arrive during v0.3. A gate runs runners of its own contract version and of the version before, so a custom runner keeps working across one CrewKube release; everything a version adds is an optional capability. The built-in runner passes the contract tests on every build. Resume from checkpoints follows in a later version.</p>
+<p>The runtime contract is the boundary between CrewKube and a runner. It keeps the <code>Agent</code> API independent of any one agent library. Version 0.3 is implemented and tested: synchronous execution, the tool route over HTTP and as an MCP server, session history and state, and per-model settings. Streaming follows during v0.3. A gate runs runners of its own contract version and of the version before, so a custom runner keeps working across one CrewKube release; everything a version adds is an optional capability. The built-in runner passes the contract tests on every build. Resume from checkpoints follows in a later version.</p>
 <h3 id="the-crewkube-gate">The CrewKube gate<a class="headerlink" href="#the-crewkube-gate" title="Permanent link">&para;</a></h3>
 <p>Every agent Pod runs the runner next to the <a href="../gate/">CrewKube gate</a>, a sidecar that is the same for every runner. The gate serves the agent's API and checks and forwards every call the runner makes; the runner listens on loopback only. A runner relies on the gate for asynchronous runs, sessions, events, budgets, and caller authorization. The trust assumptions for runner code are described in <a href="../security/#runner-trust">Security</a>.</p>
 <h3 id="contract-areas">Contract areas<a class="headerlink" href="#contract-areas" title="Permanent link">&para;</a></h3>
@@ -2429,7 +2458,7 @@
 </tr>
 <tr>
 <td>Outbound</td>
-<td>The runner calls models and tools through loopback-only endpoints of the gate, always with the run's execution token. Model calls use each provider's own API with the gate as base URL; the gate swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the gate validates the arguments. A harness that takes tools only from MCP servers reaches the same route as an MCP server on the gate (v0.3).</td>
+<td>The runner calls models and tools through loopback-only endpoints of the gate, always with the run's execution token. Model calls use each provider's own API with the gate as base URL; the gate swaps the token for the real key. Every tool, whether MCP, HTTP, or a peer agent, uses one route, and the gate validates the arguments. A harness that takes tools only from MCP servers reaches the same route as an MCP server on the gate.</td>
 </tr>
 <tr>
 <td>Isolation</td>
@@ -2453,7 +2482,7 @@
 </tr>
 </tbody>
 </table>
-<p>Contract tests check a runner image against the contract; the built-in runner passes them on every build. <code>make contract IMAGE=&lt;image&gt;</code> runs the same suite against any runner image. Candidates for the second runner are Pydantic AI, LangGraph, CrewAI, the OpenAI Agents SDK, and the Claude Agent SDK.</p>
+<p>Contract tests check a runner image against the contract; the built-in runner and the Pydantic AI example pass them on every build. <code>make contract IMAGE=&lt;image&gt;</code> runs the same suite against any runner image; see <a href="../../reference/custom-runners/">Custom runners</a>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>Every runner receives the agent's <a href="../skills/">skills</a> as read-only files and places them where its agent loop expects them. The built-in runner loads instructions and reference files; runners with code execution may also run skill scripts.</p>
 

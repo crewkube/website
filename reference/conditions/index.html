@@ -376,6 +376,8 @@
       
         
       
+        
+      
     
     
     
@@ -1443,6 +1445,8 @@
       
         
       
+        
+      
     
     
     
@@ -1541,6 +1545,33 @@
     
   
   ModelProvider
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-runners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Custom runners
 
     
   </span>
@@ -2043,6 +2074,8 @@
       
         
       
+        
+      
     
     
     
@@ -2105,7 +2138,7 @@
 <tr>
 <td><code>DependencyFailing</code>, <code>Healthy</code></td>
 <td><code>Degraded</code></td>
-<td>A gate reported its model, a tool, or a tool server failing within the last five minutes; the message names them (<code>model</code>, <code>tool/&lt;name&gt;</code>, <code>toolprovider/&lt;name&gt;</code>). <code>Degraded</code> never changes readiness or traffic.</td>
+<td>A gate reported its model, a tool, or a tool server failing within the last five minutes; the message names them (<code>model</code>, <code>tool/&lt;name&gt;</code>, <code>toolprovider/&lt;name&gt;</code>, or <code>runner</code> with <code>UnsupportedCapability</code> when the runner lacks a capability the Agent needs; such a gate stays not ready). <code>Degraded</code> never changes readiness or traffic.</td>
 </tr>
 <tr>
 <td><code>ModelProviderNotFound</code>, <code>ModelProviderNotReady</code>, <code>ModelProviderAccessDenied</code></td>
