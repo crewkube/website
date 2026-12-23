@@ -234,6 +234,8 @@
       
         
       
+        
+      
     
     
     
@@ -513,6 +515,8 @@
       
         
       
+        
+      
     
     
     
@@ -743,6 +747,33 @@
     
   
   Operate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Upgrade
 
     
   </span>
@@ -2127,7 +2158,7 @@
 </span></code></pre></div>
 </li>
 <li>
-<p><strong>Then the chart</strong>: <code>helm upgrade crewkube oci://ghcr.io/crewkube/charts/crewkube --version 0.2.0 --namespace crewkube-system</code>.</p>
+<p><strong>Then the chart</strong>: <code>helm upgrade crewkube oci://ghcr.io/crewkube/charts/crewkube --version 0.2.0 --namespace crewkube-system --reset-then-reuse-values --wait</code>. Plain <code>--reuse-values</code> fails on the new chart. <a href="../../getting-started/upgrade/">Upgrade</a> walks through every step.</p>
 </li>
 <li>
 <p><strong>Every agent rolls out once.</strong> The runtime contract moved to <code>0.2</code>; gate and runner must share it, so the operator replaces each agent's Pods with the v0.2 gate and runner images. A custom <code>spec.runner.image</code> must implement contract <code>0.2</code>. Synchronous calls in flight finish during the drain; Pods restart one at a time per the Deployment's rolling update.</p>

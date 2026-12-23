@@ -236,6 +236,8 @@
       
         
       
+        
+      
     
     
     
@@ -497,6 +499,8 @@
       
         
           
+        
+      
         
       
         
@@ -828,6 +832,33 @@
     
   
   Operate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Upgrade
 
     
   </span>
@@ -2120,6 +2151,8 @@
       
         
       
+        
+      
     
     
     
@@ -2153,7 +2186,7 @@
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>install<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--create-namespace<span class="w"> </span>--wait
 </span></code></pre></div>
-<p>The chart installs the operator, the CRDs <code>Agent</code>, <code>ModelProvider</code>, and <code>Skill</code>, and an admission webhook. The operator manages the webhook's certificate itself, so you do not need cert-manager.</p>
+<p>The chart installs the operator, the CRDs <code>Agent</code>, <code>ModelProvider</code>, <code>ToolProvider</code>, <code>Skill</code>, <code>Application</code>, and <code>AgentRun</code>, and an admission webhook. The operator manages the webhook's certificate itself, so you do not need cert-manager.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>crewkube-system<span class="w"> </span>get<span class="w"> </span>pods
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># NAME                                          READY   STATUS</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># crewkube-controller-manager-6c9b7d8f5-x2k4q   1/1     Running</span>

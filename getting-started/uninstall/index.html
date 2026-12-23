@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../operate/">
+        <link rel="prev" href="../upgrade/">
       
       
         <link rel="next" href="../../concepts/">
@@ -218,6 +218,8 @@
       
         
           
+        
+      
         
       
         
@@ -515,6 +517,8 @@
       
         
       
+        
+      
     
     
     
@@ -748,6 +752,33 @@
     
   
   Operate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Upgrade
 
     
   </span>
@@ -2186,6 +2217,8 @@
       
         
       
+        
+      
     
     
     
@@ -2219,13 +2252,13 @@
 <h2 id="1-delete-the-agents-and-their-resources">1. Delete the agents and their resources<a class="headerlink" href="#1-delete-the-agents-and-their-resources" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>This deletes every Agent, ModelProvider, and Skill in the cluster. Calls to the agents fail from then on.</p>
+<p>This deletes every Agent, ModelProvider, ToolProvider, Skill, and Application in the cluster, and with the Agents their stored runs. Calls to the agents fail from then on.</p>
 </div>
 <p>See what will go:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents,modelproviders,skills<span class="w"> </span>--all-namespaces
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents,modelproviders,toolproviders,skills,applications<span class="w"> </span>--all-namespaces
 </span></code></pre></div>
 <p>Delete them:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>agents,modelproviders,skills<span class="w"> </span>--all<span class="w"> </span>--all-namespaces<span class="w"> </span>--wait
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>agents,modelproviders,toolproviders,skills,applications<span class="w"> </span>--all<span class="w"> </span>--all-namespaces<span class="w"> </span>--wait
 </span></code></pre></div>
 <p>Each Agent takes its Deployment, Service, ConfigMaps, ServiceAccount, and NetworkPolicies with it. The operator removes each namespace's model gateway after the last ModelProvider there is gone. Wait until no workload of CrewKube is left:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deployments<span class="w"> </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
@@ -2238,7 +2271,8 @@
 <p>This removes the operator, its admission webhook, the webhook's certificate, and the operator's RBAC.</p>
 <h2 id="3-delete-the-crds">3. Delete the CRDs<a class="headerlink" href="#3-delete-the-crds" title="Permanent link">&para;</a></h2>
 <p>Helm never deletes the CRDs of a chart, so you delete them yourself:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>crd<span class="w"> </span>agents.crewkube.com<span class="w"> </span>modelproviders.crewkube.com<span class="w"> </span>skills.crewkube.com
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>crd<span class="w"> </span>agents.crewkube.com<span class="w"> </span>modelproviders.crewkube.com<span class="w"> </span>skills.crewkube.com<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>toolproviders.crewkube.com<span class="w"> </span>applications.crewkube.com<span class="w"> </span>agentruns.crewkube.com
 </span></code></pre></div>
 <p>Deleting a CRD deletes every resource of its kind in the cluster.</p>
 <h2 id="4-check-that-nothing-is-left">4. Check that nothing is left<a class="headerlink" href="#4-check-that-nothing-is-left" title="Permanent link">&para;</a></h2>
@@ -2265,7 +2299,7 @@
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>demo<span class="w"> </span>models
 </span></code></pre></div>
 <h2 id="keep-the-agents-remove-only-the-operator">Keep the agents, remove only the operator<a class="headerlink" href="#keep-the-agents-remove-only-the-operator" title="Permanent link">&para;</a></h2>
-<p>Agents keep serving when the operator is not running: their gate, runner, and NetworkPolicies need no operator. To remove only the operator, run step 2 and keep the CRDs. Nothing reconciles the agents then: changes to Agents, ModelProviders, and Skills take effect only once the operator is installed again.</p>
+<p>Agents keep serving when the operator is not running: their gate, runner, and NetworkPolicies need no operator. To remove only the operator, run step 2 and keep the CRDs. Nothing reconciles the agents then: changes to CrewKube resources take effect only once the operator is installed again.</p>
 
 
 
@@ -2305,7 +2339,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../operate/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Operate">
+          <a href="../upgrade/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Upgrade">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2315,7 +2349,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Operate
+                Upgrade
               </div>
             </div>
           </a>
