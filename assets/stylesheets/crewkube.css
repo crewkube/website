@@ -158,3 +158,30 @@
 .md-typeset table:not([class]) td:first-child code {
   white-space: nowrap;
 }
+
+/* Version field on the Upgrade page (assets/javascripts/version.js). */
+.ck-version {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1em 0;
+}
+.ck-version label {
+  font-weight: 700;
+}
+.ck-version input {
+  font-family: var(--md-code-font-family);
+  font-size: 0.85em;
+  padding: 0.3em 0.6em;
+  width: 9em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+}
+.ck-version input:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+}
+.ck-version input.ck-invalid {
+  border-color: #dc2626;
+}

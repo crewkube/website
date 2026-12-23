@@ -2152,9 +2152,9 @@
 <p>v0.2 only adds fields and kinds; every v0.1 resource stays valid.</p>
 <ol>
 <li>
-<p><strong>CRDs first.</strong> Helm installs CRDs only on install, never on upgrade. Apply them from the chart before upgrading:</p>
+<p><strong>CRDs first.</strong> Helm installs CRDs only on install, never on upgrade. Apply them from the chart before upgrading; <code>--force-conflicts</code> takes over the fields Helm set at install, which Helm itself never updates:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span>--untar
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>crewkube/crds/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>--force-conflicts<span class="w"> </span>-f<span class="w"> </span>crewkube/crds/
 </span></code></pre></div>
 </li>
 <li>
@@ -2282,6 +2282,8 @@
     
       <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
       
+      
+        <script src="../../assets/javascripts/version.js"></script>
       
     
   </body>
