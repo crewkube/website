@@ -2594,9 +2594,6 @@
 </span></code></pre></div>
 <p>Each new entry arrives as an event, and the last event carries the status and output. After a dropped connection, <code>Last-Event-ID</code> continues where the stream stopped, from any replica. A progress view in a UI or a waiting Flow step needs no polling.</p>
 <h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Planned for v0.3</p>
-</div>
 <p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The CrewKube gate keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
 <figure id="figure-3-5">
   <img alt="Sessions: the gate loads and appends history in a session store; the runner stays stateless" src="../../assets/diagrams/sessions.svg" />
@@ -2614,7 +2611,7 @@
 </span></code></pre></div>
 <p>Leave out the session ID on the first turn; the response returns one. Send it on later turns:</p>
 <div class="language-http highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="err">POST /v1/interfaces/chat/v1</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="err">Crewkube-Session-Id: s-7f3a9c</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="err">Crewkube-Session-Id: 3f9c0a6e1b7d4c25a8e2f0b9d6c1e473</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="err">If-Match: "4"</span>
 </span></code></pre></div>
 <figure id="figure-3-6">
@@ -2627,11 +2624,10 @@
 <li><strong>One turn at a time.</strong> A concurrent turn gets <code>SessionBusy</code>. <code>If-Match</code> with the expected turn count makes retries safe: a turn is never added twice.</li>
 <li><strong>Only successful turns count.</strong> A failed, cancelled, or interrupted turn leaves the history unchanged.</li>
 <li><strong>Inputs and outputs only.</strong> Raw tool results are omitted. An injection can still influence stored input, output, or session state and affect later turns.</li>
-<li><strong>Streaming.</strong> With <code>Accept: text/event-stream</code>, text arrives as it is written, followed by the validated output.</li>
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
 <li><strong>Session state.</strong> An optional <code>stateSchema</code> lets the agent carry a small, validated state from turn to turn (<a href="../memory/#session-memory">Memory</a>).</li>
 </ul>
-<p>Sessions need a <a href="../memory/#state-stores">state store</a> (Redis in v0.3, PostgreSQL from v0.4) in the agent's namespace. Without one, an agent that enables sessions is not deployed, and a caller can still hold a conversation by sending earlier turns in its own input.</p>
+<p>Sessions need a <a href="../../reference/statestore/">StateStore</a> serving <code>sessions</code> (Redis in v0.3, PostgreSQL from v0.4) in the agent's namespace. Without a ready one, an agent that enables sessions is not deployed (<code>SessionStoreUnavailable</code>), and a caller can still hold a conversation by sending earlier turns in its own input. Session turns are synchronous. Headers, routes, and errors: <a href="../../reference/http-api/#sessions">HTTP API</a>.</p>
 
 
 

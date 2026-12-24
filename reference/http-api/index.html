@@ -1838,6 +1838,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2139,6 +2150,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2288,6 +2310,14 @@
 <td>Cancels an asynchronous run.</td>
 </tr>
 <tr>
+<td><code>GET /v1/sessions/{id}</code></td>
+<td>A <a href="#sessions">session</a> of the caller (and user): its turns, turn count, and state.</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/sessions/{id}</code></td>
+<td>Deletes a session of the caller (and user).</td>
+</tr>
+<tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
 <td>Probes.</td>
 </tr>
@@ -2338,10 +2368,27 @@
 <td>request</td>
 <td>The agents the call passed through, comma-separated. A chain that already holds this agent is refused with <code>CallCycle</code>.</td>
 </tr>
+<tr>
+<td><code>Crewkube-Session-Id</code></td>
+<td>request, response</td>
+<td>The <a href="#sessions">session</a> of a turn. Leave it out to start one; the response names it.</td>
+</tr>
+<tr>
+<td><code>If-Match</code></td>
+<td>request</td>
+<td>On a session turn: the turn count the caller expects, such as <code>"4"</code>. Another count is refused with <code>SessionConflict</code>.</td>
+</tr>
+<tr>
+<td><code>ETag</code></td>
+<td>response</td>
+<td>On a session turn: the session's turn count after it, such as <code>"5"</code>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="asynchronous-runs">Asynchronous runs<a class="headerlink" href="#asynchronous-runs" title="Permanent link">&para;</a></h2>
 <p>With <code>Prefer: respond-async</code>, the gate checks the call (token, caller, input schema, input guardrails), stores it as an <a href="../agentrun/">AgentRun</a>, and answers <code>202 Accepted</code> with <code>{"runId", "status"}</code>, <code>Location: /v1/runs/{id}</code>, and <code>Crewkube-Run-Id</code>. Any replica of the agent runs it when a concurrency slot is free. Only the caller (and user) that started a run can read or cancel it; for anyone else it is <code>404 NotFound</code>. A run ends <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code>; an interrupted run is not resumed.</p>
+<h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
+<p>An interface with a <code>session</code> keeps a conversation (<a href="../../concepts/interfaces/#sessions">Sessions</a>). Every successful turn returns <code>Crewkube-Session-Id</code> and <code>ETag</code>; the next turn sends the ID, and <code>If-Match</code> with the ETag for safe retries. A session belongs to the user in the user context, or to the caller with <code>owner: caller</code> or without a user; for anyone else, and for another interface or version, it is <code>404 SessionNotFound</code>. Session turns are synchronous: <code>Prefer: respond-async</code> is refused with <code>InvalidInput</code>.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>
@@ -2377,6 +2424,21 @@
 <td>404</td>
 <td><code>NotFound</code></td>
 <td>Unknown interface, version, or run.</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>SessionNotFound</code></td>
+<td>Unknown or expired session, or one of another owner or interface version.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>SessionBusy</code></td>
+<td>Another turn of the session is running.</td>
+</tr>
+<tr>
+<td>412</td>
+<td><code>SessionConflict</code></td>
+<td><code>If-Match</code> names another turn count, or the session changed during the turn; the turn was not added.</td>
 </tr>
 <tr>
 <td>413</td>
@@ -2427,6 +2489,11 @@
 <td>503</td>
 <td><code>ModelUnavailable</code></td>
 <td>The model provider did not answer or refused, or the gate's circuit breaker is open after three failures in a row (<code>Retry-After</code>).</td>
+</tr>
+<tr>
+<td>503</td>
+<td><code>SessionStoreUnavailable</code></td>
+<td>The session store did not answer; the turn was not added.</td>
 </tr>
 <tr>
 <td>504</td>

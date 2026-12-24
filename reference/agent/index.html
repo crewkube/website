@@ -2502,6 +2502,31 @@
 <td>Checks on the input before the runner sees it and on the output before the caller does, at most 16 each.</td>
 </tr>
 <tr>
+<td><code>session.ttl</code></td>
+<td>duration</td>
+<td>How long a session is kept after its last turn. Default <code>24h</code>. Needs a <a href="../statestore/">StateStore</a> serving <code>sessions</code>, else <code>SessionStoreUnavailable</code> (<a href="../../concepts/interfaces/#sessions">Sessions</a>).</td>
+</tr>
+<tr>
+<td><code>session.maxTurns</code></td>
+<td>int, 1–1000</td>
+<td>The newest turns kept and sent to the runner. Default 50.</td>
+</tr>
+<tr>
+<td><code>session.maxHistoryTokens</code></td>
+<td>int</td>
+<td>Sends the runner only the newest turns that fit, estimated at four bytes a token.</td>
+</tr>
+<tr>
+<td><code>session.owner</code></td>
+<td><code>user</code> | <code>caller</code></td>
+<td>Whose session it is: the user in the user context (default; the caller without one), or the caller, for group conversations through a trusted front end.</td>
+</tr>
+<tr>
+<td><code>session.stateSchema</code></td>
+<td>JSON Schema 2020-12, ≤ 8 KiB</td>
+<td>A small state the runner carries from turn to turn, validated by the gate and never returned to the caller. Needs a runner with <code>history</code>.</td>
+</tr>
+<tr>
 <td><code>allowedCallers[]</code></td>
 <td>list of <a href="#caller">Caller</a></td>
 <td>Who may call this interface. Without callers, nobody can.</td>

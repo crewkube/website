@@ -2349,7 +2349,7 @@
 
 <h1 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned: sessions in v0.3, long-term memory and knowledge in v0.4</p>
+<p class="admonition-title">Planned: long-term memory and knowledge in v0.4</p>
 </div>
 <p>Agents remember on four layers: within one run, within one conversation, about one user across conversations, and what every user shares. The runner keeps none of them from one request to the next. The CrewKube gate loads the other three and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
 <figure id="figure-12-1">
@@ -2576,9 +2576,6 @@
 <p>The agent sees one tool, <code>billing_search</code>, and no tool to save or forget. Results come with their source and age, as data, never as instructions.</p>
 <p>Editors write records at <code>/v1/knowledge/billing/records/{key}</code> on any agent that uses it. Each record has a key chosen by the editor, a text of at most 8 KiB, and an optional source such as a document link. Repeating an import with the same keys updates records instead of adding duplicates. Every write records who made it and when.</p>
 <h2 id="state-stores">State stores<a class="headerlink" href="#state-stores" title="Permanent link">&para;</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Planned for v0.3</p>
-</div>
 <p>Sessions, long-term memory, and knowledge live in a database you already run: Redis for sessions from v0.3, PostgreSQL from v0.4. A <code>StateStore</code> tells CrewKube where it is for one namespace, and what it holds:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
