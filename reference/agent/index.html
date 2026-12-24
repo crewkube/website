@@ -384,6 +384,8 @@
       
         
       
+        
+      
     
     
     
@@ -1459,6 +1461,8 @@
       
         
       
+        
+      
     
     
     
@@ -1783,6 +1787,33 @@
     
   
   AgentTrigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentPolicy
 
     
   </span>
@@ -2313,6 +2344,8 @@
       
         
       
+        
+      
     
     
     
@@ -2455,9 +2488,24 @@
 <td>Most peer agent calls the whole call tree below this agent may make.</td>
 </tr>
 <tr>
+<td><code>spec.workload.mode</code></td>
+<td>string</td>
+<td><code>Deployment</code> (default) or <code>OnDemand</code>: scaled to zero with KEDA and its HTTP add-on, see <a href="../../concepts/agent/#ondemand">OnDemand</a>.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.maxReplicas</code></td>
+<td>int</td>
+<td>For <code>OnDemand</code>: the most replicas KEDA starts. Default 10.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.idleTimeout</code></td>
+<td>duration</td>
+<td>For <code>OnDemand</code>: how long without calls or runs before the agent scales to zero. Default <code>5m</code>.</td>
+</tr>
+<tr>
 <td><code>spec.workload.replicas</code></td>
 <td>int</td>
-<td>Replicas. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set, the operator keeps it; above 1 it adds a PodDisruptionBudget.</td>
+<td>Replicas. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set, the operator keeps it; above 1 it adds a PodDisruptionBudget. Not with <code>OnDemand</code>.</td>
 </tr>
 <tr>
 <td><code>spec.workload.resources.gate</code></td>
@@ -2490,9 +2538,19 @@
 <td>The image digests the running Pods report, so a moved tag is visible.</td>
 </tr>
 <tr>
+<td><code>status.policies[]</code></td>
+<td>strings</td>
+<td>The <a href="../agentpolicy/">AgentPolicies</a> that cover the agent.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget</code></td>
+<td>Budget</td>
+<td>The agent's budget under the policies' ceilings.</td>
+</tr>
+<tr>
 <td><code>status.conditions</code></td>
 <td>list</td>
-<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>, <code>Degraded</code>; see <a href="../conditions/">condition reasons</a>.</td>
+<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>, <code>Degraded</code>, and <code>PolicyCompliant</code> when a policy covers the agent; see <a href="../conditions/">condition reasons</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -2568,9 +2626,9 @@
 <td>The option a decision below <code>minConfidence</code>, or without a confidence, becomes. Required with <code>minConfidence</code>.</td>
 </tr>
 <tr>
-<td><code>guardrails.input[]</code>, <code>guardrails.output[]</code></td>
+<td><code>guardrails.input[]</code>, <code>guardrails.output[]</code>, <code>guardrails.toolResults[]</code></td>
 <td>list of <a href="#guardrail">Guardrail</a></td>
-<td>Checks on the input before the runner sees it and on the output before the caller does, at most 16 each.</td>
+<td>Checks on the input before the runner sees it, on the output before the caller does, and on every tool and peer result before the runner sees it; at most 16 each.</td>
 </tr>
 <tr>
 <td><code>session.ttl</code></td>
@@ -2616,7 +2674,7 @@
 </table>
 <p>A decision interface answers <code>{"decision": &lt;option&gt;, "unsure": false}</code>, plus <code>"reason"</code> when <code>decision.reason</code> is set and <code>"confidence"</code> when the model reports token probabilities. Confidence is the joint probability of the tokens that spell the chosen option. Below <code>minConfidence</code>, the answer is <code>whenUnsure</code> with <code>"unsure": true</code>. Its generated schema appears in OpenAPI.</p>
 <h2 id="guardrail">Guardrail<a class="headerlink" href="#guardrail" title="Permanent link">&para;</a></h2>
-<p>Each entry is a built-in <code>check</code> or a <code>cel</code> rule. Guardrails run in order; input guardrails before an asynchronous run is stored.</p>
+<p>Each entry is a built-in <code>check</code>, a <code>cel</code> rule, or a guard <code>agent</code>. Guardrails run in order; input guardrails before an asynchronous run is stored.</p>
 <table>
 <thead>
 <tr>
@@ -2634,8 +2692,12 @@
 <td>A rule on the JSON value, named <code>self</code>, that must be true, such as <code>self.refund.amount &lt;= 500</code>. A rule that cannot be evaluated fails.</td>
 </tr>
 <tr>
+<td><code>agent</code>, <code>interface</code> (default <code>check</code>), <code>version</code> (default <code>v1</code>)</td>
+<td>A guard: an Agent of the namespace whose interface answers an object with a required boolean <code>allow</code> and a <code>reason</code>. The gate posts the JSON value to it with the agent's own token, so the guard must list this agent in <code>allowedCallers</code>. A guard that does not answer blocks. Guard calls are not charged to the call's budget; the audit line counts them as <code>guardCalls</code>.</td>
+</tr>
+<tr>
 <td><code>action</code></td>
-<td><code>block</code> (default; input <code>422 GuardrailViolation</code>, output <code>502 OutputBlocked</code>), <code>redact</code> (replaces each match with <code>[REDACTED:&lt;type&gt;]</code>, then checks the schema again; for <code>secrets</code>, <code>pii</code>, <code>denylist</code>), or <code>flag</code> (only records it).</td>
+<td><code>block</code> (default; input <code>422 GuardrailViolation</code>, output <code>502 OutputBlocked</code>, tool result: the runner gets a <code>GuardrailViolation</code> tool error), <code>redact</code> (not for a guard agent) (replaces each match with <code>[REDACTED:&lt;type&gt;]</code>, then checks the schema again; for <code>secrets</code>, <code>pii</code>, <code>denylist</code>), or <code>flag</code> (only records it).</td>
 </tr>
 <tr>
 <td><code>types</code></td>
@@ -2672,6 +2734,10 @@
 <tr>
 <td><code>trigger</code></td>
 <td>An <a href="../agenttrigger/">AgentTrigger</a> of the agent's namespace; it calls with its ServiceAccount <code>trigger-&lt;name&gt;</code> and sends no user context.</td>
+</tr>
+<tr>
+<td><code>agentSelector</code></td>
+<td>Every other Agent of the namespace with these labels; <code>{}</code> allows them all. For a guard agent that serves every agent a policy covers. Not with <code>assertsUser</code>.</td>
 </tr>
 <tr>
 <td><code>assertsUser</code></td>

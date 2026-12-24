@@ -384,6 +384,8 @@
       
         
       
+        
+      
     
     
     
@@ -1608,6 +1610,8 @@
       
         
       
+        
+      
     
     
     
@@ -1838,6 +1842,33 @@
     
   
   AgentTrigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentPolicy
 
     
   </span>
@@ -2443,7 +2474,8 @@
 
 <h1 id="policies">Policies<a class="headerlink" href="#policies" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.3</p>
+<p class="admonition-title">In v0.3</p>
+<p>Models, limit ceilings, session bounds, and required guardrails. Memory retention, tool approval, and egress rules follow in v0.4. Field reference: <a href="../../reference/agentpolicy/">AgentPolicy</a>.</p>
 </div>
 <p>An <strong>AgentPolicy</strong> sets rules for the agents of a namespace: which models they may use, how far their limits may go, and which guardrails they must have. Agent authors write agents; a namespace admin writes the policy, and authors cannot weaken it.</p>
 <figure id="figure-11-1">
@@ -2496,9 +2528,9 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">crewkube.com/env</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nt">models</span><span class="p">:</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="nt">enforcement</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hard</span><span class="w">            </span><span class="c1"># every rule says Hard or Soft</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">allowed</span><span class="p">:</span><span class="w">                     </span><span class="c1"># only these may be used</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anthropic</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="nt">allowed</span><span class="p">:</span><span class="w">                     </span><span class="c1"># ModelProviders of the namespace, by name</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hosted</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gpt-5</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">  </span><span class="nt">limits</span><span class="p">:</span><span class="w">                        </span><span class="c1"># ceilings</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">enforcement</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Soft</span>
@@ -2508,7 +2540,7 @@
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">      </span><span class="nt">maxTokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200000</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">  </span><span class="nt">sessions</span><span class="p">:</span>
 </span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="nt">enforcement</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Hard</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="nt">maxTtl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7d</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="nt">maxTtl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">168h</span>
 </span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="nt">guardrails</span><span class="p">:</span><span class="w">                    </span><span class="c1"># added to every matching agent</span>
 </span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="nt">input</span><span class="p">:</span>
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pii</span>
@@ -2622,13 +2654,13 @@
 </table>
 <p>Introduce a new rule as <code>Soft</code>, check the policy's status for violations, then switch it to <code>Hard</code>. Required guardrails and caps on the budgets callers send always apply, whichever mode the other rules use.</p>
 <h2 id="when-a-policy-changes">When a policy changes<a class="headerlink" href="#when-a-policy-changes" title="Permanent link">&para;</a></h2>
-<p>Policy changes take effect without restarting anything. Activation depends on operator reconciliation, kubelet ConfigMap propagation, and gate reload. Check the applied policy digest on every replica to confirm convergence. Requests already running finish under the old rules. To stop an agent at once, scale it to zero. Each run records which policies applied to it.</p>
+<p>Policy changes take effect without restarting anything. Activation depends on operator reconciliation, kubelet ConfigMap propagation (often a minute), and the gate's reload every 10 seconds. Check the applied policy digest on every replica (<code>crewkube_gate_policy_applied</code>) to confirm convergence. Requests already running finish under the old rules. To stop an agent at once, scale it to zero. Each audit line records the policy digest its gate applied.</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <div class="language-console highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="gp">$ </span>kubectl<span class="w"> </span>get<span class="w"> </span>agentpolicies
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NAME         AGENTS   VIOLATIONS   READY</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">production   12       1            True</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="go">NAME         AGENTS   VIOLATIONS    AGE</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="go">production   12       ["billing"]   3d</span>
 </span></code></pre></div>
-<p>Each agent shows the condition <code>PolicyCompliant</code>, the policies that apply to it, and its effective limits. Every run records which policies applied and every guardrail decision, with its source.</p>
+<p>Each agent shows the condition <code>PolicyCompliant</code>, the policies that apply to it (<code>status.policies</code>), and its budget under the ceilings (<code>status.effectiveBudget</code>). Every audit line records the applied policy digest and every guardrail decision.</p>
 <h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
 <p>The Helm chart includes one role, <code>crewkube-author</code>, for every CrewKube resource. To keep agent authors from changing policies, leave <code>AgentPolicy</code> out of their RBAC.</p>
 <h2 id="guard-agents-for-many-agents">Guard agents for many agents<a class="headerlink" href="#guard-agents-for-many-agents" title="Permanent link">&para;</a></h2>

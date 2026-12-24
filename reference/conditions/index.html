@@ -384,6 +384,8 @@
       
         
       
+        
+      
     
     
     
@@ -1459,6 +1461,8 @@
       
         
       
+        
+      
     
     
     
@@ -1692,6 +1696,33 @@
     
   
   AgentTrigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentPolicy
 
     
   </span>
@@ -2175,6 +2206,8 @@
       
         
       
+        
+      
     
     
     
@@ -2230,9 +2263,29 @@
 <td>Deployed, but no interface has an allowed caller.</td>
 </tr>
 <tr>
+<td><code>PolicyViolation</code></td>
+<td><code>Ready</code> (False), <code>PolicyCompliant</code> (False)</td>
+<td>The agent violates an <a href="../agentpolicy/">AgentPolicy</a> rule; the message names the policy, rule, and field. On <code>Ready</code>: a new agent is not deployed, or a running one is suspended under a <code>Hard</code> rule.</td>
+</tr>
+<tr>
+<td><code>Compliant</code></td>
+<td><code>PolicyCompliant</code> (True)</td>
+<td>The agent meets every policy that covers it. Without a covering policy the condition is absent.</td>
+</tr>
+<tr>
 <td><code>RollingOut</code>, <code>Available</code></td>
 <td><code>WorkloadReady</code></td>
 <td>The Deployment is rolling out, or all replicas are available.</td>
+</tr>
+<tr>
+<td><code>ScaledToZero</code></td>
+<td><code>WorkloadReady</code></td>
+<td>An <code>OnDemand</code> agent has no replica; the next call or queued run starts one.</td>
+</tr>
+<tr>
+<td><code>OnDemandUnavailable</code></td>
+<td><code>ResolvedRefs</code></td>
+<td><code>workload.mode: OnDemand</code>, but KEDA, its HTTP add-on, or the add-on's interceptor is missing. The Agent is not rolled out.</td>
 </tr>
 <tr>
 <td><code>DependencyFailing</code>, <code>Healthy</code></td>
@@ -2292,7 +2345,12 @@
 <tr>
 <td><code>InvalidSchema</code>, <code>InvalidLimits</code>, <code>InvalidGuardrail</code></td>
 <td><code>ResolvedRefs</code></td>
-<td>An interface, a limit, or a guardrail (CEL rule, pattern) is invalid.</td>
+<td>An interface, a limit, or a guardrail (CEL rule, pattern, a guard whose interface does not answer <code>allow</code>) is invalid.</td>
+</tr>
+<tr>
+<td><code>GuardNotFound</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A guardrail's guard agent, or its interface, does not exist.</td>
 </tr>
 <tr>
 <td><code>IncompatibleInterfaceChange</code></td>

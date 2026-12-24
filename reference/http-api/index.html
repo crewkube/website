@@ -384,6 +384,8 @@
       
         
       
+        
+      
     
     
     
@@ -1459,6 +1461,8 @@
       
         
       
+        
+      
     
     
     
@@ -1692,6 +1696,33 @@
     
   
   AgentTrigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentPolicy
 
     
   </span>
@@ -2335,6 +2366,8 @@
       
         
       
+        
+      
     
     
     
@@ -2439,6 +2472,11 @@
 <td><code>Idempotency-Key</code></td>
 <td>request</td>
 <td>With <code>Prefer: respond-async</code>: the same caller, interface, and key return the existing run instead of a new one.</td>
+</tr>
+<tr>
+<td><code>Ce-Specversion</code>, <code>Ce-Id</code>, <code>Ce-Source</code>, <code>Ce-Type</code></td>
+<td>request</td>
+<td>A <a href="https://cloudevents.io/">CloudEvent</a> in binary mode: the body (its data) is the input, and the call is asynchronous without <code>Prefer</code>. Without <code>Idempotency-Key</code>, the (<code>source</code>, <code>id</code>) pair is the key, so a redelivered event returns its run.</td>
 </tr>
 <tr>
 <td><code>Crewkube-User</code>, <code>Crewkube-User-Issuer</code></td>
@@ -2578,6 +2616,11 @@
 <td>502</td>
 <td><code>ToolFailed</code></td>
 <td>A tool failed in a way the runner could not recover from.</td>
+</tr>
+<tr>
+<td>503</td>
+<td><code>PolicyViolation</code></td>
+<td>The agent is suspended: a policy change made it violate a <code>Hard</code> <a href="../agentpolicy/">AgentPolicy</a> rule. Not retryable until the agent or the policy is fixed.</td>
 </tr>
 <tr>
 <td>503</td>
