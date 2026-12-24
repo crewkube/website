@@ -380,6 +380,8 @@
       
         
       
+        
+      
     
     
     
@@ -1451,6 +1453,8 @@
       
         
       
+        
+      
     
     
     
@@ -1721,6 +1725,33 @@
     
   
   StateStore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfacecontract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  InterfaceContract
 
     
   </span>
@@ -2247,6 +2278,8 @@
       
         
       
+        
+      
     
     
     
@@ -2462,8 +2495,13 @@
 <td>Added to the agent's instructions for this interface.</td>
 </tr>
 <tr>
+<td><code>contract</code></td>
+<td>string</td>
+<td>An <a href="../interfacecontract/">InterfaceContract</a> of the namespace whose version named like this interface's gives <code>description</code>, <code>inputSchema</code>, and <code>outputSchema</code> or <code>decision</code>; those are then not set here.</td>
+</tr>
+<tr>
 <td><code>inputSchema</code></td>
-<td>JSON Schema 2020-12, required</td>
+<td>JSON Schema 2020-12, required without <code>contract</code></td>
 <td>Schema of the request body.</td>
 </tr>
 <tr>
@@ -2653,8 +2691,8 @@
 </tr>
 <tr>
 <td><code>service</code></td>
-<td><code>serviceRef {name, port}</code>, <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code></td>
-<td>One HTTP operation of a Service of the namespace; the arguments are its JSON body. A response that does not match <code>outputSchema</code> is a failed call.</td>
+<td><code>serviceRef {name, port}</code>, <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code>, or <code>contract {name, version}</code> instead of the schemas</td>
+<td>One HTTP operation of a Service of the namespace; the arguments are its JSON body. A response that does not match <code>outputSchema</code> is a failed call. With <code>contract</code>, an <a href="../interfacecontract/">InterfaceContract</a> version gives both schemas.</td>
 </tr>
 <tr>
 <td><code>toolProvider</code></td>

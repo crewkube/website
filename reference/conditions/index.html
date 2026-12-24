@@ -380,6 +380,8 @@
       
         
       
+        
+      
     
     
     
@@ -1451,6 +1453,8 @@
       
         
       
+        
+      
     
     
     
@@ -1630,6 +1634,33 @@
     
   
   StateStore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfacecontract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  InterfaceContract
 
     
   </span>
@@ -2109,6 +2140,8 @@
       
         
       
+        
+      
     
     
     
@@ -2231,7 +2264,17 @@
 <tr>
 <td><code>IncompatibleInterfaceChange</code></td>
 <td><code>ResolvedRefs</code></td>
-<td>A change would break callers of a deployed version; add a new version instead.</td>
+<td>A change, of the Agent or of an InterfaceContract it implements, would break callers of a deployed version; add a new version instead.</td>
+</tr>
+<tr>
+<td><code>ContractNotFound</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>An interface's InterfaceContract does not exist.</td>
+</tr>
+<tr>
+<td><code>ContractVersionMissing</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>The InterfaceContract has no version named like the interface's.</td>
 </tr>
 <tr>
 <td><code>OwnershipConflict</code></td>

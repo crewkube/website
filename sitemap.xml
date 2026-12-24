@@ -121,6 +121,9 @@
         <loc>https://crewkube.com/reference/http-api/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/reference/interfacecontract/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/reference/kubectl-plugin/</loc>
       </url>
       <url>
