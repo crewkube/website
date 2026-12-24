@@ -2308,10 +2308,15 @@
 <td><code>POST /v1/execute</code></td>
 <td>Runs one execution and answers <code>{"output": …}</code>, or a problem.</td>
 </tr>
+<tr>
+<td><code>POST /v1/execute/stream</code></td>
+<td>Optional, with <code>streaming</code>: the same execution as <code>text/event-stream</code>, see below.</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Configuration.</strong> The operator mounts the agent's effective configuration at <code>/etc/crewkube/agent/config.json</code>: the instructions, the model (<code>baseURL</code>, <code>name</code>, <code>protocol</code>, optional <code>settings</code> with <code>temperature</code> and <code>maxOutputTokens</code>), the interfaces with their input and output schemas, and <code>gateURL</code>, the gate's internal base URL. Unknown fields are ignored. A runner accepts a configuration of its own contract minor version or the next one, and refuses to start on any other.</p>
 <p><strong>Execution.</strong> The request carries <code>runId</code>, <code>executionToken</code>, <code>interface</code> (name and version), the validated <code>input</code>, a <code>deadline</code>, the remaining <code>limits</code> (<code>modelCalls</code>, <code>toolCalls</code>, <code>tokens</code>), and for a session <code>history</code> (earlier <code>{input, output}</code> turns) and <code>state</code>. Answer <code>{"output": …}</code>, plus <code>"state": …</code> for an interface with session state. The gate validates the output against the interface's schema, so a runner may pass the model's answer on as it is. Stop at once when the gate closes the connection: that is how the gate cancels.</p>
+<p><strong>Streaming.</strong> A runner that declares <code>streaming</code> also serves <code>POST /v1/execute/stream</code> with the same request. It answers <code>200</code> with <code>text/event-stream</code>: <code>delta</code> events <code>{"text": …}</code> as the model writes, for display only, then exactly one <code>result</code> event with the execute answer or one <code>error</code> event with a problem. A failure before the first event may be a plain problem. The gate calls it only when a caller asks for a stream; without the capability, the caller's stream carries the final output alone.</p>
 <p><strong>Errors.</strong> Answer with a problem (<code>application/problem+json</code>, <code>{"title", "status", "code", "detail"}</code>): <code>ModelUnavailable</code> (503) when the model fails, <code>BudgetExceeded</code> (422) at a limit, <code>DeadlineExceeded</code> (504), <code>InvalidOutput</code> (502). When the tool route answers with a problem, end the execution and pass that problem on unchanged.</p>
 <p><strong>Isolation.</strong> Keep nothing between executions, and keep concurrent executions apart: no per-request state in globals. A runner that cannot do that declares <code>maxConcurrency: 1</code>.</p>
 <p><strong>Image.</strong> Agent Pods run as non-root with a read-only root filesystem: give the image a numeric <code>USER</code> and write nothing at run time.</p>

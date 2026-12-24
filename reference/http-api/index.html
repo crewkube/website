@@ -1838,6 +1838,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sessions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2150,6 +2161,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sessions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2387,6 +2409,8 @@
 </table>
 <h2 id="asynchronous-runs">Asynchronous runs<a class="headerlink" href="#asynchronous-runs" title="Permanent link">&para;</a></h2>
 <p>With <code>Prefer: respond-async</code>, the gate checks the call (token, caller, input schema, input guardrails), stores it as an <a href="../agentrun/">AgentRun</a>, and answers <code>202 Accepted</code> with <code>{"runId", "status"}</code>, <code>Location: /v1/runs/{id}</code>, and <code>Crewkube-Run-Id</code>. Any replica of the agent runs it when a concurrency slot is free. Only the caller (and user) that started a run can read or cancel it; for anyone else it is <code>404 NotFound</code>. A run ends <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code>; an interrupted run is not resumed.</p>
+<h2 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">&para;</a></h2>
+<p>With <code>Accept: text/event-stream</code>, a synchronous call answers <code>200</code> with <code>text/event-stream</code>: <code>delta</code> events <code>{"text"}</code> for display, then one <code>output</code> event with the validated output, or one <code>error</code> event with a problem (<a href="../../concepts/interfaces/#streaming">Streaming</a>). A failure before the first event is a plain problem response. The <code>Crewkube-Run-Id</code> and <code>Crewkube-Session-Id</code> headers come with the stream; <code>Crewkube-Budget-Used</code> and <code>ETag</code> do not: the <code>output</code> event's <code>id</code> is the session's turn count. <code>Prefer: respond-async</code> with a stream is refused with <code>InvalidInput</code>.</p>
 <h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
 <p>An interface with a <code>session</code> keeps a conversation (<a href="../../concepts/interfaces/#sessions">Sessions</a>). Every successful turn returns <code>Crewkube-Session-Id</code> and <code>ETag</code>; the next turn sends the ID, and <code>If-Match</code> with the ETag for safe retries. A session belongs to the user in the user context, or to the caller with <code>owner: caller</code> or without a user; for anyone else, and for another interface or version, it is <code>404 SessionNotFound</code>. Session turns are synchronous: <code>Prefer: respond-async</code> is refused with <code>InvalidInput</code>.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>

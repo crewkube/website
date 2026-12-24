@@ -1108,6 +1108,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2281,6 +2298,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sessions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Streaming
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2624,10 +2658,24 @@
 <li><strong>One turn at a time.</strong> A concurrent turn gets <code>SessionBusy</code>. <code>If-Match</code> with the expected turn count makes retries safe: a turn is never added twice.</li>
 <li><strong>Only successful turns count.</strong> A failed, cancelled, or interrupted turn leaves the history unchanged.</li>
 <li><strong>Inputs and outputs only.</strong> Raw tool results are omitted. An injection can still influence stored input, output, or session state and affect later turns.</li>
+<li><strong>Streaming.</strong> With <code>Accept: text/event-stream</code>, text arrives as it is written, followed by the validated output (<a href="#streaming">below</a>).</li>
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
 <li><strong>Session state.</strong> An optional <code>stateSchema</code> lets the agent carry a small, validated state from turn to turn (<a href="../memory/#session-memory">Memory</a>).</li>
 </ul>
 <p>Sessions need a <a href="../../reference/statestore/">StateStore</a> serving <code>sessions</code> (Redis in v0.3, PostgreSQL from v0.4) in the agent's namespace. Without a ready one, an agent that enables sessions is not deployed (<code>SessionStoreUnavailable</code>), and a caller can still hold a conversation by sending earlier turns in its own input. Session turns are synchronous. Headers, routes, and errors: <a href="../../reference/http-api/#sessions">HTTP API</a>.</p>
+<h3 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">&para;</a></h3>
+<p>A caller that sends <code>Accept: text/event-stream</code> gets the answer as a stream, on any synchronous interface:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>event: delta
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>data: {"text":"Your VPN client "}
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>event: delta
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>data: {"text":"needs a restart."}
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>event: output
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>id: 5
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>data: {"text":"Your VPN client needs a restart."}
+</span></code></pre></div>
+<p>Deltas are for display only: the <code>output</code> event carries the output, checked against the schema and the guardrails, and only it counts. On a session, its <code>id</code> is the turn count, like the <code>ETag</code>. A failure after the first delta ends the stream with an <code>error</code> event (a problem), and a session turn is then not added. A failure before it is a plain error response. Deltas need a runner with the <code>streaming</code> capability (the built-in runner streams over Chat Completions); a decision interface, an interface with a <code>block</code> or <code>redact</code> output guardrail, and a runner without the capability send only the <code>output</code> event.</p>
 
 
 
