@@ -386,6 +386,8 @@
       
         
       
+        
+      
     
     
     
@@ -1630,6 +1632,8 @@
       
         
       
+        
+      
     
     
     
@@ -1887,6 +1891,33 @@
     
   
   AgentPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentevaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentEvaluation
 
     
   </span>
@@ -2588,7 +2619,7 @@
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Structure, not truth</p>
-<p>A schema guarantees that a response has the expected structure. It does not guarantee that the content is correct. Measure correctness with evaluation datasets.</p>
+<p>A schema guarantees that a response has the expected structure. It does not guarantee that the content is correct. Measure correctness with an <a href="../../reference/agentevaluation/">AgentEvaluation</a>: a dataset of cases with mocked tools and thresholds, run again on every new revision.</p>
 </div>
 <h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
 <p>Many agents only decide: route a ticket, check whether an expensive step should run, approve or flag, pick a severity. A <strong>decision interface</strong> says so directly: list the options, and CrewKube builds the output schema, the prompt, and the metrics.</p>
@@ -2627,6 +2658,7 @@
 <li><strong>When unsure.</strong> With <code>minConfidence</code>, a decision below the threshold becomes <code>whenUnsure</code>, marked <code>unsure: true</code>. On a model without token probabilities, <code>minConfidence</code> is refused when you apply the Agent, so a decision is never unsure on every call.</li>
 <li><strong>Versions.</strong> Adding or renaming an option needs a new interface version, because callers and <a href="../flows/#patterns">flows</a> may not handle it.</li>
 <li><strong>Metrics</strong> count every decision per option, so a dashboard shows how often each outcome happens.</li>
+<li><strong>Accuracy.</strong> An <a href="../../reference/agentevaluation/">AgentEvaluation</a> with <code>decision</code> assertions reports the share of right decisions and a confusion matrix per option.</li>
 </ul>
 <p>Small models served inside the cluster, such as Qwen3 4B on vLLM or Ollama, are candidates for bounded decisions; <code>examples</code> help them most. Verify accuracy and confidence support on your selected configuration. The model request is sent to the configured in-cluster endpoint. Data locality also depends on that endpoint and on tool and telemetry destinations. See <a href="../models/#small-and-local-models">Small and local models</a>.</p>
 <h3 id="other-protocols">Other protocols<a class="headerlink" href="#other-protocols" title="Permanent link">&para;</a></h3>
