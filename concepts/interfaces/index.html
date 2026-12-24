@@ -2622,11 +2622,11 @@
 <p>If a Pod dies during a synchronous run, the caller can receive a connection error with an unknown outcome. An asynchronous run that had started is marked <code>Interrupted</code> and retains its recorded tool calls.</p>
 <h3 id="timeline-and-run-events">Timeline and run events<a class="headerlink" href="#timeline-and-run-events" title="Permanent link">&para;</a></h3>
 <p>Every run has a <strong>timeline</strong>: what happened, in order and with times. It lists status changes, each tool call with its target, status, and duration, <a href="../tools/#approval">approvals</a>, and the run IDs of calls to peer agents. Payloads never appear in it. An asynchronous run keeps its timeline in the run store; a synchronous run's timeline is its trace.</p>
-<p>To follow a long run as it happens (v0.3), stream its timeline:</p>
+<p>To follow a long run as it happens, stream its timeline:</p>
 <div class="language-http highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="err">GET /v1/runs/{id}/events</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="err">Accept: text/event-stream</span>
 </span></code></pre></div>
-<p>Each new entry arrives as an event, and the last event carries the status and output. After a dropped connection, <code>Last-Event-ID</code> continues where the stream stopped, from any replica. A progress view in a UI or a waiting Flow step needs no polling.</p>
+<p>Each entry arrives as a <code>timeline</code> event whose <code>id</code> is its position, and a final <code>result</code> event carries the status and the output or error. After a dropped connection, <code>Last-Event-ID</code> continues where the stream stopped, from any replica. A progress view in a UI or a waiting Flow step needs no polling.</p>
 <h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
 <p>Many agents are talked to, not just called. With a <strong>session</strong>, each turn sees the earlier turns. The CrewKube gate keeps the conversation in a session store, so the runner stays stateless and any replica can answer any turn.</p>
 <figure id="figure-3-5">

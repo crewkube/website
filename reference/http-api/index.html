@@ -2328,6 +2328,10 @@
 <td>An asynchronous run: its status, and the output or error once it ended.</td>
 </tr>
 <tr>
+<td><code>GET /v1/runs/{id}/events</code></td>
+<td>The run's timeline as <code>text/event-stream</code>: one <code>timeline</code> event per entry (its <code>id</code> is the entry's position), then a <code>result</code> event with the status and output or error. <code>Last-Event-ID</code> continues after that entry.</td>
+</tr>
+<tr>
 <td><code>POST /v1/runs/{id}:cancel</code></td>
 <td>Cancels an asynchronous run.</td>
 </tr>
