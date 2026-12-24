@@ -2536,6 +2536,11 @@
 <td>bool</td>
 <td>Refuses calls without <code>Crewkube-User</code> with <code>400 UserContextRequired</code>.</td>
 </tr>
+<tr>
+<td><code>requireVerifiedUser</code></td>
+<td>bool</td>
+<td>Refuses calls without a <code>Crewkube-User-Token</code> that the gate verified against an issuer in the chart's <code>userIssuers</code>, with <code>400 UserContextRequired</code> (<a href="../../concepts/security/">Verified users</a>). Implies <code>requireUserContext</code>.</td>
+</tr>
 </tbody>
 </table>
 <p>A decision interface answers <code>{"decision": &lt;option&gt;, "unsure": false}</code>, plus <code>"reason"</code> when <code>decision.reason</code> is set and <code>"confidence"</code> when the model reports token probabilities. Confidence is the joint probability of the tokens that spell the chosen option. Below <code>minConfidence</code>, the answer is <code>whenUnsure</code> with <code>"unsure": true</code>. Its generated schema appears in OpenAPI.</p>

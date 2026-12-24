@@ -2380,6 +2380,11 @@
 <td>The end user the call acts for, percent-encoded. Accepted only from callers with <code>assertsUser</code>, passed unchanged to every tool call, never to the model.</td>
 </tr>
 <tr>
+<td><code>Crewkube-User-Token</code></td>
+<td>request</td>
+<td>The end user's OIDC token. The gate verifies it against the chart's <code>userIssuers</code> and takes the user from it (no <code>assertsUser</code> needed); <code>Crewkube-User</code> and <code>-Issuer</code>, if sent, must match it. Passed on only to peer agents. An invalid token is <code>401 Unauthenticated</code>.</td>
+</tr>
+<tr>
 <td><code>Crewkube-Budget</code></td>
 <td>request</td>
 <td>The remaining budget of the caller's call tree, such as <code>duration=40s, depth=2, toolCalls=10, modelCalls=5, tokens=20000, agentInvocations=3</code>. It lowers the agent's limits for this call. Gates send it on peer calls.</td>
@@ -2436,12 +2441,12 @@
 <tr>
 <td>400</td>
 <td><code>UserContextRequired</code></td>
-<td>The interface requires <code>Crewkube-User</code>.</td>
+<td>The interface requires <code>Crewkube-User</code>, or with <code>requireVerifiedUser</code> a verified <code>Crewkube-User-Token</code>.</td>
 </tr>
 <tr>
 <td>401</td>
 <td><code>Unauthenticated</code></td>
-<td>No token, or a token that is invalid, expired, or for another audience.</td>
+<td>No token, or a token that is invalid, expired, or for another audience; also an invalid <code>Crewkube-User-Token</code>.</td>
 </tr>
 <tr>
 <td>403</td>
