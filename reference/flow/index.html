@@ -1919,6 +1919,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#argo-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Argo Workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#permissions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2416,6 +2427,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#argo-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Argo Workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#permissions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2607,7 +2629,7 @@
 <tbody>
 <tr>
 <td><code>engine</code></td>
-<td><code>crewkube</code> (default), the built-in engine. <code>argo</code> hands the Flow to Argo Workflows; until the Argo adapter is released, such a Flow is not ready (<code>UnsupportedEngine</code>).</td>
+<td><code>crewkube</code> (default), the built-in engine, or <code>argo</code>: each run becomes an <a href="#argo-workflows">Argo Workflow</a>. Without Argo installed, an <code>argo</code> Flow is not ready (<code>EngineNotInstalled</code>).</td>
 </tr>
 <tr>
 <td><code>allowedCallers</code></td>
@@ -2756,6 +2778,9 @@
 <p>The flow engine is a separate Deployment, <code>crewkube-flow-engine</code>, installed by the Helm chart (<code>flowEngine.enabled</code>, default true). One replica runs at a time (leader election); every replica serves the HTTP endpoint. Agents are called asynchronously with a stable idempotency key per call, so a restarted engine continues each run where it stopped and never repeats a finished call. Service steps are called synchronously.</p>
 <p>Limits: 20 steps per Flow, 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, 256 KiB of call results per run, 100 active runs per namespace over HTTP, retention 7 days. The engine has no open loops, sub-flows, or compensation steps; use another engine for more.</p>
 <p>The engine mints tokens only for Flow ServiceAccounts: in each namespace with Flows, the operator keeps a Role that allows creating tokens for exactly those ServiceAccounts, and binds the engine to read and write its output Secrets there. A Flow edited while a run is going changes the rest of that run.</p>
+<h2 id="argo-workflows">Argo Workflows<a class="headerlink" href="#argo-workflows" title="Permanent link">&para;</a></h2>
+<p>With <code>engine: argo</code>, the flow engine creates one Argo <code>Workflow</code> per run, named as the run and owned by it, so it goes with the run. Each step is a DAG task that depends as the step does. A call or route step runs the CrewKube gate image in step mode as the Flow's ServiceAccount: it evaluates <code>when</code>, the inputs, <code>route</code>, <code>forEach</code>, and <code>evaluate</code> exactly as the built-in engine does, with the same CEL and the same idempotency keys, and passes its outcome to later steps as an Argo output parameter. The Flow's tokens for its targets are projected into the step Pod. An approval step is a <code>suspend</code> node: the flow engine decides it from the run's <code>spec.approvals</code>, as on the built-in engine, and resumes it. The FlowRun mirrors every node, and the run's output goes to the same Secret, so <code>kubectl crewkube flow</code>, the HTTP endpoint, and approvals work the same on both engines.</p>
+<p>Argo adds its UI, its history, and its Pod scheduling: each step runs in its own Pod, so long steps hold no engine worker. It needs Argo Workflows installed in the cluster (any namespace); CrewKube needs no Argo client and no Argo server. The operator lets the Argo executor in each step Pod report results (ClusterRole <code>crewkube-flow-argo-executor</code>, bound to the Flow's ServiceAccount), and lets the flow engine create Workflows only in namespaces with Argo Flows (<code>crewkube-flow-engine-argo</code>). The run's <code>calls</code> count stays 0 on Argo: each step container bounds its own calls.</p>
 <h2 id="permissions">Permissions<a class="headerlink" href="#permissions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -2477,7 +2477,7 @@
 </figure>
 <div class="admonition info">
 <p class="admonition-title">Status</p>
-<p>v0.3 implements Flows on the built-in engine; the <code>argo</code> engine follows with the Argo adapter. Fields and limits are on the <a href="../../reference/flow/">Flow reference page</a>.</p>
+<p>v0.3 implements Flows on the built-in engine and on Argo Workflows. Fields and limits are on the <a href="../../reference/flow/">Flow reference page</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">You may not need a flow</p>
@@ -2700,8 +2700,8 @@
 <td>The built-in engine for small flows: no database. State lives in the <code>FlowRun</code>; step outputs are kept in a Secret for 7 days.</td>
 </tr>
 <tr>
-<td><code>argo</code> (follows in v0.3)</td>
-<td><a href="https://argoproj.github.io/workflows/">Argo Workflows</a>. CrewKube translates the flow and mirrors the status back. Use it for large outputs, long history, and Argo's UI.</td>
+<td><code>argo</code></td>
+<td><a href="https://argoproj.github.io/workflows/">Argo Workflows</a>. Each run becomes a Workflow, each step a Pod that evaluates the same expressions; CrewKube mirrors the status back and decides approvals. Use it for long history, Argo's UI, and steps that should run in their own Pods.</td>
 </tr>
 </tbody>
 </table>
