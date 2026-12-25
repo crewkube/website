@@ -388,6 +388,8 @@
       
         
       
+        
+      
     
     
     
@@ -1467,6 +1469,8 @@
       
         
       
+        
+      
     
     
     
@@ -1845,6 +1849,33 @@
     
   
   AgentEvaluation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flow and FlowRun
 
     
   </span>
@@ -2379,6 +2410,8 @@
       
         
       
+        
+      
     
     
     
@@ -2772,6 +2805,10 @@
 <tr>
 <td><code>trigger</code></td>
 <td>An <a href="../agenttrigger/">AgentTrigger</a> of the agent's namespace; it calls with its ServiceAccount <code>trigger-&lt;name&gt;</code> and sends no user context.</td>
+</tr>
+<tr>
+<td><code>flow</code></td>
+<td>A <a href="../flow/">Flow</a> of the agent's namespace; its steps call with its ServiceAccount <code>flow-&lt;name&gt;</code>. With <code>assertsUser</code>, the run's user context reaches the agent.</td>
 </tr>
 <tr>
 <td><code>agentSelector</code></td>

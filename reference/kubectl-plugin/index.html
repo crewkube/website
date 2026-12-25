@@ -388,6 +388,8 @@
       
         
       
+        
+      
     
     
     
@@ -1467,6 +1469,8 @@
       
         
       
+        
+      
     
     
     
@@ -1754,6 +1758,33 @@
     
   
   AgentEvaluation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flow and FlowRun
 
     
   </span>
@@ -2241,6 +2272,8 @@
       
         
       
+        
+      
     
     
     
@@ -2273,10 +2306,13 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl crewkube call &lt;agent&gt; &lt;interface&gt;/&lt;version&gt; --caller &lt;serviceaccount&gt; [-f &lt;file&gt;|-] [-n &lt;namespace&gt;]
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl crewkube catalog [--application &lt;name&gt;] [-n &lt;namespace&gt;]
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>kubectl crewkube eval run &lt;evaluation&gt; [--wait] [--timeout &lt;duration&gt;] [-n &lt;namespace&gt;]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>kubectl crewkube flow run &lt;flow&gt; [--input &lt;json&gt;] [--wait] [--timeout &lt;duration&gt;] [-n &lt;namespace&gt;]
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>kubectl crewkube flow approve &lt;run&gt; &lt;step&gt; [--reject] [--reason &lt;text&gt;] [-n &lt;namespace&gt;]
 </span></code></pre></div>
 <p><code>call</code> creates a 10-minute token for the caller ServiceAccount, port-forwards to a ready Pod of the agent, sends the input from the file or standard input, and prints the output. An error status is printed with its problem details. You need permission to create tokens for the ServiceAccount and to port-forward to Pods.</p>
 <p><code>catalog</code> prints one OpenAPI 3.1 document with the interfaces of every Agent in the namespace, or of one <a href="../application/">Application</a>'s Agents. Paths, operation IDs, and schemas are prefixed with the agent's name. It reads the ConfigMap <code>crewkube-catalog</code>, which the operator keeps current; you need permission to read it.</p>
 <p><code>eval run</code> starts a new run of an <a href="../agentevaluation/">AgentEvaluation</a> by setting its annotation <code>crewkube.com/run-requested</code>; you need permission to patch it. With <code>--wait</code> it waits for the run's result (default timeout 35 minutes), prints the phase and the failed cases, and exits <code>0</code> when it passed, <code>1</code> when it failed, and <code>2</code> when it could not run.</p>
+<p><code>flow run</code> creates a <a href="../flow/">FlowRun</a> of the Flow with the input (default <code>{}</code>) and your Kubernetes user as its user context, and prints its name. With <code>--wait</code> it waits until the run ends (default timeout 2 minutes; a run waiting for approval needs a longer one), prints each step's phase, and exits <code>0</code> when it succeeded, <code>1</code> when it failed, and <code>2</code> when it could not run. <code>flow approve</code> approves a waiting approval step, or rejects it with <code>--reject</code>; you must be one of the step's approvers. Both need the role <code>crewkube-flowrun</code> in the namespace.</p>
 
 
 

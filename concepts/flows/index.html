@@ -388,6 +388,8 @@
       
         
       
+        
+      
     
     
     
@@ -1583,6 +1585,8 @@
       
         
       
+        
+      
     
     
     
@@ -1867,6 +1871,33 @@
     
   
   AgentEvaluation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flow and FlowRun
 
     
   </span>
@@ -2445,8 +2476,8 @@
 <figcaption>Figure 6.1 · A flow sets the order: parallel steps, a dependency, an approval</figcaption>
 </figure>
 <div class="admonition info">
-<p class="admonition-title">Planned for v0.3</p>
-<p>Flows are part of the design and not yet implemented.</p>
+<p class="admonition-title">Status</p>
+<p>v0.3 implements Flows on the built-in engine; the <code>argo</code> engine follows with the Argo adapter. Fields and limits are on the <a href="../../reference/flow/">Flow reference page</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">You may not need a flow</p>
@@ -2650,12 +2681,11 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nt">metadata</span><span class="p">:</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">generateName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report-</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">flowRef</span><span class="p">:</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">input</span><span class="p">:</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">incidentId</span><span class="p">:</span><span class="w"> </span><span class="s">"INC-4711"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nt">flow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">incident-report</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">input</span><span class="p">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">incidentId</span><span class="p">:</span><span class="w"> </span><span class="s">"INC-4711"</span>
 </span></code></pre></div>
-<p>Or call the flow over HTTP like an agent. It answers <code>202 Accepted</code> with the run's name, and you can poll its status. A run can wait for approval for days without holding a connection open.</p>
+<p>Or start it with <code>kubectl crewkube flow run incident-report --input '{"incidentId":"INC-4711"}'</code>, or call the flow over HTTP like an agent, at its <code>status.url</code>. It answers <code>202 Accepted</code> with the run's name, and you can poll its status. A run can wait for approval for days without holding a connection open: an approver decides with <code>kubectl crewkube flow approve &lt;run&gt; &lt;step&gt;</code>.</p>
 <h2 id="choose-an-engine">Choose an engine<a class="headerlink" href="#choose-an-engine" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2670,7 +2700,7 @@
 <td>The built-in engine for small flows: no database. State lives in the <code>FlowRun</code>; step outputs are kept in a Secret for 7 days.</td>
 </tr>
 <tr>
-<td><code>argo</code> (v0.3)</td>
+<td><code>argo</code> (follows in v0.3)</td>
 <td><a href="https://argoproj.github.io/workflows/">Argo Workflows</a>. CrewKube translates the flow and mirrors the status back. Use it for large outputs, long history, and Argo's UI.</td>
 </tr>
 </tbody>
@@ -2700,7 +2730,7 @@
 <ul>
 <li>Each flow has its own identity. An agent allows a flow by name, with an <code>allowedCallers</code> entry <code>flow: incident-report</code>.</li>
 <li>Callers of a flow are checked against its <code>allowedCallers</code>, and the user context is passed to every step.</li>
-<li>Who may approve is controlled with Kubernetes RBAC.</li>
+<li>Approvers are Kubernetes users and groups. An approval is written into the run, and the admission webhook accepts it only from one of the step's approvers, in their own name.</li>
 </ul>
 
 
