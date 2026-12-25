@@ -2458,11 +2458,35 @@
 <td>Guardrail matches by point, check, and action.</td>
 </tr>
 <tr>
+<td><code>crewkube_gate_session_turns_total</code></td>
+<td>Session turns appended, by interface, version, and <code>turn</code>: <code>first</code> starts a session, <code>later</code> continues one.</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_policy_applied</code>, <code>crewkube_gate_policy_reload_errors_total</code></td>
+<td>The digest of the AgentPolicy settings the replica applies, and policy files it refused as invalid.</td>
+</tr>
+<tr>
 <td><code>crewkube_model_gateway_requests_total</code>, <code>crewkube_model_gateway_request_duration_seconds</code></td>
 <td>Requests through the model gateway.</td>
 </tr>
 </tbody>
 </table>
+<p>The operator serves its own metrics on port 8443 at <code>/metrics</code> over HTTPS; each scrape must be authorized, so bind the ClusterRole <code>crewkube-metrics-reader</code> to Prometheus' ServiceAccount. The chart value <code>operator.metrics.serviceMonitor.enabled</code> adds a ServiceMonitor for them.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crewkube_evaluation_passed</code>, <code>crewkube_evaluation_pass_rate</code></td>
+<td>The last finished run of each <a href="../agentevaluation/">AgentEvaluation</a>, by <code>namespace</code>, <code>evaluation</code>, and the evaluated <code>agent</code>: <code>1</code> if it met its thresholds, and the share of cases that passed. Only the leader replica reports them.</td>
+</tr>
+</tbody>
+</table>
+<p>The dashboard shows calls, latency, concurrency, queued runs, models, decisions, guardrails, sessions, policies, and evaluations, filtered by namespace and agent.</p>
 <h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
 <p>With OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector. Model calls record the requested and the served model.</p>
 <h2 id="audit-log">Audit log<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>

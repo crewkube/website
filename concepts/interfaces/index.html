@@ -2774,7 +2774,7 @@
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="nt">audience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/support</span>
 </span></code></pre></div>
 <p>The agent then lists <code>serviceAccount: &lt;status.auth.serviceAccountName&gt;</code> in <code>allowedCallers</code>. For a schedule alone, an <code>AgentTrigger</code> needs no event system.</p>
-<p><strong>Argo Events and other senders</strong> must send a ServiceAccount token with the audience <code>crewkube.com/&lt;namespace&gt;</code>. A recipe for Argo Events sensors follows.</p>
+<p><strong>Argo Events, Alertmanager, and other senders</strong> must send a ServiceAccount token of the agent's namespace with the audience <code>crewkube.com/&lt;namespace&gt;</code>. A sender that cannot mount a projected token, such as an Argo Events HTTP trigger (it reads headers from Secrets) or Alertmanager in another namespace, posts through a small relay in the agent's namespace that adds its own token and forwards the body as a CloudEvent. The <a href="../../blueprints/log-monitoring/">log monitoring</a> blueprint has one, a shell script of a dozen lines; restrict who may post to it with a NetworkPolicy, since whoever reaches it starts runs.</p>
 </div>
 <div class="tabbed-block">
 <p>An <code>AgentTrigger</code> calls an interface on a schedule, as its own caller:</p>
