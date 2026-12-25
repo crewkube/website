@@ -2052,6 +2052,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v02-to-v03" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.2 to v0.3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v01-to-v02" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2250,6 +2261,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v02-to-v03" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.2 to v0.3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v01-to-v02" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2379,6 +2401,25 @@
 <li><strong>v1alpha1</strong>: no compatibility guarantee; fields may change between releases.</li>
 <li><strong>v1beta1</strong>: follows the <a href="https://kubernetes.io/docs/reference/using-api/deprecation-policy/">Kubernetes API deprecation policy</a>, with conversion between versions.</li>
 </ul>
+<h2 id="upgrading-from-v02-to-v03">Upgrading from v0.2 to v0.3<a class="headerlink" href="#upgrading-from-v02-to-v03" title="Permanent link">&para;</a></h2>
+<p>v0.3 only adds fields and kinds (<code>StateStore</code>, <code>InterfaceContract</code>, <code>AgentTrigger</code>, <code>AgentPolicy</code>, <code>AgentEvaluation</code>, <code>Flow</code>, <code>FlowRun</code>); every v0.2 resource stays valid.</p>
+<ol>
+<li>
+<p><strong>CRDs first, then the chart</strong>, as from v0.1 to v0.2 below, with version <code>0.3.0</code>. <a href="../../getting-started/upgrade/">Upgrade</a> walks through every step.</p>
+</li>
+<li>
+<p><strong>Every agent rolls out once.</strong> The runtime contract moved to <code>0.3</code>. The gate also runs <code>0.2</code> runners, so a custom <code>spec.runner.image</code> keeps working; sessions need its <code>history</code> capability, which is new in <code>0.3</code>.</p>
+</li>
+<li>
+<p><strong>Egress is narrower.</strong> An agent's NetworkPolicy admits only DNS, the API server, and the Pods behind its declared destinations (model or model gateway, tools, OCI skill registries, OTLP collector). Declare anything else it calls as a tool.</p>
+</li>
+<li>
+<p><strong>Flow engine.</strong> The chart installs the Deployment <code>crewkube-flow-engine</code>; <code>flowEngine.enabled=false</code> leaves it out.</p>
+</li>
+<li>
+<p><strong>RBAC.</strong> <code>crewkube-author</code> covers the new kinds; the new ClusterRole <code>crewkube-flowrun</code> starts and approves Flow runs.</p>
+</li>
+</ol>
 <h2 id="upgrading-from-v01-to-v02">Upgrading from v0.1 to v0.2<a class="headerlink" href="#upgrading-from-v01-to-v02" title="Permanent link">&para;</a></h2>
 <p>v0.2 only adds fields and kinds; every v0.1 resource stays valid.</p>
 <ol>

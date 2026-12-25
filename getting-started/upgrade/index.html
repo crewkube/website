@@ -899,6 +899,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-in-v03-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changes in v0.3 to check
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-in-v02-to-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2371,6 +2382,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changes-in-v03-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changes in v0.3 to check
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#changes-in-v02-to-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2488,39 +2510,39 @@
 
 <h1 id="upgrade">Upgrade<a class="headerlink" href="#upgrade" title="Permanent link">&para;</a></h1>
 <p>Upgrade in this order: first the CRDs, then the operator, then the plugin. Agents keep serving the whole time; each one rolls out once onto the new gate and runner images.</p>
-<p>Enter the version to upgrade to; every command on this page follows it, so you can copy them as they are. Read the <a href="../../reference/versioning/#upgrading-from-v01-to-v02">upgrade notes</a> of every version you skip.</p>
+<p>Enter the version to upgrade to; every command on this page follows it, so you can copy them as they are. Read the <a href="../../reference/versioning/#upgrading-from-v02-to-v03">upgrade notes</a> of every version you skip.</p>
 <div class="ck-version">
 <label for="ck-version">Upgrade to version</label>
-<input id="ck-version" type="text" value="0.2.0" data-default="0.2.0" spellcheck="false" autocomplete="off">
+<input id="ck-version" type="text" value="0.3.0" data-default="0.3.0" spellcheck="false" autocomplete="off">
 </div>
 
 <h2 id="1-check-where-you-are">1. Check where you are<a class="headerlink" href="#1-check-where-you-are" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>list<span class="w"> </span>--namespace<span class="w"> </span>crewkube-system
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># NAME      NAMESPACE        REVISION  STATUS    CHART           APP VERSION</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># crewkube  crewkube-system  1         deployed  crewkube-0.1.0  0.1.0</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># crewkube  crewkube-system  1         deployed  crewkube-0.2.0  0.2.0</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents<span class="w"> </span>--all-namespaces
 </span></code></pre></div>
 <p>Every Agent should be <code>Ready</code> before you start, so that a problem after the upgrade is clearly the upgrade's.</p>
 <h2 id="2-apply-the-new-crds">2. Apply the new CRDs<a class="headerlink" href="#2-apply-the-new-crds" title="Permanent link">&para;</a></h2>
 <p>Helm installs a chart's CRDs only on the first install and never updates them on <code>helm upgrade</code>. Apply them yourself, before the operator that needs them:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span>--untar<span class="w"> </span>--untardir<span class="w"> </span>/tmp/crewkube-0.2.0
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>--force-conflicts<span class="w"> </span>-f<span class="w"> </span>/tmp/crewkube-0.2.0/crewkube/crds/
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.3.0<span class="w"> </span>--untar<span class="w"> </span>--untardir<span class="w"> </span>/tmp/crewkube-0.3.0
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>--force-conflicts<span class="w"> </span>-f<span class="w"> </span>/tmp/crewkube-0.3.0/crewkube/crds/
 </span></code></pre></div>
-<p>CRDs of <code>v1alpha1</code> only gain fields and kinds within a version line, so your existing resources stay valid. v0.2 adds the kinds <code>ToolProvider</code>, <code>Application</code>, and <code>AgentRun</code>.</p>
+<p>CRDs of <code>v1alpha1</code> only gain fields and kinds within a version line, so your existing resources stay valid. v0.3 adds the kinds <code>StateStore</code>, <code>InterfaceContract</code>, <code>AgentTrigger</code>, <code>AgentPolicy</code>, <code>AgentEvaluation</code>, <code>Flow</code>, and <code>FlowRun</code>; v0.2 added <code>ToolProvider</code>, <code>Application</code>, and <code>AgentRun</code>.</p>
 <h2 id="3-upgrade-the-operator">3. Upgrade the operator<a class="headerlink" href="#3-upgrade-the-operator" title="Permanent link">&para;</a></h2>
 <p><code>--reset-then-reuse-values</code> keeps the values you set at install and takes the defaults of the new chart for everything else. Plain <code>--reuse-values</code> fails, because it leaves out the new chart's defaults.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.2.0<span class="w"> </span><span class="se">\</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.3.0<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--reset-then-reuse-values<span class="w"> </span>--wait
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>crewkube-system<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/crewkube-controller-manager
 </span></code></pre></div>
 <p>The new operator then rolls out every agent, one Pod at a time, onto the gate and runner images of its version: gate and runner must speak the same runtime contract. Calls in flight finish during each Pod's drain. Watch it:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents<span class="w"> </span>--all-namespaces<span class="w"> </span>--watch
 </span></code></pre></div>
-<p>An agent with a custom <code>spec.runner.image</code> needs a runner image for the new contract version; until it has one, its new Pods do not become ready and the old ones keep serving.</p>
+<p>A gate also runs runners of the previous minor contract version, so an agent with a custom <code>spec.runner.image</code> keeps working across one upgrade; move it to the new contract version before the next one. A runner older than that does not become ready on the new Pods, and the old ones keep serving.</p>
 <h2 id="4-upgrade-the-plugin">4. Upgrade the plugin<a class="headerlink" href="#4-upgrade-the-plugin" title="Permanent link">&para;</a></h2>
 <p>Download the new archive, as in <a href="../install/#2-install-the-kubectl-plugin">Install</a>:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.2.0/kubectl-crewkube_0.2.0_linux_amd64.tar.gz
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.2.0_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.3.0/kubectl-crewkube_0.3.0_linux_amd64.tar.gz
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.3.0_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>kubectl-crewkube<span class="w"> </span>/usr/local/bin/
 </span></code></pre></div>
 <p>If you installed the <a href="../../reference/assistants/">coding assistant files</a>, download them again too.</p>
@@ -2529,6 +2551,14 @@
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agent<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.images}'</span>
 </span></code></pre></div>
 <p>Every Agent is <code>Ready</code> again, and <code>status.images</code> names the new image digests. From v0.2, <code>kubectl get agents</code> also shows each agent's revision. Call one agent as in <a href="../first-agent/">First agent</a> to be sure.</p>
+<h2 id="changes-in-v03-to-check">Changes in v0.3 to check<a class="headerlink" href="#changes-in-v03-to-check" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Egress.</strong> Each agent's NetworkPolicy now admits only DNS, the API server, and the Pods behind the destinations it declares: its model or model gateway, tools, OCI skill registries, and the OTLP collector. An agent that reached anything else before, such as a Service without a selector, no longer can; declare it as a tool.</li>
+<li><strong>Flow engine.</strong> The chart installs the Deployment <code>crewkube-flow-engine</code> (10m CPU, 64Mi memory). Set <code>flowEngine.enabled=false</code> if you run no Flows.</li>
+<li><strong>RBAC.</strong> <code>crewkube-author</code> now also writes the new kinds. <code>AgentPolicy</code> and <code>StateStore</code> are usually a namespace admin's; give authors a narrower Role if they should not change them. The new ClusterRole <code>crewkube-flowrun</code> starts and approves Flow runs; bind it to the people and services that do.</li>
+<li><strong>Custom runners.</strong> The runtime contract moved to <code>0.3</code>. Runners of <code>0.2</code> keep running; sessions need a <code>0.3</code> runner with the <code>history</code> capability, and streamed text needs <code>streaming</code> (see <a href="../../reference/custom-runners/">Custom runners</a>).</li>
+<li><strong>Optional integrations.</strong> Sessions need a <a href="../../reference/statestore/">StateStore</a> (Redis), <code>workload.mode: OnDemand</code> needs KEDA with its HTTP add-on, and <code>engine: argo</code> needs Argo Workflows. Nothing changes for agents that use none of them.</li>
+</ul>
 <h2 id="changes-in-v02-to-check">Changes in v0.2 to check<a class="headerlink" href="#changes-in-v02-to-check" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Replicas.</strong> An Agent without <code>workload.replicas</code> now leaves the replica count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. If you scaled it by hand and relied on the operator resetting it to one, set <code>workload.replicas</code>.</li>
