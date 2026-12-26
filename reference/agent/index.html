@@ -392,6 +392,8 @@
       
         
       
+        
+      
     
     
     
@@ -1475,6 +1477,8 @@
       
         
       
+        
+      
     
     
     
@@ -1853,6 +1857,33 @@
     
   
   AgentProfile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentmemory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentMemory
 
     
   </span>
@@ -2445,6 +2476,8 @@
       
         
       
+        
+      
     
     
     
@@ -2550,6 +2583,11 @@
 <td><code>spec.toolSearch.pinned[]</code></td>
 <td>strings</td>
 <td>Declared tools the model always sees, at most 16.</td>
+</tr>
+<tr>
+<td><code>spec.memory[]</code></td>
+<td>list</td>
+<td>The <a href="../agentmemory/">AgentMemories</a> of the namespace the agent uses, at most 8: <code>name</code> and <code>mode</code>, <code>read</code> (default) or <code>readWrite</code>. The gate serves each as tools; the effective mode is the lower of this one and the memory's <code>access</code>. A memory that is missing or grants no access holds the Agent back (<code>MemoryAccessDenied</code>). From v0.4.</td>
 </tr>
 <tr>
 <td><code>spec.applicationRef.name</code></td>

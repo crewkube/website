@@ -392,6 +392,8 @@
       
         
       
+        
+      
     
     
     
@@ -1475,6 +1477,8 @@
       
         
       
+        
+      
     
     
     
@@ -1853,6 +1857,33 @@
     
   
   AgentProfile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentmemory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentMemory
 
     
   </span>
@@ -2445,6 +2476,8 @@
       
         
       
+        
+      
     
     
     
@@ -2564,6 +2597,16 @@
 <td><code>approvals.tools[]</code>, <code>.agents[]</code>, <code>.services[]</code>, <code>.toolProviders[]</code></td>
 <td>names, at least one list</td>
 <td>Tools that must declare <a href="../agent/#tool"><code>approval</code></a>: by tool name, or by the peer Agent, Service, or ToolProvider they call. A matching tool without one is a violation.</td>
+</tr>
+<tr>
+<td><code>memory.enforcement</code></td>
+<td><code>Hard</code> or <code>Soft</code>, required</td>
+<td></td>
+</tr>
+<tr>
+<td><code>memory.maxRetention</code></td>
+<td>duration, required</td>
+<td>The longest <code>retention.ttl</code> of an <a href="../agentmemory/">AgentMemory</a> a covered Agent may use (default ttl 90 days counts). The gate also keeps no record longer, whatever the memory says.</td>
 </tr>
 <tr>
 <td><code>guardrails</code></td>

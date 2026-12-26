@@ -392,6 +392,8 @@
       
         
       
+        
+      
     
     
     
@@ -1475,6 +1477,8 @@
       
         
       
+        
+      
     
     
     
@@ -1781,6 +1785,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../agentmemory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentMemory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agentevaluation/" class="md-nav__link">
         
   
@@ -2039,6 +2070,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Sessions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory
       </span>
     </span>
   </a>
@@ -2369,6 +2411,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2425,6 +2478,8 @@
       
         
           
+        
+      
         
       
         
@@ -2554,6 +2609,14 @@
 <td>Deletes a session of the caller (and user).</td>
 </tr>
 <tr>
+<td><code>GET /v1/memory/{name}</code></td>
+<td>The caller's (or user's) records of an <a href="../agentmemory/">AgentMemory</a> the agent uses: <code>{"records": [...]}</code> with text, kind, times, and provenance, newest first, at most 1,000. See <a href="#memory">Memory</a>.</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/memory/{name}</code></td>
+<td>Deletes all of them: <code>{"deleted": &lt;count&gt;}</code>.</td>
+</tr>
+<tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
 <td>Probes.</td>
 </tr>
@@ -2637,6 +2700,8 @@
 <p>With <code>Accept: text/event-stream</code>, a synchronous call answers <code>200</code> with <code>text/event-stream</code>: <code>delta</code> events <code>{"text"}</code> for display, then one <code>output</code> event with the validated output, or one <code>error</code> event with a problem (<a href="../../concepts/interfaces/#streaming">Streaming</a>). A failure before the first event is a plain problem response. The <code>Crewkube-Run-Id</code> and <code>Crewkube-Session-Id</code> headers come with the stream; <code>Crewkube-Budget-Used</code> and <code>ETag</code> do not: the <code>output</code> event's <code>id</code> is the session's turn count. <code>Prefer: respond-async</code> with a stream is refused with <code>InvalidInput</code>.</p>
 <h2 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h2>
 <p>An interface with a <code>session</code> keeps a conversation (<a href="../../concepts/interfaces/#sessions">Sessions</a>). Every successful turn returns <code>Crewkube-Session-Id</code> and <code>ETag</code>; the next turn sends the ID, and <code>If-Match</code> with the ETag for safe retries. A session belongs to the user in the user context, or to the caller with <code>owner: caller</code> or without a user; for anyone else, and for another interface or version, it is <code>404 SessionNotFound</code>. Session turns are synchronous: <code>Prefer: respond-async</code> is refused with <code>InvalidInput</code>.</p>
+<h2 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h2>
+<p><code>/v1/memory/{name}</code> is scoped exactly like the memory's tools: a <code>user</code> memory answers the records of the user in the user context (<code>Crewkube-User</code> from a caller with <code>assertsUser</code>, or a verified <code>Crewkube-User-Token</code>), a <code>caller</code> memory those of the caller, for requests without a user. The caller must be allowed on one of the agent's interfaces. The other partition kind is <code>403 MemoryAccessDenied</code>.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>
@@ -2667,6 +2732,11 @@
 <td>403</td>
 <td><code>Forbidden</code></td>
 <td>The caller is not allowed on this interface, or sent a user context without <code>assertsUser</code>.</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>MemoryAccessDenied</code></td>
+<td>On <code>/v1/memory</code>: a <code>user</code> memory without a user context, or a <code>caller</code> memory with one.</td>
 </tr>
 <tr>
 <td>404</td>

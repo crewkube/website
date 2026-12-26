@@ -392,6 +392,8 @@
       
         
       
+        
+      
     
     
     
@@ -1608,6 +1610,8 @@
       
         
       
+        
+      
     
     
     
@@ -1892,6 +1896,33 @@
     
   
   AgentProfile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/agentmemory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentMemory
 
     
   </span>
@@ -2535,7 +2566,7 @@
 
 <h1 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
-<p class="admonition-title">Planned: long-term memory and knowledge in v0.4</p>
+<p class="admonition-title">Long-term memory from v0.4; knowledge is planned for v0.4</p>
 </div>
 <p>Agents remember on four layers: within one run, within one conversation, about one user across conversations, and what every user shares. The runner keeps none of them from one request to the next. The CrewKube gate loads the other three and decides whose memory a run may see, so the model can never reach another user's memory, even when a prompt injection asks it to.</p>
 <figure id="figure-12-1">
@@ -2642,9 +2673,9 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What we know about a customer across conversations.</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">partition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user</span><span class="w">              </span><span class="c1"># user or caller</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fulltext</span><span class="w">             </span><span class="c1"># fulltext or vector</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nt">search</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fulltext</span><span class="w">             </span><span class="c1"># the default; vector search follows</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nt">retention</span><span class="p">:</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">ttl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">180d</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">ttl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4320h</span><span class="w">                 </span><span class="c1"># 180 days</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nt">maxRecordsPerPartition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="nt">guardrails</span><span class="p">:</span><span class="w">                  </span><span class="c1"># checked on every save</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">check</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secrets</span>
@@ -2677,7 +2708,7 @@
 </tr>
 <tr>
 <td><code>search</code></td>
-<td><code>fulltext</code> needs no model. <code>vector</code> searches by meaning and needs an embedding model.</td>
+<td><code>fulltext</code> needs no model and works the same in every language: a record matches when it contains a word of the query. <code>vector</code>, which searches by meaning with an embedding model, follows.</td>
 </tr>
 <tr>
 <td><code>retention</code></td>
@@ -2685,7 +2716,7 @@
 </tr>
 <tr>
 <td><code>guardrails</code></td>
-<td>Checks on every saved record, in the same form as on an <a href="../interfaces/#guardrails">interface</a>.</td>
+<td>Checks on every saved record, in the same form as on an <a href="../interfaces/#guardrails">interface</a>; guard agents are not supported here.</td>
 </tr>
 <tr>
 <td><code>access</code></td>
@@ -2694,8 +2725,8 @@
 </tbody>
 </table>
 <h3 id="how-an-agent-uses-it">How an agent uses it<a class="headerlink" href="#how-an-agent-uses-it" title="Permanent link">&para;</a></h3>
-<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. For a user-partitioned memory, an agent working for alice reads and writes only alice's records. An injection may still influence what it saves or deletes in that partition.</p>
-<p>Each record keeps its text, its kind (<code>fact</code>, <code>preference</code>, or <code>episode</code>), when it was written and expires, and which agent, revision, and run wrote it. Users read and delete their own records at <code>/v1/memory/{name}</code>.</p>
+<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>; with <code>read</code> access only the first. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. For a user-partitioned memory, an agent working for alice reads and writes only alice's records. An injection may still influence what it saves or deletes in that partition.</p>
+<p>Each record keeps its text, its kind (<code>fact</code>, <code>preference</code>, or <code>episode</code>), when it was written and expires, and which agent, revision, and run wrote it. Users read and delete their own records at <code>/v1/memory/{name}</code> (<a href="../../reference/http-api/#memory">HTTP API</a>). All fields: <a href="../../reference/agentmemory/">AgentMemory reference</a>.</p>
 <h3 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection. Facts for everyone go into <a href="#knowledge">knowledge</a>, which people write and agents only read.</li>

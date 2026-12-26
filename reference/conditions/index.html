@@ -392,6 +392,8 @@
       
         
       
+        
+      
     
     
     
@@ -1475,6 +1477,8 @@
       
         
       
+        
+      
     
     
     
@@ -1762,6 +1766,33 @@
     
   
   AgentProfile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentmemory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentMemory
 
     
   </span>
@@ -2307,6 +2338,8 @@
       
         
       
+        
+      
     
     
     
@@ -2420,6 +2453,16 @@
 <td><code>RunStoreUnavailable</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>A StateStore in the namespace serves <code>runs</code>, and it is not ready. The Agent's async runs never move silently to another store; a running Agent keeps its last configuration.</td>
+</tr>
+<tr>
+<td><code>MemoryAccessDenied</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>An <a href="../agentmemory/">AgentMemory</a> the Agent names does not exist or grants it no access.</td>
+</tr>
+<tr>
+<td><code>MemoryStoreUnavailable</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>The Agent uses a memory, but no ready StateStore in the namespace serves <code>memory</code>.</td>
 </tr>
 <tr>
 <td><code>SessionStoreUnavailable</code></td>
