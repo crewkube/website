@@ -2483,6 +2483,10 @@
 <td>Model answers by requested and served model.</td>
 </tr>
 <tr>
+<td><code>crewkube_gate_cost_total</code></td>
+<td>Cost of the agent's own model answers in the cluster's currency: estimated from the model's pricing, or as a model gateway reports it. Peer agents count their own.</td>
+</tr>
+<tr>
 <td><code>crewkube_decisions_total</code></td>
 <td>Decisions by interface, version, option, and <code>unsure</code>.</td>
 </tr>
@@ -2527,7 +2531,7 @@
 <h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
 <p>With OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector. Model calls record the requested and the served model.</p>
 <h2 id="audit-log">Audit log<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>
-<p>One line per call from the gate (<code>"msg":"audit"</code>): agent, revision, interface, version, caller, run ID, status, error code, duration, model calls, tool calls, skills loaded, the digest of the tool definitions per ToolProvider (<code>toolDefinitions</code>), requested and served model, and guardrail decisions. Never the input, output, or user context; never sampled.</p>
+<p>One line per call from the gate (<code>"msg":"audit"</code>): agent, revision, interface, version, caller, run ID, status, error code, duration, model calls, tool calls, skills loaded, the digest of the tool definitions per ToolProvider (<code>toolDefinitions</code>), requested and served model, guardrail decisions, and the cost of the agent's own model answers with the chart's currency (<code>cost</code>, <code>currency</code>). Never the input, output, or user context; never sampled.</p>
 
 
 

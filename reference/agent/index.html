@@ -2582,6 +2582,11 @@
 <td>Most tool calls one call may make.</td>
 </tr>
 <tr>
+<td><code>spec.limits.budget.maxCost</code></td>
+<td>string</td>
+<td>Most one call may cost across its call tree, a decimal amount in the cluster's currency such as <code>"0.50"</code> (at most six places). The gate estimates each answer's cost from the model's <a href="../modelprovider/">pricing</a>, or takes the cost a model gateway reports; a model without a price costs nothing. From v0.4.</td>
+</tr>
+<tr>
 <td><code>spec.limits.budget.maxDelegationDepth</code></td>
 <td>int, 0–32</td>
 <td>How many levels of peer agent calls may follow below this agent; <code>0</code> allows none.</td>

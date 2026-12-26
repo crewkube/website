@@ -2766,6 +2766,10 @@
 <td><code>maxTokens</code></td>
 <td>All cases together used more model tokens.</td>
 </tr>
+<tr>
+<td><code>maxCost</code></td>
+<td>All cases together cost more, a decimal amount in the cluster's currency (from v0.4). Holds when no model has a price.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
@@ -2795,7 +2799,7 @@
 </tr>
 <tr>
 <td><code>status.metrics</code></td>
-<td><code>passRate</code>, <code>schemaCompliance</code>, <code>accuracy</code>, <code>p95Latency</code>, <code>tokens</code>. A share no case measures is left out.</td>
+<td><code>passRate</code>, <code>schemaCompliance</code>, <code>accuracy</code>, <code>p95Latency</code>, <code>tokens</code>, <code>cost</code> (when a model has a price). A share no case measures is left out.</td>
 </tr>
 <tr>
 <td><code>status.confusion</code></td>
