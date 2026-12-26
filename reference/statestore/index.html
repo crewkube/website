@@ -2555,6 +2555,11 @@
 <td>The purposes it holds: those of <code>spec.serves</code> that no older StateStore claims.</td>
 </tr>
 <tr>
+<td><code>status.vectorSearch</code></td>
+<td>bool</td>
+<td>PostgreSQL: the <a href="https://github.com/pgvector/pgvector">pgvector</a> extension (<code>vector</code>) is installed in the database, in a schema the role may use, so the store can hold <a href="../agentmemory/">vector memories</a>. The database owner installs it once: <code>CREATE EXTENSION vector;</code>.</td>
+</tr>
+<tr>
 <td><code>status.lastChecked</code></td>
 <td>time</td>
 <td>When the operator last checked the store.</td>

@@ -2511,7 +2511,22 @@
 <tr>
 <td><code>spec.search</code></td>
 <td>string</td>
-<td><code>fulltext</code> (default): PostgreSQL full-text search without stemming, so it works the same in every language. A record matches when it contains any word of the query or a word starting with it.</td>
+<td><code>fulltext</code> (default): PostgreSQL full-text search without stemming, so it works the same in every language. A record matches when it contains any word of the query or a word starting with it. <code>vector</code>: by meaning, nearest by cosine distance to the query's embedding; needs <code>embedding</code> and a store with pgvector.</td>
+</tr>
+<tr>
+<td><code>spec.embedding.provider</code></td>
+<td>string</td>
+<td>For <code>search: vector</code>, required then: a <a href="../modelprovider/">ModelProvider</a> of the namespace of type <code>openai</code> or <code>openai-compatible</code> (the OpenAI embeddings API) that admits every Agent using the memory. The gate calls it like the agent's own model: directly, or through the namespace's model gateway.</td>
+</tr>
+<tr>
+<td><code>spec.embedding.model</code></td>
+<td>string</td>
+<td>The embedding model's name at the provider, such as <code>text-embedding-3-small</code>.</td>
+</tr>
+<tr>
+<td><code>spec.embedding.dimensions</code></td>
+<td>int, 1–4096</td>
+<td>The length of the vectors, sent with every request. Stored vectors keep their length: to change model or dimensions, use a new memory.</td>
 </tr>
 <tr>
 <td><code>spec.retention.ttl</code></td>
@@ -2540,7 +2555,7 @@
 </tr>
 </tbody>
 </table>
-<p>An Agent names the memory in <a href="../agent/"><code>spec.memory</code></a>; its effective mode is the lower of its own and the memory's. It needs a ready <a href="../statestore/">StateStore</a> serving <code>memory</code> in the namespace.</p>
+<p>An Agent names the memory in <a href="../agent/"><code>spec.memory</code></a>; its effective mode is the lower of its own and the memory's. It needs a ready <a href="../statestore/">StateStore</a> serving <code>memory</code> in the namespace, and for a vector memory one with <code>status.vectorSearch</code> (else <code>StoreUnsuitable</code>).</p>
 <h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
 <p>For each memory <code>&lt;name&gt;</code> the agent uses, the gate offers these tools through the same tool route as every other tool, so every runner supports them. Each call counts as a tool call against the run's budget.</p>
 <table>
@@ -2569,9 +2584,10 @@
 </tr>
 </tbody>
 </table>
+<p>In a vector memory, every save and every search with a query first asks the embedding model for the text's vector; its tokens and cost count against the run's budget, with the embedding model's <a href="../modelprovider/">pricing</a>. A failing embedding model is a <code>ToolFailed</code> tool error. Without a query, a search lists the newest records and calls no model.</p>
 <p>No tool takes a user, owner, or namespace. An Agent with a tool whose name starts with a memory's name and an underscore is not rolled out (<code>InvalidTool</code>).</p>
 <h2 id="records">Records<a class="headerlink" href="#records" title="Permanent link">&para;</a></h2>
-<p>Each record keeps its text and kind, when it was saved and expires, and its provenance: the agent, its revision (the <code>status.configDigest</code> of the Agent), the run ID, and the session ID for a session turn. Records live in the table <code>memory_records</code> of the namespace's schema; a platform team can find and delete what one revision wrote there. Expired records are left out of every search and deleted within 10 minutes.</p>
+<p>Each record keeps its text and kind, in a vector memory its embedding, when it was saved and expires, and its provenance: the agent, its revision (the <code>status.configDigest</code> of the Agent), the run ID, and the session ID for a session turn. Records live in the table <code>memory_records</code> of the namespace's schema; a platform team can find and delete what one revision wrote there. Expired records are left out of every search and deleted within 10 minutes.</p>
 <p>The owner of the records reads and deletes them through any agent that uses the memory: <code>GET /v1/memory/{name}</code> lists them (newest first, at most 1,000) and <code>DELETE /v1/memory/{name}</code> deletes them all, scoped exactly like the tools (<a href="../http-api/#memory">HTTP API</a>).</p>
 
 

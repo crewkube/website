@@ -2465,6 +2465,16 @@
 <td>The Agent uses a memory, but no ready StateStore in the namespace serves <code>memory</code>.</td>
 </tr>
 <tr>
+<td><code>StoreUnsuitable</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>The Agent uses a vector memory, but the StateStore serving <code>memory</code> has no pgvector (<code>status.vectorSearch</code> is false).</td>
+</tr>
+<tr>
+<td><code>EmbeddingUnsupported</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A vector memory's embedding provider is not of type <code>openai</code> or <code>openai-compatible</code>. A missing or not admitting provider is <code>ModelProviderNotFound</code> or <code>ModelProviderAccessDenied</code>.</td>
+</tr>
+<tr>
 <td><code>SessionStoreUnavailable</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>An interface has a <code>session</code>, but no ready StateStore in the namespace serves <code>sessions</code>.</td>
