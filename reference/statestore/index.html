@@ -1723,6 +1723,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2289,6 +2300,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2412,7 +2434,7 @@
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span></code></pre></div>
-<p>One connection to a Redis or PostgreSQL server that holds the state of its namespace's agents: sessions on either; long-term memory and asynchronous runs on PostgreSQL follow in v0.4. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
+<p>One connection to a Redis or PostgreSQL server that holds the state of its namespace's agents: sessions on either, asynchronous runs on PostgreSQL; long-term memory on PostgreSQL follows in v0.4. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -2459,7 +2481,7 @@
 <tr>
 <td><code>spec.serves</code></td>
 <td>list, required</td>
-<td>The state the store holds: <code>sessions</code>.</td>
+<td>The state the store holds: <code>sessions</code>, <code>runs</code> (PostgreSQL only).</td>
 </tr>
 <tr>
 <td><code>status.serves</code></td>
@@ -2519,6 +2541,8 @@
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">crewkube_support</span><span class="p">;</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">crewkube_support</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">crewkube_support</span><span class="p">;</span>
 </span></code></pre></div>
+<h3 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h3>
+<p>A PostgreSQL store serving <code>runs</code> holds the namespace's new asynchronous runs instead of <a href="../agentrun/">AgentRun</a> objects: <code>kubectl get agentruns</code> no longer shows them, and the gate's HTTP API (<code>GET /v1/runs</code>, <code>kubectl crewkube runs</code>) is the way to read them. The gates claim queued runs with a conditional update, as with AgentRuns; each gate marks its Pod alive every 30 seconds, and a running run whose Pod was last seen 2 minutes ago is <code>Interrupted</code>. Runs are deleted 7 days after they were accepted. Runs of a deleted Agent stay until then. The operator counts queued runs for <a href="../../concepts/agent/#ondemand">OnDemand</a> agents with the store's credential. Runs already stored as AgentRuns are not moved.</p>
 <p>There is no in-memory store for development; one Redis or PostgreSQL Pod is enough. Whoever may change a StateStore decides where users' conversations are kept: grant that like access to Secrets. Sessions are not moved when the store changes.</p>
 
 

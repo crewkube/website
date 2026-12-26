@@ -2379,6 +2379,11 @@
 <td>A skill requires a tool the Agent does not declare.</td>
 </tr>
 <tr>
+<td><code>RunStoreUnavailable</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A StateStore in the namespace serves <code>runs</code>, and it is not ready. The Agent's async runs never move silently to another store; a running Agent keeps its last configuration.</td>
+</tr>
+<tr>
 <td><code>SessionStoreUnavailable</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>An interface has a <code>session</code>, but no ready StateStore in the namespace serves <code>sessions</code>.</td>

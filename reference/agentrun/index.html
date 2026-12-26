@@ -2306,7 +2306,7 @@
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AgentRun</span>
 </span></code></pre></div>
-<p>An asynchronous run, stored by the agent's gate when a caller sends <code>Prefer: respond-async</code> (see <a href="../http-api/#asynchronous-runs">HTTP API</a>). Only gates write AgentRuns; callers read them through the HTTP API, which checks that they started the run. Payloads are user data: grant <code>agentruns</code> only to those who may read every input and output of the namespace (the chart's <code>crewkube-author</code> role does not include them).</p>
+<p>An asynchronous run, stored by the agent's gate when a caller sends <code>Prefer: respond-async</code> (see <a href="../http-api/#asynchronous-runs">HTTP API</a>), unless a PostgreSQL <a href="../statestore/#runs">StateStore</a> serves the namespace's runs. Only gates write AgentRuns; callers read them through the HTTP API, which checks that they started the run. Payloads are user data: grant <code>agentruns</code> only to those who may read every input and output of the namespace (the chart's <code>crewkube-author</code> role does not include them).</p>
 <table>
 <thead>
 <tr>
