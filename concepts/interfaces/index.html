@@ -2795,7 +2795,7 @@
 </div>
 </div>
 </div>
-<p>If a Pod dies during a synchronous run, the caller can receive a connection error with an unknown outcome. An asynchronous run that had started is marked <code>Interrupted</code> and retains its recorded tool calls.</p>
+<p>If a Pod dies during a synchronous run, the caller can receive a connection error with an unknown outcome. An asynchronous run that had started is marked <code>Interrupted</code> and retains its recorded tool calls; with a PostgreSQL run store and a runner that saves checkpoints, its caller can resume it from the last one.</p>
 <h3 id="timeline-and-run-events">Timeline and run events<a class="headerlink" href="#timeline-and-run-events" title="Permanent link">&para;</a></h3>
 <p>Every run has a <strong>timeline</strong>: what happened, in order and with times. It lists status changes, each tool call with its target, status, and duration, <a href="../tools/#approval">approvals</a>, and the run IDs of calls to peer agents. Payloads never appear in it. An asynchronous run keeps its timeline in the run store; a synchronous run's timeline is its trace.</p>
 <p>To follow a long run as it happens, stream its timeline:</p>

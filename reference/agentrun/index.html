@@ -2341,7 +2341,7 @@
 </tr>
 <tr>
 <td><code>status.phase</code></td>
-<td><code>Accepted</code>, <code>Running</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code> (the Pod or runner was lost; runs are not resumed).</td>
+<td><code>Accepted</code>, <code>Running</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code> (the Pod or runner was lost; AgentRuns are not resumed: checkpoints need a PostgreSQL <a href="../statestore/#runs">StateStore</a>).</td>
 </tr>
 <tr>
 <td><code>status.pod</code>, <code>status.revision</code></td>
