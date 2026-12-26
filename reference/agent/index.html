@@ -390,6 +390,8 @@
       
         
       
+        
+      
     
     
     
@@ -1471,6 +1473,8 @@
       
         
       
+        
+      
     
     
     
@@ -1822,6 +1826,33 @@
     
   
   AgentPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentprofile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentProfile
 
     
   </span>
@@ -2412,6 +2443,8 @@
       
         
       
+        
+      
     
     
     
@@ -2459,13 +2492,18 @@
 <td>The system prompt handed to the runner.</td>
 </tr>
 <tr>
+<td><code>spec.profile</code></td>
+<td>string</td>
+<td>An <a href="../agentprofile/">AgentProfile</a> of the agent's namespace whose <code>model</code>, <code>runner</code>, <code>limits</code>, and <code>workload</code> are this agent's defaults; the agent's own values win, field by field.</td>
+</tr>
+<tr>
 <td><code>spec.model.provider</code></td>
-<td>string, required</td>
+<td>string, required unless the profile sets a model</td>
 <td>Name of a <a href="../modelprovider/">ModelProvider</a> in the agent's namespace.</td>
 </tr>
 <tr>
 <td><code>spec.model.name</code></td>
-<td>string, required</td>
+<td>string, required with <code>model</code></td>
 <td>The model's name at the provider, for example <code>qwen3:0.6b</code> or <code>gpt-5</code>.</td>
 </tr>
 <tr>
