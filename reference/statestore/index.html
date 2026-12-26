@@ -1709,6 +1709,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PostgreSQL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2258,6 +2275,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PostgreSQL
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2378,7 +2412,7 @@
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span></code></pre></div>
-<p>One connection to a Redis server that holds the state of its namespace's agents: sessions in v0.3, long-term memory and asynchronous runs (and PostgreSQL) from v0.4. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
+<p>One connection to a Redis or PostgreSQL server that holds the state of its namespace's agents: sessions on either; long-term memory and asynchronous runs on PostgreSQL follow in v0.4. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -2405,17 +2439,17 @@
 <tr>
 <td><code>spec.type</code></td>
 <td>string, required</td>
-<td><code>redis</code>: Redis, or a server with the same commands.</td>
+<td><code>redis</code>: Redis, or a server with the same commands. <code>postgresql</code>: PostgreSQL 16 or later.</td>
 </tr>
 <tr>
 <td><code>spec.url</code></td>
 <td>string, required</td>
-<td><code>redis://host:port</code>, or <code>rediss://</code> for TLS. Use the Service's full name, such as <code>redis.data.svc</code>: the operator and the gates resolve it from their own namespaces.</td>
+<td><code>redis://host:port</code>, or <code>rediss://</code> for TLS; <code>postgresql://host:port/database</code>, with parameters such as <code>?sslmode=require</code>. No user or password in the URL. Use the Service's full name, such as <code>redis.data.svc</code>: the operator and the gates resolve it from their own namespaces.</td>
 </tr>
 <tr>
 <td><code>spec.username</code></td>
 <td>string</td>
-<td>The Redis ACL user. Default <code>default</code>.</td>
+<td>The Redis ACL user, default <code>default</code>; the PostgreSQL role, required.</td>
 </tr>
 <tr>
 <td><code>spec.credentialRef</code></td>
@@ -2460,11 +2494,11 @@
 </tr>
 <tr>
 <td><code>StoreNotIsolated</code></td>
-<td>The credential can read or write keys outside <code>crewkube:&lt;namespace&gt;:</code>, or run <code>KEYS</code> or <code>SCAN</code>, which list every namespace's keys.</td>
+<td>Redis: the credential can read or write keys outside <code>crewkube:&lt;namespace&gt;:</code>, or run <code>KEYS</code> or <code>SCAN</code>, which list every namespace's keys. PostgreSQL: the role is a superuser, bypasses row security, may read or write all data, may create schemas, or can use another <code>crewkube_</code> schema.</td>
 </tr>
 <tr>
 <td><code>StoreAccessDenied</code></td>
-<td>The credential cannot write under <code>crewkube:&lt;namespace&gt;:</code>, or the password is wrong.</td>
+<td>The credential cannot write under <code>crewkube:&lt;namespace&gt;:</code>, or the password is wrong. PostgreSQL: the schema <code>crewkube_&lt;namespace&gt;</code> does not exist, or the role lacks <code>USAGE</code> and <code>CREATE</code> on it.</td>
 </tr>
 <tr>
 <td><code>StoreUnreachable</code></td>
@@ -2479,7 +2513,13 @@
 <p>Give each namespace its own Redis user, limited to its key prefix and without commands that see other keys:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ACL SETUSER crewkube-support on &gt;PASSWORD resetkeys ~crewkube:support:* resetchannels -@all +@connection +@read +@write +@transaction -@dangerous -scan
 </span></code></pre></div>
-<p>There is no in-memory store for development; one Redis Pod is enough. Whoever may change a StateStore decides where users' conversations are kept: grant that like access to Secrets. Sessions are not moved when the store changes.</p>
+<h3 id="postgresql">PostgreSQL<a class="headerlink" href="#postgresql" title="Permanent link">&para;</a></h3>
+<p>The database owner creates one schema and one role per namespace; the schema is <code>crewkube_</code> and the namespace, with <code>-</code> written as <code>_</code>. The gates create and migrate their own tables in it (table <code>crewkube_migrations</code> records the version) and delete expired sessions every 10 minutes:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">crewkube_support</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'PASSWORD'</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">crewkube_support</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">crewkube_support</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">crewkube_support</span><span class="p">;</span>
+</span></code></pre></div>
+<p>There is no in-memory store for development; one Redis or PostgreSQL Pod is enough. Whoever may change a StateStore decides where users' conversations are kept: grant that like access to Secrets. Sessions are not moved when the store changes.</p>
 
 
 

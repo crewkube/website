@@ -2838,7 +2838,7 @@
 <li><strong>Retention.</strong> Sessions expire after their TTL and can be read or deleted through <code>/v1/sessions</code>.</li>
 <li><strong>Session state.</strong> An optional <code>stateSchema</code> lets the agent carry a small, validated state from turn to turn (<a href="../memory/#session-memory">Memory</a>).</li>
 </ul>
-<p>Sessions need a <a href="../../reference/statestore/">StateStore</a> serving <code>sessions</code> (Redis in v0.3, PostgreSQL from v0.4) in the agent's namespace. Without a ready one, an agent that enables sessions is not deployed (<code>SessionStoreUnavailable</code>), and a caller can still hold a conversation by sending earlier turns in its own input. Session turns are synchronous. Headers, routes, and errors: <a href="../../reference/http-api/#sessions">HTTP API</a>.</p>
+<p>Sessions need a <a href="../../reference/statestore/">StateStore</a> serving <code>sessions</code> (Redis or PostgreSQL) in the agent's namespace. Without a ready one, an agent that enables sessions is not deployed (<code>SessionStoreUnavailable</code>), and a caller can still hold a conversation by sending earlier turns in its own input. Session turns are synchronous. Headers, routes, and errors: <a href="../../reference/http-api/#sessions">HTTP API</a>.</p>
 <h3 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">&para;</a></h3>
 <p>A caller that sends <code>Accept: text/event-stream</code> gets the answer as a stream, on any synchronous interface:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>event: delta
