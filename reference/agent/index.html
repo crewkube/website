@@ -394,6 +394,8 @@
       
         
       
+        
+      
     
     
     
@@ -1479,6 +1481,8 @@
       
         
       
+        
+      
     
     
     
@@ -1884,6 +1888,33 @@
     
   
   AgentMemory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentknowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentKnowledge
 
     
   </span>
@@ -2478,6 +2509,8 @@
       
         
       
+        
+      
     
     
     
@@ -2588,6 +2621,11 @@
 <td><code>spec.memory[]</code></td>
 <td>list</td>
 <td>The <a href="../agentmemory/">AgentMemories</a> of the namespace the agent uses, at most 8: <code>name</code> and <code>mode</code>, <code>read</code> (default) or <code>readWrite</code>. The gate serves each as tools; the effective mode is the lower of this one and the memory's <code>access</code>. A memory that is missing or grants no access holds the Agent back (<code>MemoryAccessDenied</code>). From v0.4.</td>
+</tr>
+<tr>
+<td><code>spec.knowledge[]</code></td>
+<td>list</td>
+<td>The <a href="../agentknowledge/">AgentKnowledges</a> of the namespace the agent searches, at most 8: <code>name</code>. The gate serves each as the tool <code>&lt;name&gt;_search</code>; agents never write knowledge. A knowledge that is missing or grants no access holds the Agent back (<code>KnowledgeAccessDenied</code>). From v0.4.</td>
 </tr>
 <tr>
 <td><code>spec.applicationRef.name</code></td>

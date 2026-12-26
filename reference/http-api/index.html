@@ -394,6 +394,8 @@
       
         
       
+        
+      
     
     
     
@@ -1479,6 +1481,8 @@
       
         
       
+        
+      
     
     
     
@@ -1812,6 +1816,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../agentknowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentKnowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agentevaluation/" class="md-nav__link">
         
   
@@ -2081,6 +2112,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Memory
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowledge
       </span>
     </span>
   </a>
@@ -2422,6 +2464,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knowledge
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2478,6 +2531,8 @@
       
         
           
+        
+      
         
       
         
@@ -2617,6 +2672,18 @@
 <td>Deletes all of them: <code>{"deleted": &lt;count&gt;}</code>.</td>
 </tr>
 <tr>
+<td><code>GET /v1/knowledge/{name}</code></td>
+<td>For an editor of an <a href="../agentknowledge/">AgentKnowledge</a> the agent uses: <code>{"records": [...]}</code> with key, text, source, editor, times, and digests, newest first, at most 1,000. See <a href="#knowledge">Knowledge</a>.</td>
+</tr>
+<tr>
+<td><code>PUT /v1/knowledge/{name}/records/{key}</code></td>
+<td>Writes one record, <code>{"text", "source"?}</code>: <code>201</code> for a new key, <code>200</code> for a replaced one, <code>{"key", "digest", "previous"}</code>.</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/knowledge/{name}/records/{key}</code></td>
+<td>Deletes one record: <code>{"deleted": &lt;key&gt;}</code>, or <code>404</code>.</td>
+</tr>
+<tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
 <td>Probes.</td>
 </tr>
@@ -2702,6 +2769,8 @@
 <p>An interface with a <code>session</code> keeps a conversation (<a href="../../concepts/interfaces/#sessions">Sessions</a>). Every successful turn returns <code>Crewkube-Session-Id</code> and <code>ETag</code>; the next turn sends the ID, and <code>If-Match</code> with the ETag for safe retries. A session belongs to the user in the user context, or to the caller with <code>owner: caller</code> or without a user; for anyone else, and for another interface or version, it is <code>404 SessionNotFound</code>. Session turns are synchronous: <code>Prefer: respond-async</code> is refused with <code>InvalidInput</code>.</p>
 <h2 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">&para;</a></h2>
 <p><code>/v1/memory/{name}</code> is scoped exactly like the memory's tools: a <code>user</code> memory answers the records of the user in the user context (<code>Crewkube-User</code> from a caller with <code>assertsUser</code>, or a verified <code>Crewkube-User-Token</code>), a <code>caller</code> memory those of the caller, for requests without a user. The caller must be allowed on one of the agent's interfaces. The other partition kind is <code>403 MemoryAccessDenied</code>.</p>
+<h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
+<p><code>/v1/knowledge/{name}</code> answers only the knowledge's <code>editors</code>, any other caller <code>403 Forbidden</code>; being allowed on an interface is neither needed nor enough. A write runs the knowledge's guardrails (<code>422 GuardrailViolation</code>), and a text over 8 KiB or an invalid key is <code>400 InvalidInput</code>. In a vector knowledge, the gate embeds the text before it stores it; a failing embedding model is <code>502 ModelUnavailable</code>.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>
@@ -2737,6 +2806,11 @@
 <td>403</td>
 <td><code>MemoryAccessDenied</code></td>
 <td>On <code>/v1/memory</code>: a <code>user</code> memory without a user context, or a <code>caller</code> memory with one.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>KnowledgeFull</code></td>
+<td>On <code>/v1/knowledge</code>: a new key in a knowledge that holds its <code>maxRecords</code>.</td>
 </tr>
 <tr>
 <td>404</td>
