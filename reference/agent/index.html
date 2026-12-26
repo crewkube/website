@@ -2851,6 +2851,16 @@
 <td>int, 1–100</td>
 <td>For an <code>agent</code> target: the percent of the remaining budget a call gets. Default: an equal share of what remains among the calls in flight and the caller.</td>
 </tr>
+<tr>
+<td><code>approval.approvers[]</code></td>
+<td>list of <a href="#caller">Caller</a>, 1–16, required in <code>approval</code></td>
+<td>Who may approve or reject a held call (<a href="../../concepts/tools/#approval">Approval</a>). They see the call's arguments.</td>
+</tr>
+<tr>
+<td><code>approval.timeout</code></td>
+<td>duration</td>
+<td>How long a call waits; unanswered, it is rejected. Default and maximum: the run's remaining deadline.</td>
+</tr>
 </tbody>
 </table>
 <table>

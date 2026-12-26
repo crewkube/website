@@ -2537,7 +2537,7 @@
 <h1 id="policies">Policies<a class="headerlink" href="#policies" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">In v0.3</p>
-<p>Models, limit ceilings, session bounds, and required guardrails. Memory retention, tool approval, runtime classes, and evaluation gating follow in v0.4, egress rules in v0.5. Field reference: <a href="../../reference/agentpolicy/">AgentPolicy</a>.</p>
+<p>Models, limit ceilings, session bounds, and required guardrails; tool approval from v0.4. Memory retention, runtime classes, and evaluation gating follow in v0.4, egress rules in v0.5. Field reference: <a href="../../reference/agentpolicy/">AgentPolicy</a>.</p>
 </div>
 <p>An <strong>AgentPolicy</strong> sets rules for the agents of a namespace: which models they may use, how far their limits may go, and which guardrails they must have. Agent authors write agents; a namespace admin writes the policy, and authors cannot weaken it.</p>
 <figure id="figure-11-1">
@@ -2644,12 +2644,16 @@
 <td>The longest time a conversation may be kept.</td>
 </tr>
 <tr>
+<td><code>approvals</code></td>
+<td>Tools that must declare an <a href="../tools/#approval">approval</a>, by name or by the agent, Service, or ToolProvider they call (v0.4).</td>
+</tr>
+<tr>
 <td><code>memory.maxRetention</code></td>
 <td>The longest time a <a href="../memory/">memory</a> used by the agents may keep a record (v0.4).</td>
 </tr>
 </tbody>
 </table>
-<p>Memory retention, tool approval, runtime classes, and evaluation gating follow in v0.4, egress rules in v0.5.</p>
+<p>Memory retention, runtime classes, and evaluation gating follow in v0.4, egress rules in v0.5.</p>
 <p>A policy never grants access: who may call an agent is decided only by that agent's <code>allowedCallers</code>. Image registries, signatures, and Pod security stay with the Kubernetes admission tools you already run.</p>
 <h2 id="several-policies">Several policies<a class="headerlink" href="#several-policies" title="Permanent link">&para;</a></h2>
 <p>When several policies match an agent, <strong>the most restrictive wins</strong>:</p>

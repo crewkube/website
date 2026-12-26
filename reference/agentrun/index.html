@@ -2341,7 +2341,7 @@
 </tr>
 <tr>
 <td><code>status.phase</code></td>
-<td><code>Accepted</code>, <code>Running</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code> (the Pod or runner was lost; AgentRuns are not resumed: checkpoints need a PostgreSQL <a href="../statestore/#runs">StateStore</a>).</td>
+<td><code>Accepted</code>, <code>Running</code>, <code>AwaitingApproval</code> (a tool call waits for an approver), <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, or <code>Interrupted</code> (the Pod or runner was lost; AgentRuns are not resumed: checkpoints need a PostgreSQL <a href="../statestore/#runs">StateStore</a>).</td>
 </tr>
 <tr>
 <td><code>status.pod</code>, <code>status.revision</code></td>
@@ -2365,7 +2365,11 @@
 </tr>
 <tr>
 <td><code>status.timeline[]</code></td>
-<td>Phase changes and tool calls (tool, idempotency key, status, duration, peer run ID), never payloads.</td>
+<td>Phase changes and tool calls (tool, idempotency key, status, duration, peer run ID), and approval answers (<code>approval</code>: <code>approved</code>, <code>rejected</code>, or <code>timedOut</code>; <code>by</code>), never payloads.</td>
+</tr>
+<tr>
+<td><code>status.approvals</code></td>
+<td>The tool calls that needed an approval, by idempotency key: <code>tool</code>, <code>arguments</code>, <code>expires</code>, then <code>decision</code>, <code>by</code>, <code>reason</code>, <code>time</code>. The arguments are user data: approvers read them through the gate.</td>
 </tr>
 </tbody>
 </table>

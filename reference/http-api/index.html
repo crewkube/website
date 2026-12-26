@@ -2505,6 +2505,10 @@
 <td>Cancels an asynchronous run.</td>
 </tr>
 <tr>
+<td><code>POST /v1/runs/{id}:approve</code>, <code>:reject</code></td>
+<td>Answers a tool call that waits for an <a href="../../concepts/tools/#approval">approval</a>; only an approver of its tool may, and may also read the run with <code>GET /v1/runs/{id}</code> while the call waits. Body (optional): <code>{"call": "&lt;idempotency key&gt;", "reason": "..."}</code>; without <code>call</code>, the run's only waiting call. <code>204</code>; <code>409 ApprovalNotPending</code> when no such call waits for this approver.</td>
+</tr>
+<tr>
 <td><code>POST /v1/runs/{id}:resume</code></td>
 <td>Resumes an <code>Interrupted</code> run from its runner's last checkpoint: <code>202</code> and the run is queued again. Only with a PostgreSQL run store and a runner that declares <code>checkpoints</code>; otherwise <code>409 ResumeUnsupported</code>.</td>
 </tr>
@@ -2645,6 +2649,11 @@
 <td>409</td>
 <td><code>SessionBusy</code></td>
 <td>Another turn of the session is running.</td>
+</tr>
+<tr>
+<td>409</td>
+<td><code>ApprovalNotPending</code></td>
+<td>No call of the run waits for this approver, or several do and <code>call</code> names none of them.</td>
 </tr>
 <tr>
 <td>409</td>
