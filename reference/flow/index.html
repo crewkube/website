@@ -2765,6 +2765,10 @@
 <td>Calls made, attempts and retries included.</td>
 </tr>
 <tr>
+<td><code>flowGeneration</code></td>
+<td>The generation of the Flow the run started with and keeps running.</td>
+</tr>
+<tr>
 <td><code>outputs</code></td>
 <td>The Secret with every call's result and the run's output, owned by the run and readable only by the flow engine.</td>
 </tr>
@@ -2777,7 +2781,7 @@
 <h2 id="the-built-in-engine">The built-in engine<a class="headerlink" href="#the-built-in-engine" title="Permanent link">&para;</a></h2>
 <p>The flow engine is a separate Deployment, <code>crewkube-flow-engine</code>, installed by the Helm chart (<code>flowEngine.enabled</code>, default true). One replica runs at a time (leader election); every replica serves the HTTP endpoint. Agents are called asynchronously with a stable idempotency key per call, so a restarted engine continues each run where it stopped and never repeats a finished call. Service steps are called synchronously.</p>
 <p>Limits: 20 steps per Flow, 50 items per <code>forEach</code>, 5 attempts per <code>evaluate</code>, 200 calls per run, 256 KiB of call results per run, 100 active runs per namespace over HTTP, retention 7 days. The engine has no open loops, sub-flows, or compensation steps; use another engine for more.</p>
-<p>The engine mints tokens only for Flow ServiceAccounts: in each namespace with Flows, the operator keeps a Role that allows creating tokens for exactly those ServiceAccounts, and binds the engine to read and write its output Secrets there. A Flow edited while a run is going changes the rest of that run.</p>
+<p>The engine mints tokens only for Flow ServiceAccounts: in each namespace with Flows, the operator keeps a Role that allows creating tokens for exactly those ServiceAccounts, and binds the engine to read and write its output Secrets there. A run keeps the Flow it started with: the engine stores the Flow with the run's outputs, and a Flow edited during the run applies only to later runs. On Argo, the Workflow created at the start holds the Flow.</p>
 <h2 id="argo-workflows">Argo Workflows<a class="headerlink" href="#argo-workflows" title="Permanent link">&para;</a></h2>
 <p>With <code>engine: argo</code>, the flow engine creates one Argo <code>Workflow</code> per run, named as the run and owned by it, so it goes with the run. Each step is a DAG task that depends as the step does. A call or route step runs the CrewKube gate image in step mode as the Flow's ServiceAccount: it evaluates <code>when</code>, the inputs, <code>route</code>, <code>forEach</code>, and <code>evaluate</code> exactly as the built-in engine does, with the same CEL and the same idempotency keys, and passes its outcome to later steps as an Argo output parameter. The Flow's tokens for its targets are projected into the step Pod. An approval step is a <code>suspend</code> node: the flow engine decides it from the run's <code>spec.approvals</code>, as on the built-in engine, and resumes it. The FlowRun mirrors every node, and the run's output goes to the same Secret, so <code>kubectl crewkube flow</code>, the HTTP endpoint, and approvals work the same on both engines.</p>
 <p>Argo adds its UI, its history, and its Pod scheduling: each step runs in its own Pod, so long steps hold no engine worker. It needs Argo Workflows installed in the cluster (any namespace); CrewKube needs no Argo client and no Argo server. The operator lets the Argo executor in each step Pod report results (ClusterRole <code>crewkube-flow-argo-executor</code>, bound to the Flow's ServiceAccount), and lets the flow engine create Workflows only in namespaces with Argo Flows (<code>crewkube-flow-engine-argo</code>). The run's <code>calls</code> count stays 0 on Argo: each step container bounds its own calls.</p>

@@ -2484,6 +2484,10 @@
 <td><code>crewkube_evaluation_passed</code>, <code>crewkube_evaluation_pass_rate</code></td>
 <td>The last finished run of each <a href="../agentevaluation/">AgentEvaluation</a>, by <code>namespace</code>, <code>evaluation</code>, and the evaluated <code>agent</code>: <code>1</code> if it met its thresholds, and the share of cases that passed. Only the leader replica reports them.</td>
 </tr>
+<tr>
+<td><code>crewkube_agent_policy_compliant</code></td>
+<td>Each Agent covered by an <a href="../agentpolicy/">AgentPolicy</a>, by <code>namespace</code> and <code>agent</code>: <code>1</code> if it complies, <code>0</code> if it violates a rule. Agents without a policy have no series.</td>
+</tr>
 </tbody>
 </table>
 <p>The dashboard shows calls, latency, concurrency, queued runs, models, decisions, guardrails, sessions, policies, and evaluations, filtered by namespace and agent.</p>

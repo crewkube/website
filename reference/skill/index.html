@@ -2364,7 +2364,7 @@
 </tbody>
 </table>
 <p>The skill name has lowercase letters, digits, and single hyphens, at most 64 characters. An inline skill has at most 256 KiB.</p>
-<p><strong>OCI skills.</strong> The artifact uses the Agent Skills OCI format (artifact type <code>application/vnd.agentskills.skill.v1</code>): one tar+gzip layer, at most 10 MiB, holding the skill folder or <code>SKILL.md</code> at its root. <code>SKILL.md</code> needs a <code>description</code> in its frontmatter; a <code>name</code> there must equal the Skill's. Agent Pods have no internet access, so the registry must run inside the cluster, such as a pull-through mirror at <code>registry.skills.svc:5000</code>, until the egress gateway (v0.4). The operator checks the artifact once per digest; each agent Pod that uses it fetches it again in an init container, checks the digests, and gives the runner the files read-only. Only that init container sees the pull secret.</p>
+<p><strong>OCI skills.</strong> The artifact uses the Agent Skills OCI format (artifact type <code>application/vnd.agentskills.skill.v1</code>): one tar+gzip layer, at most 10 MiB, holding the skill folder or <code>SKILL.md</code> at its root. <code>SKILL.md</code> needs a <code>description</code> in its frontmatter; a <code>name</code> there must equal the Skill's. Agent Pods have no internet access, so the registry must run inside the cluster, such as a pull-through mirror at <code>registry.skills.svc:5000</code>, until the egress gateway (v0.5). The operator checks the artifact once per digest; each agent Pod that uses it fetches it again in an init container, checks the digests, and gives the runner the files read-only. Only that init container sees the pull secret.</p>
 
 
 

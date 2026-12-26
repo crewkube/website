@@ -2495,7 +2495,7 @@
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy that admits only the Agent's declared destinations: the Pods behind its model or the namespace's model gateway, its tools, its OCI skill registries, and the trace collector, besides the cluster DNS and the API server. A destination Service without a selector, whose endpoints are set by hand, cannot be named by a NetworkPolicy and is not reachable. Optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.4). Agent Pods never reach the internet: hosted models are called through the namespace's model gateway, the only workload with HTTPS to the internet.</td>
+<td>A default-deny egress NetworkPolicy that admits only the Agent's declared destinations: the Pods behind its model or the namespace's model gateway, its tools, its OCI skill registries, and the trace collector, besides the cluster DNS and the API server. A destination Service without a selector, whose endpoints are set by hand, cannot be named by a NetworkPolicy and is not reachable. Optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.5). Agent Pods never reach the internet: hosted models are called through the namespace's model gateway, the only workload with HTTPS to the internet.</td>
 </tr>
 </tbody>
 </table>
