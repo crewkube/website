@@ -2630,7 +2630,7 @@
 <li><strong>One server tool per tool.</strong> Each <code>toolProvider</code> target maps one agent tool to one tool of the server. The agent sees only the tools it was granted, not everything a server offers.</li>
 <li><strong>Your description, not the server's.</strong> The model sees the description from the Agent, so an MCP server cannot inject instructions through its tool descriptions. A tool may also declare its <code>inputSchema</code>; calls are then refused while the server's schema differs.</li>
 <li><strong>Checked during reconciliation.</strong> An invalid target or unresolved peer interface version blocks rollout, and the Agent's status explains why.</li>
-<li><strong>Large data</strong> moves between agents as references to object storage, not inside the JSON (v0.4).</li>
+<li><strong>Large data</strong> moves between agents as references to object storage, not inside the JSON (planned for v0.5).</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">A tool gives an address, not access</p>

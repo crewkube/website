@@ -2762,7 +2762,7 @@
 <ul>
 <li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection. Facts for everyone go into <a href="#knowledge">knowledge</a>, which people write and agents only read.</li>
 <li><strong>No automatic recall or extraction yet.</strong> The agent searches and saves through tools. Recalling before every turn and extracting facts after a session each cost a model call, and come later.</li>
-<li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL in v0.4 (full-text search, and pgvector for vector search); Redis 8 or later with search, persistence, and no eviction follows later; each namespace can reach only its own records.</li>
+<li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL in v0.4 (full-text search, and pgvector for vector search); Redis 8 or later with search, persistence, and no eviction follows in v0.5; each namespace can reach only its own records.</li>
 </ul>
 <p>An <a href="../policies/">AgentPolicy</a> can cap how long memories keep records.</p>
 <p>To answer a data protection request, <code>kubectl crewkube user export</code> prints everything a namespace keeps of one user (sessions, stored runs, memory records) and <code>kubectl crewkube user erase</code> deletes it (<a href="../../reference/kubectl-plugin/">kubectl plugin</a>).</p>
