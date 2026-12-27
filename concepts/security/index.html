@@ -2718,7 +2718,7 @@
 </tr>
 <tr>
 <td>Network</td>
-<td>A default-deny egress NetworkPolicy that admits only the Agent's declared destinations: the Pods behind its model or the namespace's model gateway, its tools, its OCI skill registries, and the trace collector, besides the cluster DNS and the API server. A destination Service without a selector, whose endpoints are set by hand, cannot be named by a NetworkPolicy and is not reachable. Optionally an egress gateway outside the Pod for domain- and HTTP-level rules (v0.5). Agent Pods never reach the internet: hosted models are called through the namespace's model gateway, the only workload with HTTPS to the internet.</td>
+<td>A default-deny egress NetworkPolicy that admits only the Agent's declared destinations: the Pods behind its model or the namespace's model gateway, its tools, its OCI skill registries, and the trace collector, besides the cluster DNS and the API server. A destination Service without a selector, whose endpoints are set by hand, cannot be named by a NetworkPolicy and is not reachable. Agent Pods never reach the internet: hosted models are called through the namespace's model gateway, and tool servers outside the cluster (v0.5) through its <a href="../../reference/toolprovider/#servers-outside-the-cluster">egress gateway</a>, which sends each call only to the ToolProvider's own address and refuses addresses in the cluster or private networks. These two gateways are the only workloads with HTTPS to the internet.</td>
 </tr>
 </tbody>
 </table>
@@ -2785,7 +2785,7 @@
 </tr>
 <tr>
 <td>SSRF</td>
-<td>The gate forwards only to declared targets, the model gateway, and in-cluster model providers, and refuses cloud metadata and link-local addresses.</td>
+<td>The gate forwards only to declared targets, the model and egress gateways, and in-cluster model providers, and refuses cloud metadata and link-local addresses. The egress gateway takes no address from its callers and checks each address it connects to after DNS resolution, so DNS rebinding cannot point it into the cluster.</td>
 </tr>
 <tr>
 <td>Sessions</td>

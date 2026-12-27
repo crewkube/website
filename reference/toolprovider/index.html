@@ -1690,6 +1690,25 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  ToolProvider
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1707,6 +1726,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#servers-outside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Servers outside the cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2365,6 +2415,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -2376,6 +2431,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#servers-outside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Servers outside the cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -2527,12 +2601,12 @@
 <tr>
 <td><code>spec.url</code></td>
 <td>string</td>
-<td>The server's endpoint in another namespace, such as <code>http://x.tools.svc/mcp</code>. An address outside the cluster reports <code>EgressGatewayRequired</code>.</td>
+<td>The server's endpoint in another namespace, such as <code>http://x.tools.svc/mcp</code>, or, from v0.5, outside the cluster, such as <code>https://mcp.example.com/mcp</code>. Outside the cluster only <code>https</code> is allowed (else <code>InvalidURL</code>), and agents reach it through the namespace's <a href="#servers-outside-the-cluster">egress gateway</a>.</td>
 </tr>
 <tr>
 <td><code>spec.credentialRef</code></td>
 <td><code>{name, key, header}</code></td>
-<td>A credential the gate sends instead of the agent's token, for servers that cannot verify Kubernetes tokens. Sent in <code>header</code> unchanged, default <code>Authorization: Bearer &lt;credential&gt;</code>. The Secret must list <code>toolprovider/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
+<td>A credential sent instead of the agent's token, for servers that cannot verify Kubernetes tokens: by the gate, or for a server outside the cluster by the egress gateway, so it never enters an agent Pod. Sent in <code>header</code> unchanged, default <code>Authorization: Bearer &lt;credential&gt;</code>. The Secret must list <code>toolprovider/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
 </tr>
 <tr>
 <td><code>spec.access[].agentSelector</code></td>
@@ -2557,6 +2631,42 @@
 </tbody>
 </table>
 <p>Without a credential, the gate sends a ServiceAccount token of the agent with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;toolprovider&gt;</code>, which the server can verify with a TokenReview. Gates discover the granted tools at startup and every 30 seconds; a missing tool or an unreachable server makes the Agent <code>Degraded</code>.</p>
+<h2 id="servers-outside-the-cluster">Servers outside the cluster<a class="headerlink" href="#servers-outside-the-cluster" title="Permanent link">&para;</a></h2>
+<p>From v0.5, a namespace with a ToolProvider whose <code>url</code> is outside the cluster gets an <strong>egress gateway</strong>: the Deployment <code>crewkube-egress-gateway</code> (two replicas, the gate image in egress mode), its Service, ServiceAccount, and NetworkPolicies. The operator generates it and removes it with the last such ToolProvider. It is the only way from the namespace's agents to the internet for tools:</p>
+<ul>
+<li><strong>No open proxy.</strong> The gate calls <code>http://crewkube-egress-gateway/toolproviders/&lt;name&gt;</code> with a token for the gateway (audience <code>crewkube.com/&lt;namespace&gt;/egress-gateway</code>). The gateway checks that the calling Agent has a tool on that ToolProvider and that its <code>access</code> admits it, then sends the call to the ToolProvider's own <code>url</code>. No caller ever names an address.</li>
+<li><strong>The credential stays in the gateway.</strong> It mounts the Secret of <code>credentialRef</code>; agent Pods never hold it, and the gate's token never leaves the cluster.</li>
+<li><strong>No way back into the cluster.</strong> The gateway checks every address it connects to, after DNS resolution: loopback, link-local (cloud metadata such as <code>169.254.169.254</code>), private, shared, and reserved addresses are refused (<code>502 ToolFailed</code>), so a name that resolves into the cluster or a private network fails. Its NetworkPolicy allows only the DNS, the API server, and the ToolProviders' ports on public addresses.</li>
+<li><strong>HTTPS only</strong>, with the system's CA certificates.</li>
+</ul>
+<p>The ToolProvider is <code>Ready</code> once the gateway has an available replica (<code>EgressGatewayUnavailable</code> until then); its <code>status.address</code> names the gateway. Helm values:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>egressGateway.privateNetworks</code></td>
+<td><code>[]</code></td>
+<td>CIDRs outside the cluster that the gateway may reach although they are private, such as a company network: <code>[10.20.0.0/16]</code>. Loopback and link-local addresses stay refused.</td>
+</tr>
+<tr>
+<td><code>egressGateway.caBundle</code></td>
+<td><code>""</code></td>
+<td>Extra CA certificates (PEM) the gateway trusts, for servers with a company CA.</td>
+</tr>
+<tr>
+<td><code>clusterDomain</code></td>
+<td><code>cluster.local</code></td>
+<td>The cluster's DNS domain: names under <code>.svc.&lt;domain&gt;</code> are in the cluster, others outside.</td>
+</tr>
+</tbody>
+</table>
+<p>Metrics on port 9090: <code>crewkube_egress_gateway_requests_total{agent, toolprovider, status}</code> and <code>crewkube_egress_gateway_request_duration_seconds{toolprovider}</code>.</p>
 
 
 
