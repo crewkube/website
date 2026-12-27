@@ -2553,6 +2553,10 @@
 <td>Memory tool calls by memory and operation (<code>search</code>, <code>save</code>, <code>forget</code>).</td>
 </tr>
 <tr>
+<td><code>crewkube_gate_approvals_total</code></td>
+<td>Answered <a href="../../concepts/tools/#approval">tool approvals</a> by tool and decision (<code>approved</code>, <code>rejected</code>, <code>timedOut</code>).</td>
+</tr>
+<tr>
 <td><code>crewkube_gate_cost_total</code></td>
 <td>Cost of the agent's own model answers in the cluster's currency: estimated from the model's pricing, or as a model gateway reports it. Peer agents count their own.</td>
 </tr>
@@ -2597,7 +2601,7 @@
 </tr>
 </tbody>
 </table>
-<p>The dashboard shows calls, latency, concurrency, queued runs, models, decisions, guardrails, sessions, policies, and evaluations, filtered by namespace and agent.</p>
+<p>The dashboard shows calls, latency, concurrency, queued runs, models, cost, decisions, guardrails, sessions, tool approvals, memory calls, policies, and evaluations, filtered by namespace and agent.</p>
 <h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
 <p>With OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector. Model calls record the requested and the served model.</p>
 <h2 id="audit-log">Audit log<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>
