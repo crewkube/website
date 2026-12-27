@@ -2145,6 +2145,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v03-to-v04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.3 to v0.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v02-to-v03" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2354,6 +2365,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v03-to-v04" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.3 to v0.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v02-to-v03" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2500,6 +2522,25 @@
 <li><strong>v1alpha1</strong>: no compatibility guarantee; fields may change between releases.</li>
 <li><strong>v1beta1</strong>: follows the <a href="https://kubernetes.io/docs/reference/using-api/deprecation-policy/">Kubernetes API deprecation policy</a>, with conversion between versions.</li>
 </ul>
+<h2 id="upgrading-from-v03-to-v04">Upgrading from v0.3 to v0.4<a class="headerlink" href="#upgrading-from-v03-to-v04" title="Permanent link">&para;</a></h2>
+<p>v0.4 only adds fields and kinds (<code>AgentProfile</code>, <code>AgentMemory</code>, <code>AgentKnowledge</code>); every v0.3 resource stays valid.</p>
+<ol>
+<li>
+<p><strong>CRDs first, then the chart</strong>, as from v0.1 to v0.2 below, with version <code>0.4.0</code>. <a href="../../getting-started/upgrade/">Upgrade</a> walks through every step.</p>
+</li>
+<li>
+<p><strong>Every agent rolls out once.</strong> The runtime contract moved to <code>0.4</code>. The gate also runs <code>0.3</code> runners, so a custom <code>spec.runner.image</code> keeps working; resuming interrupted runs needs its <code>checkpoints</code> capability, which is new in <code>0.4</code>.</p>
+</li>
+<li>
+<p><strong>Evaluations run once more.</strong> A run is now keyed by the Agent's configuration digest instead of its revision number: every <code>AgentEvaluation</code> with <code>rerun: OnRevision</code> runs once after the upgrade, on the configuration the agent already serves.</p>
+</li>
+<li>
+<p><strong>New chart value.</strong> <code>cost.currency</code> (default <code>USD</code>) names the currency of model prices and <code>maxCost</code> budgets.</p>
+</li>
+<li>
+<p><strong>RBAC.</strong> <code>crewkube-author</code> covers the new kinds. The operator gains rights for <code>PodTemplates</code> (Job mode) and reading <code>RuntimeClasses</code> (sandboxes); the chart grants them. <code>kubectl crewkube user erase|export</code> runs a Job in the namespace: see the <a href="../kubectl-plugin/">plugin</a> for the rights it needs.</p>
+</li>
+</ol>
 <h2 id="upgrading-from-v02-to-v03">Upgrading from v0.2 to v0.3<a class="headerlink" href="#upgrading-from-v02-to-v03" title="Permanent link">&para;</a></h2>
 <p>v0.3 only adds fields and kinds (<code>StateStore</code>, <code>InterfaceContract</code>, <code>AgentTrigger</code>, <code>AgentPolicy</code>, <code>AgentEvaluation</code>, <code>Flow</code>, <code>FlowRun</code>); every v0.2 resource stays valid.</p>
 <ol>
