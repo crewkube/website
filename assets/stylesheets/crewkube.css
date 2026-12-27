@@ -1,8 +1,16 @@
+/* Fonts: self-hosted, nothing is loaded from Google. */
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
 /* CrewKube brand colors, taken from the logo. */
 :root {
   --ck-blue: #0035fa;
   --ck-mint: #0ee699;
   --ck-navy: #0b1a4a;
+  --ck-night: #040922;
+  --md-text-font: "Inter";
+  --md-code-font: "JetBrains Mono";
 }
 
 [data-md-color-primary="custom"] {
@@ -34,21 +42,6 @@
 /* Recolor the theme's own active-tab underline in mint (one line, not two). */
 .md-tabs__item--active {
   border-bottom: 2px solid var(--ck-mint);
-}
-
-/* Home page hero and cards. */
-.ck-hero h1 {
-  font-weight: 800;
-  margin-bottom: 0.4em;
-}
-
-.ck-hero p {
-  font-size: 1.1em;
-  max-width: 42em;
-}
-
-.md-typeset .grid.cards > ul > li {
-  border-top: 3px solid var(--ck-mint);
 }
 
 /* Light mode: white header like crewkube.com, so the logo keeps its true colors. */
@@ -88,31 +81,6 @@
   font-size: 0;
 }
 
-/* Landing page hero. */
-.ck-hero {
-  padding: 1.5rem 0 1rem;
-}
-
-.md-typeset .ck-hero h1 {
-  font-size: 2.6em;
-  line-height: 1.15;
-  color: var(--ck-navy);
-  max-width: 18em;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .ck-hero h1 {
-  color: #ffffff;
-}
-
-.ck-badge {
-  display: inline-block;
-  padding: 0.2em 0.8em;
-  border-radius: 999px;
-  background: rgba(14, 230, 153, 0.2);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
 .md-typeset .md-button--primary {
   background-color: var(--ck-blue);
   border-color: var(--ck-blue);
@@ -128,29 +96,6 @@
 }
 
 .md-header__topic + .md-header__topic {
-  display: none;
-}
-
-/* Search as a wide input-style box in the header. */
-@media screen and (min-width: 45em) {
-  .md-search__button {
-    width: 16rem;
-    height: 1.8rem;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: 999px;
-    background-color: var(--md-default-bg-color);
-    color: var(--md-default-fg-color--light);
-  }
-
-  .md-search__button:focus,
-  .md-search__button:hover {
-    border-color: var(--md-accent-fg-color);
-    background-color: var(--md-default-bg-color);
-  }
-}
-
-/* No permalink symbol on the landing page title. */
-.ck-hero h1 .headerlink {
   display: none;
 }
 
@@ -184,4 +129,80 @@
 }
 .ck-version input.ck-invalid {
   border-color: #dc2626;
+}
+
+/* Tighter headings, which suits Inter. */
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset h2,
+.md-typeset h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Until repo_url is set in zensical.toml, its empty slot must not push the search box inwards. */
+.md-header__source:not(:has(*)) {
+  display: none;
+}
+
+/* ---------- Landing page hero ---------- */
+.ck-hero {
+  position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(70% 80% at 68% 48%, #0d2070 0%, #081240 42%, var(--ck-night) 78%);
+  margin-top: calc(-1 * var(--ck-header, 4.8rem));
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+}
+.ck-hero__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ck-hero::after { /* keeps the text readable over the scene */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(75deg, rgba(4, 9, 34, 0.92) 8%, rgba(4, 9, 34, 0.5) 38%, rgba(4, 9, 34, 0) 58%);
+}
+.ck-hero__inner { position: relative; z-index: 1; width: 100%; padding: 8rem 0.8rem 3.6rem; }
+@media screen and (min-width: 76.25em) { .ck-hero__inner { padding-inline: 0.9rem; } }
+.md-typeset .ck-hero__badge {
+  display: inline-block; margin: 0 0 0.8rem; padding: 0.15rem 0.6rem; border-radius: 1rem;
+  font-size: 0.65rem; font-weight: 600; color: #a7f8d9; background: rgba(14, 230, 153, 0.14);
+}
+.ck-hero__inner.md-typeset h1 {
+  margin: 0 0 0.8rem; max-width: 11em; color: #fff; text-wrap: balance;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem); line-height: 1.06; font-weight: 700; letter-spacing: -0.045em;
+}
+.md-typeset .ck-hero__lead { max-width: 29em; margin: 0 0 1.4rem; font-size: 0.95rem; line-height: 1.5; color: #d5ddff; }
+.md-typeset .ck-hero__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.md-typeset .ck-hero .md-button, .ck-hero .md-button { background: rgba(255, 255, 255, 0.12); border-color: transparent; color: #fff; }
+.ck-hero .md-button:is(:hover, :focus) { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.ck-hero .md-button--primary.md-button--primary { background: var(--ck-mint); color: #04122e; }
+.ck-hero .md-button--primary.md-button--primary:is(:hover, :focus) { background: #5af3bd; color: #04122e; }
+.ck-hero .md-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Header on top of the hero (hero.js removes the attribute after scrolling past) */
+body:has(.ck-hero) .md-header[data-md-color-scheme] {
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+body:has(.ck-hero) .md-header[data-md-color-scheme] .md-tabs { color: #fff; background: transparent; }
+
+/* ---------- Landing page content ---------- */
+body:has(.ck-hero) .md-path {
+  display: none;
+}
+
+body:has(.ck-hero) .md-main__inner {
+  margin-top: 0;
+}
+
+body:has(.ck-hero) .md-content__inner {
+  padding-top: 0;
+}
+
+body:has(.ck-hero) .md-content__inner::before {
+  height: 0;
+}
+
+body:has(.ck-hero) .md-content__inner > h2 {
+  margin-top: 2.6rem;
+  font-size: 1.5rem;
 }
