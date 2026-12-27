@@ -2765,6 +2765,7 @@
 <li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL in v0.4 (full-text search, and pgvector for vector search); Redis 8 or later with search, persistence, and no eviction follows later; each namespace can reach only its own records.</li>
 </ul>
 <p>An <a href="../policies/">AgentPolicy</a> can cap how long memories keep records.</p>
+<p>To answer a data protection request, <code>kubectl crewkube user export</code> prints everything a namespace keeps of one user (sessions, stored runs, memory records) and <code>kubectl crewkube user erase</code> deletes it (<a href="../../reference/kubectl-plugin/">kubectl plugin</a>).</p>
 <h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
 <p>An <strong>AgentKnowledge</strong> holds facts that are the same for every user, such as plans and prices, escalation rules, or a product glossary. People or a sync job write it; agents only read it, so no conversation can change what other users are told.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
