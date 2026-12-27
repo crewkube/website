@@ -2760,6 +2760,10 @@
 <td>The built-in runner has no file or shell tools. For custom runners that have them, they are denied unless listed in <code>limits.nativeTools</code>.</td>
 </tr>
 <tr>
+<td>Provider-run tools</td>
+<td>Tools a model provider runs itself (web search, web fetch, code execution, an MCP connector in the request) reach the internet for the agent, past its network boundary and the gate's tool checks. From v0.5 the gate refuses every model request that carries one, or a tool type it does not know, unless the Agent lists it in <a href="../../reference/agent/"><code>model.serverTools</code></a>; an <a href="../policies/">AgentPolicy</a> can cap that list.</td>
+</tr>
+<tr>
 <td>Pod hardening</td>
 <td>Non-root, read-only root filesystem, no privilege escalation, dropped capabilities, read-only skill mounts. Untrusted code can run under a sandbox runtime class such as gVisor or Kata.</td>
 </tr>

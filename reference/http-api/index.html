@@ -2984,6 +2984,11 @@
 <td>A tool failed in a way the runner could not recover from.</td>
 </tr>
 <tr>
+<td>502</td>
+<td><code>ServerToolNotAllowed</code></td>
+<td>The agent's model request carried a tool the provider runs itself (web search, code execution, an MCP connector) that the Agent does not list in <code>model.serverTools</code>.</td>
+</tr>
+<tr>
 <td>503</td>
 <td><code>PolicyViolation</code></td>
 <td>The agent is suspended: a policy change made it violate a <code>Hard</code> <a href="../agentpolicy/">AgentPolicy</a> rule. Not retryable until the agent or the policy is fixed.</td>

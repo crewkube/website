@@ -2695,7 +2695,12 @@
 <tr>
 <td><code>models.allowed[]</code></td>
 <td><code>{provider, name}</code></td>
-<td>A <a href="../modelprovider/">ModelProvider</a> of the namespace, by name, and optionally one model of it. An Agent's <code>model</code> must match an entry.</td>
+<td>A <a href="../modelprovider/">ModelProvider</a> of the namespace, by name, and optionally one model of it. An Agent's <code>model</code> must match an entry. Absent allows every model.</td>
+</tr>
+<tr>
+<td><code>models.serverTools[]</code></td>
+<td>strings, from v0.5</td>
+<td>The provider-run tools an Agent may list in <code>model.serverTools</code>. Absent or empty allows none, so any <code>models</code> rule caps them.</td>
 </tr>
 <tr>
 <td><code>limits.enforcement</code></td>
@@ -2760,7 +2765,7 @@
 </tbody>
 </table>
 <h2 id="several-policies">Several policies<a class="headerlink" href="#several-policies" title="Permanent link">&para;</a></h2>
-<p>The most restrictive wins: the lowest ceiling of each budget field, only the models every policy allows, the union of required guardrails. Each violation counts under the mode of the policy whose rule it breaks, so one <code>Hard</code> policy is enough to refuse or suspend.</p>
+<p>The most restrictive wins: the lowest ceiling of each budget field, only the models and provider-run tools every policy allows, the union of required guardrails. Each violation counts under the mode of the policy whose rule it breaks, so one <code>Hard</code> policy is enough to refuse or suspend.</p>
 <h2 id="enforcement">Enforcement<a class="headerlink" href="#enforcement" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
