@@ -2652,6 +2652,11 @@
 <td>The RuntimeClasses covered Agents may run under (<code>workload.runtimeClassName</code>); an Agent without one violates the rule.</td>
 </tr>
 <tr>
+<td><code>evaluations.required</code></td>
+<td>bool, required</td>
+<td><code>true</code>: a covered Agent rolls out a new configuration only after its <code>OnRevision</code> <a href="../agentevaluation/#gating-rollouts">evaluations</a> passed on it; the previous one keeps serving.</td>
+</tr>
+<tr>
 <td><code>guardrails</code></td>
 <td><a href="../agent/#guardrail">Guardrails</a></td>
 <td>Required on every interface of the covered Agents, always applied. Input and tool-result guardrails run before the Agent's own, output guardrails after them; the same check twice keeps the stronger action. A guard agent the operator cannot resolve is left out, and the gate then blocks, as for a guard that does not answer.</td>

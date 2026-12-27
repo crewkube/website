@@ -1974,6 +1974,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gating-rollouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gating rollouts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#runs-on-request-in-ci-and-with-argo-cd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2487,6 +2498,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#gating-rollouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gating rollouts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#runs-on-request-in-ci-and-with-argo-cd" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2695,6 +2717,21 @@
 <td>More cases from the key <code>cases.yaml</code> of a ConfigMap of the namespace, a YAML list of cases.</td>
 </tr>
 <tr>
+<td><code>spec.casesFrom.oci.reference</code></td>
+<td>string</td>
+<td>Instead of a ConfigMap, a dataset from an OCI registry inside the cluster, pinned by digest: <code>&lt;registry&gt;/&lt;repository&gt;@sha256:&lt;digest&gt;</code>. The artifact has one tar+gzip layer with <code>cases.yaml</code> at its root; the operator fetches it for each run.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.pullSecretRef.name</code></td>
+<td>string</td>
+<td>A <code>kubernetes.io/dockerconfigjson</code> Secret whose <code>crewkube.com/usable-by</code> annotation lists <code>agentevaluation/&lt;name&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.plainHTTP</code></td>
+<td>bool</td>
+<td>Talk to the registry without TLS.</td>
+</tr>
+<tr>
 <td><code>spec.judge</code></td>
 <td><code>{agent, interface, version}</code></td>
 <td>Answers <code>judge</code> assertions; <code>interface</code> defaults to <code>judge</code>. See <a href="#judges">Judges</a>.</td>
@@ -2853,7 +2890,11 @@
 </tr>
 <tr>
 <td><code>status.revision</code></td>
-<td>The Agent revision the last run evaluated.</td>
+<td>The Agent revision the last run evaluated; unset for a configuration that waits for its evaluations.</td>
+</tr>
+<tr>
+<td><code>status.configDigest</code></td>
+<td>The Agent configuration the last run evaluated.</td>
 </tr>
 <tr>
 <td><code>status.job</code></td>
@@ -2881,7 +2922,22 @@
 </tr>
 </tbody>
 </table>
-<p>A run that does not pass also creates a Warning Event on the Agent. The Agent's <code>status.evaluations[]</code> lists each of its evaluations with the revision and phase of its last run, so <code>kubectl get agent -o yaml</code> shows whether the running revision passed. An evaluation only reports: the Agent keeps running whatever the result.</p>
+<p>A run that does not pass also creates a Warning Event on the Agent. The Agent's <code>status.evaluations[]</code> lists each of its evaluations with the revision and phase of its last run, so <code>kubectl get agent -o yaml</code> shows whether the running revision passed. An evaluation only reports: the Agent keeps running whatever the result, unless an AgentPolicy gates its rollouts.</p>
+<h2 id="gating-rollouts">Gating rollouts<a class="headerlink" href="#gating-rollouts" title="Permanent link">&para;</a></h2>
+<p>An <a href="../agentpolicy/">AgentPolicy</a> with <code>evaluations.required: true</code> lets a covered Agent roll out a new configuration, its first one included, only after every AgentEvaluation of it with <code>rerun: OnRevision</code> passed on that configuration:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AgentPolicy</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">evaluated</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">agentSelector</span><span class="p">:</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">matchLabels</span><span class="p">:</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">team</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">  </span><span class="nt">evaluations</span><span class="p">:</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span></code></pre></div>
+<p>A change of the Agent, its profile, its model provider, or anything else that changes its configuration waits: the Agent's <code>status.pendingDigest</code> names the new configuration, the evaluations run on it, and the previous configuration keeps serving. <code>Ready</code> says why, with reason <code>EvaluationPending</code> while a run goes and <code>EvaluationFailed</code> once one did not pass; <code>Ready</code> is <code>True</code> while the previous configuration serves, <code>False</code> for an Agent that never ran. When all passed, the configuration rolls out and is not evaluated again. <code>Manual</code> evaluations do not gate; an Agent without an <code>OnRevision</code> evaluation never rolls out a new configuration. The candidate has the Agent's labels but is never held.</p>
 <table>
 <thead>
 <tr>
@@ -2920,7 +2976,11 @@
 </tr>
 <tr>
 <td><code>CasesNotFound</code> (False)</td>
-<td>The <code>casesFrom</code> ConfigMap does not exist.</td>
+<td>The <code>casesFrom</code> ConfigMap does not exist, or the dataset has no <code>cases.yaml</code>.</td>
+</tr>
+<tr>
+<td><code>PullFailed</code>, <code>EgressGatewayRequired</code>, <code>SecretNotFound</code>, <code>SecretNotUsable</code> (False)</td>
+<td>The OCI dataset could not be fetched: as for an <a href="../skill/">OCI skill</a>.</td>
 </tr>
 <tr>
 <td><code>OwnershipConflict</code> (False)</td>
@@ -2929,7 +2989,7 @@
 </tbody>
 </table>
 <h2 id="runs-on-request-in-ci-and-with-argo-cd">Runs on request, in CI, and with Argo CD<a class="headerlink" href="#runs-on-request-in-ci-and-with-argo-cd" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>triage-quality<span class="w"> </span>--wait
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>triage-quality<span class="w"> </span>--wait
 </span></code></pre></div>
 <p>starts a new run and, with <code>--wait</code>, prints the result and the failed cases. It exits <code>0</code> when the run passed, <code>1</code> when it failed, and <code>2</code> when it could not run, so a CI job or an Argo CD <code>PostSync</code> hook Job fails with it. The command sets the annotation <code>crewkube.com/run-requested</code> to the time of the request; any change of that annotation starts a run.</p>
 <p>One run goes at a time: a new revision or request cancels the running one.</p>

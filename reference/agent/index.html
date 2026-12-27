@@ -2718,6 +2718,11 @@
 <td>Digest of the effective configuration the agent runs; recorded in every audit line.</td>
 </tr>
 <tr>
+<td><code>status.pendingDigest</code></td>
+<td>string</td>
+<td>A new configuration an AgentPolicy holds back until its <a href="../agentevaluation/#gating-rollouts">evaluations</a> passed on it.</td>
+</tr>
+<tr>
 <td><code>status.revision</code></td>
 <td>int</td>
 <td>Number of the revision the agent runs: a ControllerRevision named <code>&lt;agent&gt;-&lt;configDigest&gt;</code>. The newest ten are kept.</td>
