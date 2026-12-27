@@ -2675,7 +2675,7 @@
 <tr>
 <td><code>spec.workload.mode</code></td>
 <td>string</td>
-<td><code>Deployment</code> (default) or <code>OnDemand</code>: scaled to zero with KEDA and its HTTP add-on, see <a href="../../concepts/agent/#ondemand">OnDemand</a>.</td>
+<td><code>Deployment</code> (default); <code>OnDemand</code>: scaled to zero with KEDA and its HTTP add-on, see <a href="../../concepts/agent/#ondemand">OnDemand</a>; or <code>Job</code>: each asynchronous run in a Job of its own, synchronous calls refused, see <a href="../../concepts/agent/#job">Job</a>. An interface with a <code>session</code> is refused with <code>Job</code>.</td>
 </tr>
 <tr>
 <td><code>spec.workload.onDemand.maxReplicas</code></td>
@@ -2690,7 +2690,7 @@
 <tr>
 <td><code>spec.workload.replicas</code></td>
 <td>int</td>
-<td>Replicas. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set, the operator keeps it; above 1 it adds a PodDisruptionBudget. Not with <code>OnDemand</code>.</td>
+<td>Replicas. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler or <code>kubectl scale</code>. Set, the operator keeps it; above 1 it adds a PodDisruptionBudget. Not with <code>OnDemand</code>. With <code>Job</code>, the replicas that accept runs.</td>
 </tr>
 <tr>
 <td><code>spec.workload.resources.gate</code></td>
