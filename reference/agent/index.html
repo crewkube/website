@@ -2703,6 +2703,11 @@
 <td>Resources of the runner container. Default requests 100m CPU, 128Mi memory.</td>
 </tr>
 <tr>
+<td><code>spec.workload.runtimeClassName</code></td>
+<td>string</td>
+<td>A <a href="https://kubernetes.io/docs/concepts/containers/runtime-class/">RuntimeClass</a> the agent's Pods run under, such as a gVisor or Kata sandbox, see <a href="../../concepts/security/#sandbox-runtimes">Sandbox runtimes</a>. Not rolled out while it does not exist (<code>ResolvedRefs</code> <code>False</code>, reason <code>RuntimeClassNotFound</code>).</td>
+</tr>
+<tr>
 <td><code>status.endpoint</code></td>
 <td>string</td>
 <td>The agent's in-cluster address, <code>http://&lt;name&gt;.&lt;namespace&gt;.svc</code>.</td>

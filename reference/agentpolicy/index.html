@@ -2642,6 +2642,16 @@
 <td>The longest <code>retention.ttl</code> of an <a href="../agentmemory/">AgentMemory</a> a covered Agent may use (default ttl 90 days counts). The gate also keeps no record longer, whatever the memory says.</td>
 </tr>
 <tr>
+<td><code>runtime.enforcement</code></td>
+<td><code>Hard</code> or <code>Soft</code>, required</td>
+<td></td>
+</tr>
+<tr>
+<td><code>runtime.runtimeClassNames</code></td>
+<td>list of strings, required</td>
+<td>The RuntimeClasses covered Agents may run under (<code>workload.runtimeClassName</code>); an Agent without one violates the rule.</td>
+</tr>
+<tr>
 <td><code>guardrails</code></td>
 <td><a href="../agent/#guardrail">Guardrails</a></td>
 <td>Required on every interface of the covered Agents, always applied. Input and tool-result guardrails run before the Agent's own, output guardrails after them; the same check twice keeps the stronger action. A guard agent the operator cannot resolve is left out, and the gate then blocks, as for a guard that does not answer.</td>
