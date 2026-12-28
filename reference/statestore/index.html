@@ -1806,6 +1806,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2500,6 +2511,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2629,7 +2651,7 @@
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span></code></pre></div>
-<p>One connection to a Redis or PostgreSQL server that holds the state of its namespace's agents: sessions on either, asynchronous runs on PostgreSQL; long-term memory and knowledge on PostgreSQL. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
+<p>One connection to a Redis or PostgreSQL server, or an S3-compatible object store, that holds the state of its namespace's agents: sessions on either server, asynchronous runs, long-term memory and knowledge on PostgreSQL, and <a href="#artifacts">artifacts</a> on S3. Agents need no field: an Agent with a session-enabled interface uses the store serving <code>sessions</code>. Unlike a ToolProvider, the operator connects to the store itself, to check it before any data lands.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
@@ -2656,27 +2678,32 @@
 <tr>
 <td><code>spec.type</code></td>
 <td>string, required</td>
-<td><code>redis</code>: Redis, or a server with the same commands. <code>postgresql</code>: PostgreSQL 16 or later.</td>
+<td><code>redis</code>: Redis, or a server with the same commands. <code>postgresql</code>: PostgreSQL 16 or later. <code>s3</code>: an S3-compatible object store, from v0.5.</td>
 </tr>
 <tr>
 <td><code>spec.url</code></td>
 <td>string, required</td>
-<td><code>redis://host:port</code>, or <code>rediss://</code> for TLS; <code>postgresql://host:port/database</code>, with parameters such as <code>?sslmode=require</code>. No user or password in the URL. Use the Service's full name, such as <code>redis.data.svc</code>: the operator and the gates resolve it from their own namespaces.</td>
+<td><code>redis://host:port</code>, or <code>rediss://</code> for TLS; <code>postgresql://host:port/database</code>, with parameters such as <code>?sslmode=require</code>; <code>https://host/bucket</code> (or <code>http://</code>), with <code>?region=</code> when the store needs one (default <code>us-east-1</code>). No user or password in the URL. Use the Service's full name, such as <code>redis.data.svc</code>: the operator and the gates resolve it from their own namespaces.</td>
 </tr>
 <tr>
 <td><code>spec.username</code></td>
 <td>string</td>
-<td>The Redis ACL user, default <code>default</code>; the PostgreSQL role, required.</td>
+<td>The Redis ACL user, default <code>default</code>; the PostgreSQL role, required; the S3 access key ID, required.</td>
 </tr>
 <tr>
 <td><code>spec.credentialRef</code></td>
 <td><code>{name, key}</code>, required</td>
-<td>The user's password. The Secret must list <code>statestore/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
+<td>The user's password; for S3 the secret access key. The Secret must list <code>statestore/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
 </tr>
 <tr>
 <td><code>spec.serves</code></td>
 <td>list, required</td>
-<td>The state the store holds: <code>sessions</code>, <code>runs</code> and <code>memory</code> (PostgreSQL only).</td>
+<td>The state the store holds: <code>sessions</code>, <code>runs</code> and <code>memory</code> (PostgreSQL only), <code>artifacts</code> (S3, and only it).</td>
+</tr>
+<tr>
+<td><code>spec.presignedURLs</code></td>
+<td>bool</td>
+<td>S3: callers download artifacts from a presigned URL the gate redirects to, instead of through the gate. The store must be reachable from the callers.</td>
 </tr>
 <tr>
 <td><code>status.serves</code></td>
@@ -2716,11 +2743,11 @@
 </tr>
 <tr>
 <td><code>StoreNotIsolated</code></td>
-<td>Redis: the credential can read or write keys outside <code>crewkube:&lt;namespace&gt;:</code>, or run <code>KEYS</code> or <code>SCAN</code>, which list every namespace's keys. PostgreSQL: the role is a superuser, bypasses row security, may read or write all data, may create schemas, or can use another <code>crewkube_</code> schema.</td>
+<td>Redis: the credential can read or write keys outside <code>crewkube:&lt;namespace&gt;:</code>, or run <code>KEYS</code> or <code>SCAN</code>, which list every namespace's keys. PostgreSQL: the role is a superuser, bypasses row security, may read or write all data, may create schemas, or can use another <code>crewkube_</code> schema. S3: the access key can read or write objects outside <code>&lt;namespace&gt;/</code>, or list the whole bucket.</td>
 </tr>
 <tr>
 <td><code>StoreAccessDenied</code></td>
-<td>The credential cannot write under <code>crewkube:&lt;namespace&gt;:</code>, or the password is wrong. PostgreSQL: the schema <code>crewkube_&lt;namespace&gt;</code> does not exist, or the role lacks <code>USAGE</code> and <code>CREATE</code> on it.</td>
+<td>The credential cannot write under <code>crewkube:&lt;namespace&gt;:</code> (S3: <code>&lt;namespace&gt;/</code>, or cannot list or delete there), or the password is wrong. PostgreSQL: the schema <code>crewkube_&lt;namespace&gt;</code> does not exist, or the role lacks <code>USAGE</code> and <code>CREATE</code> on it.</td>
 </tr>
 <tr>
 <td><code>StoreUnreachable</code></td>
@@ -2744,6 +2771,15 @@
 <h3 id="runs">Runs<a class="headerlink" href="#runs" title="Permanent link">&para;</a></h3>
 <p>A PostgreSQL store serving <code>runs</code> holds the namespace's new asynchronous runs instead of <a href="../agentrun/">AgentRun</a> objects: <code>kubectl get agentruns</code> no longer shows them, and the gate's HTTP API (<code>GET /v1/runs</code>, <code>kubectl crewkube runs</code>) is the way to read them. The gates claim queued runs with a conditional update, as with AgentRuns; each gate marks its Pod alive every 30 seconds, and a running run whose Pod was last seen 2 minutes ago is <code>Interrupted</code>. Runs are deleted 7 days after they were accepted. Runs of a deleted Agent stay until then. The operator counts queued runs for <a href="../../concepts/agent/#ondemand">OnDemand</a> agents with the store's credential. Runs already stored as AgentRuns are not moved. Only this store keeps a runner's checkpoints, so only its <code>Interrupted</code> runs can be resumed (<code>POST /v1/runs/{id}:resume</code>).</p>
 <p>There is no in-memory store for development; one Redis or PostgreSQL Pod is enough. Whoever may change a StateStore decides where users' conversations are kept: grant that like access to Secrets. Sessions are not moved when the store changes. <code>kubectl crewkube user erase</code> deletes one user's sessions, runs, and memory records from the namespace's stores (<a href="../kubectl-plugin/">kubectl plugin</a>); on Redis it finds a user's sessions through a set per user under <code>crewkube:&lt;namespace&gt;:users:</code>, named by a digest of the user, since the credential may not <code>SCAN</code>.</p>
+<h3 id="artifacts">Artifacts<a class="headerlink" href="#artifacts" title="Permanent link">&para;</a></h3>
+<p>An <code>s3</code> store serving <code>artifacts</code> keeps the files runs write (<a href="../http-api/#artifacts">HTTP API</a>), under <code>&lt;namespace&gt;/&lt;agent&gt;/&lt;run ID&gt;/&lt;name&gt;</code> in its bucket. Any S3-compatible store works: AWS S3, Ceph, Garage, SeaweedFS, and others. Give each namespace its own access key, allowed only its prefix, for example on AWS:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span><span class="nt">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p">{</span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"s3:GetObject"</span><span class="p">,</span><span class="w"> </span><span class="s2">"s3:PutObject"</span><span class="p">,</span><span class="w"> </span><span class="s2">"s3:DeleteObject"</span><span class="p">],</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">   </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::agents/support/*"</span><span class="p">},</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="p">{</span><span class="nt">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:ListBucket"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::agents"</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">   </span><span class="nt">"Condition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"StringLike"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"s3:prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support/*"</span><span class="p">}}}]}</span>
+</span></code></pre></div>
+<p>The operator deletes the namespace's artifacts 7 days after they were written, at its check every 10 minutes, so the bucket needs no lifecycle rule. The gates hold the access key; runners never see it.</p>
 
 
 

@@ -2216,6 +2216,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a2a" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2593,6 +2604,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Artifacts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a2a" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2792,6 +2814,10 @@
 <td>Answers a tool call that waits for an <a href="../../concepts/tools/#approval">approval</a>; only an approver of its tool may, and may also read the run with <code>GET /v1/runs/{id}</code> while the call waits. Body (optional): <code>{"call": "&lt;idempotency key&gt;", "reason": "..."}</code>; without <code>call</code>, the run's only waiting call. <code>204</code>; <code>409 ApprovalNotPending</code> when no such call waits for this approver.</td>
 </tr>
 <tr>
+<td><code>GET /v1/runs/{id}/artifacts/{name}</code></td>
+<td>An <a href="#artifacts">artifact</a> the run wrote, for the caller (and user) of the run, also of a synchronous call; anyone else gets <code>404</code>. With <code>presignedURLs</code> on the store, a <code>307</code> redirect to a presigned URL valid for 15 minutes.</td>
+</tr>
+<tr>
 <td><code>POST /v1/runs/{id}:resume</code></td>
 <td>Resumes an <code>Interrupted</code> run from its runner's last checkpoint: <code>202</code> and the run is queued again. Only with a PostgreSQL run store and a runner that declares <code>checkpoints</code>; otherwise <code>409 ResumeUnsupported</code>.</td>
 </tr>
@@ -2927,6 +2953,12 @@
 <p><code>/v1/memory/{name}</code> is scoped exactly like the memory's tools: a <code>user</code> memory answers the records of the user in the user context (<code>Crewkube-User</code> from a caller with <code>assertsUser</code>, or a verified <code>Crewkube-User-Token</code>), a <code>caller</code> memory those of the caller, for requests without a user. The caller must be allowed on one of the agent's interfaces. The other partition kind is <code>403 MemoryAccessDenied</code>.</p>
 <h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
 <p><code>/v1/knowledge/{name}</code> answers only the knowledge's <code>editors</code>, any other caller <code>403 Forbidden</code>; being allowed on an interface is neither needed nor enough. A write runs the knowledge's guardrails (<code>422 GuardrailViolation</code>), and a text over 8 KiB or an invalid key is <code>400 InvalidInput</code>. In a vector knowledge, the gate embeds the text before it stores it; a failing embedding model is <code>502 ModelUnavailable</code>.</p>
+<h2 id="artifacts">Artifacts<a class="headerlink" href="#artifacts" title="Permanent link">&para;</a></h2>
+<p>Files too large for JSON travel by reference (<a href="../statestore/#artifacts">StateStore</a> <code>type: s3</code>). An interface schema marks a field with <code>"format": "crewkube-artifact"</code>; its value is a reference:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span><span class="nt">"uri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3://agents/support/summarizer/0b9e…/report.pdf"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mediaType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/pdf"</span><span class="p">,</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">48213</span><span class="p">,</span><span class="w"> </span><span class="nt">"digest"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sha256:9f2c…"</span><span class="p">}</span>
+</span></code></pre></div>
+<p>The runner writes the file through its gate, which answers the reference; the run puts it in its output. The gate refuses an output whose references the run neither wrote nor got (<code>502 InvalidOutput</code>). The caller downloads the file from <code>GET /v1/runs/{id}/artifacts/{name}</code> (the run ID is in <code>Crewkube-Run-Id</code> and in the URI). It may pass the reference on unchanged, in the input of another call of an agent of the namespace; the gate checks that the file exists, matches the reference, and belongs to the same caller (and user), else <code>400 InvalidInput</code>. Artifacts are kept 7 days, like runs. Every download is in the audit log.</p>
 <h2 id="a2a">A2A<a class="headerlink" href="#a2a" title="Permanent link">&para;</a></h2>
 <p>From v0.5, every agent also speaks <a href="https://a2a-protocol.org">A2A</a> 1.0 over JSON-RPC at <code>/a2a</code>, on the same port, token, caller checks, schemas, guardrails, budgets, and audit as the HTTP routes: each method is answered by the route it maps to.</p>
 <table>
@@ -3102,6 +3134,11 @@
 <td>503</td>
 <td><code>ModelUnavailable</code></td>
 <td>The model provider did not answer or refused, or the gate's circuit breaker is open after three failures in a row (<code>Retry-After</code>).</td>
+</tr>
+<tr>
+<td>503</td>
+<td><code>ArtifactsUnavailable</code></td>
+<td>An input names an artifact, and no artifact store serves the namespace, or it did not answer.</td>
 </tr>
 <tr>
 <td>503</td>

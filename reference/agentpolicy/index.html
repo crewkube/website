@@ -2713,6 +2713,11 @@
 <td>Ceilings. An Agent value above one is a violation; an unset value becomes the ceiling. The gate also caps every budget a caller sends at them.</td>
 </tr>
 <tr>
+<td><code>limits.maxArtifactBytes</code></td>
+<td>quantity, from v0.5</td>
+<td>Ceiling of the Agent's <code>limits.maxArtifactBytes</code> (default 100Mi counts). The gate never stores a larger <a href="../http-api/#artifacts">artifact</a>.</td>
+</tr>
+<tr>
 <td><code>sessions.enforcement</code></td>
 <td><code>Hard</code> or <code>Soft</code>, required</td>
 <td></td>
