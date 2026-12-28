@@ -2744,8 +2744,13 @@
 </tr>
 <tr>
 <td><code>memory.maxRetention</code></td>
-<td>duration, required</td>
+<td>duration</td>
 <td>The longest <code>retention.ttl</code> of an <a href="../agentmemory/">AgentMemory</a> a covered Agent may use (default ttl 90 days counts). The gate also keeps no record longer, whatever the memory says.</td>
+</tr>
+<tr>
+<td><code>memory.maxRecords</code></td>
+<td>int, 1–10000000, from v0.5</td>
+<td>The most records of an AgentMemory a covered Agent may use, all partitions: a memory without <code>maxRecords</code> or with a higher one is a violation. The gate also refuses saves over it (<code>MemoryFull</code>). A <code>memory</code> rule names <code>maxRetention</code>, <code>maxRecords</code>, or both.</td>
 </tr>
 <tr>
 <td><code>runtime.enforcement</code></td>

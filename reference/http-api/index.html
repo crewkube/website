@@ -2850,6 +2850,10 @@
 <td>Deletes one record: <code>{"deleted": &lt;key&gt;}</code>, or <code>404</code>.</td>
 </tr>
 <tr>
+<td><code>POST /v1/knowledge/{name}/records</code></td>
+<td>Imports JSON Lines, one <code>{"key", "text", "source"?, "tags"?}</code> per line, at most 32 MiB: <code>{"created", "updated"}</code>. A malformed line is <code>400</code> and writes nothing; a refused record stops the import with its error.</td>
+</tr>
+<tr>
 <td><code>POST /a2a</code></td>
 <td>The <a href="#a2a">A2A adapter</a>: A2A 1.0 over JSON-RPC.</td>
 </tr>

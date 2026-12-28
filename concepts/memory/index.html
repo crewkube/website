@@ -2835,11 +2835,11 @@
 </tr>
 <tr>
 <td><code>search</code></td>
-<td><code>fulltext</code> needs no model and works the same in every language: a record matches when it contains a word of the query. <code>vector</code> searches by meaning: an <code>embedding</code> model of a <a href="../models/">ModelProvider</a> turns records and queries into vectors, which PostgreSQL keeps with pgvector and Redis in its Query Engine.</td>
+<td><code>fulltext</code> needs no model and works the same in every language: a record matches when it contains a word of the query. <code>vector</code> searches by meaning: an <code>embedding</code> model of a <a href="../models/">ModelProvider</a> turns records and queries into vectors, which PostgreSQL keeps with pgvector and Redis in its Query Engine. Once the memory holds records its embedding is fixed: a new model needs a new memory.</td>
 </tr>
 <tr>
 <td><code>retention</code></td>
-<td>Records expire after <code>ttl</code>; a full partition drops its oldest records.</td>
+<td>Records expire after <code>ttl</code>; a full partition drops its oldest records. The optional <code>maxRecords</code> bounds the whole memory: once full, saves are refused and nothing is dropped.</td>
 </tr>
 <tr>
 <td><code>guardrails</code></td>
@@ -2852,7 +2852,7 @@
 </tbody>
 </table>
 <h3 id="how-an-agent-uses-it">How an agent uses it<a class="headerlink" href="#how-an-agent-uses-it" title="Permanent link">&para;</a></h3>
-<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>; with <code>read</code> access only the first. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. For a user-partitioned memory, an agent working for alice reads and writes only alice's records. An injection may still influence what it saves or deletes in that partition.</p>
+<p>The agent sees three tools per memory: <code>customer_search</code>, <code>customer_save</code>, and <code>customer_forget</code>; with <code>read</code> access only the first. Its instructions or a skill say what is worth remembering. The tools take a query or a text, never a user: the gate picks the partition from the run. Each hit comes with its age and, for a query, a score from 0 to 1; <code>minScore</code> leaves weak hits out. For a user-partitioned memory, an agent working for alice reads and writes only alice's records. An injection may still influence what it saves or deletes in that partition.</p>
 <p>Each record keeps its text, its kind (<code>fact</code>, <code>preference</code>, or <code>episode</code>), when it was written and expires, and which agent, revision, and run wrote it. Users read and delete their own records at <code>/v1/memory/{name}</code> (<a href="../../reference/http-api/#memory">HTTP API</a>). All fields: <a href="../../reference/agentmemory/">AgentMemory reference</a>.</p>
 <h3 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2898,7 +2898,7 @@
 <tbody>
 <tr>
 <td><code>editors</code></td>
-<td>The ServiceAccounts that may write records, such as a sync job from Git or an editing tool. Agents are never editors.</td>
+<td>The ServiceAccounts that may write records, such as a sync job from Git or an editing tool, one record at a time or as a JSON Lines import (<code>kubectl crewkube knowledge import</code>). Records may carry tags that the search tool filters by. Agents are never editors.</td>
 </tr>
 <tr>
 <td><code>access</code></td>

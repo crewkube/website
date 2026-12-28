@@ -2639,6 +2639,11 @@
 <td>For <code>search: vector</code>, required then: <code>provider</code>, <code>model</code>, <code>dimensions</code>, as for an <a href="../agentmemory/">AgentMemory</a>. An editor's write is embedded too and charged to no run; an agent's search is charged to its run.</td>
 </tr>
 <tr>
+<td><code>spec.minScore</code></td>
+<td>number, 0–1</td>
+<td>Hits of a search with a query that score below it are left out, as for an <a href="../agentmemory/#scores">AgentMemory</a>. Default 0.</td>
+</tr>
+<tr>
 <td><code>spec.maxRecords</code></td>
 <td>int, 1–100000</td>
 <td>The most records the knowledge keeps. A write of a new key over it is refused (<code>409 KnowledgeFull</code>); updating an existing key always works. Default 10000.</td>
@@ -2668,6 +2673,11 @@
 <td>int</td>
 <td>Agents that name the knowledge and are granted access.</td>
 </tr>
+<tr>
+<td><code>status.records</code></td>
+<td>int</td>
+<td>The records in the store, counted by the operator as for an <a href="../agentmemory/">AgentMemory</a>. Above 0, the <code>embedding</code> cannot change: use a new knowledge.</td>
+</tr>
 </tbody>
 </table>
 <p>An Agent names the knowledge in <a href="../agent/"><code>spec.knowledge</code></a>. It needs a ready <a href="../statestore/">StateStore</a> serving <code>memory</code> in the namespace (else <code>MemoryStoreUnavailable</code>), and for vector search one with <code>status.vectorSearch</code> (else <code>StoreUnsuitable</code>). A knowledge that is missing or does not grant the Agent access holds it back (<code>KnowledgeAccessDenied</code>).</p>
@@ -2684,8 +2694,8 @@
 <tbody>
 <tr>
 <td><code>&lt;name&gt;_search</code></td>
-<td><code>query</code> (words; empty returns the newest), <code>limit</code> (1–20, default 5)</td>
-<td><code>{"records": [{key, text, source, updated}]}</code>, best match first, expired records left out</td>
+<td><code>query</code> (words; empty returns the newest), optional <code>tags</code> (at most 16), <code>limit</code> (1–20, default 5)</td>
+<td><code>{"records": [{key, text, source, updated, tags, score}]}</code>, best match first, expired records left out; with <code>tags</code>, only records that carry every one of them; <code>score</code> only for a query (<a href="../agentmemory/#scores">Scores</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -2696,7 +2706,11 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"text": "The pro plan costs 20 EUR a month.", "source": "https://example.com/pricing"}'</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>http://support.support/v1/knowledge/billing/records/pro-price
 </span></code></pre></div>
-<p>A record has a <code>key</code> chosen by the editor (1–128 letters, digits, dots, dashes, or underscores), a <code>text</code> of at most 8 KiB, and an optional <code>source</code> such as a document link. Writing the same key again replaces the record, so a sync job can repeat its import without duplicates. Each record keeps its provenance: the editor, the time of the write, the SHA-256 <code>digest</code> of its text, and the <code>previous</code> digest of the version it replaced. Records live in the table <code>knowledge_records</code> of the namespace's schema.</p>
+<p>A record has a <code>key</code> chosen by the editor (1–128 letters, digits, dots, dashes, or underscores), a <code>text</code> of at most 8 KiB, an optional <code>source</code> such as a document link, and optional <code>tags</code> (at most 16, each like a key) that the search tool filters by. Writing the same key again replaces the record, so a sync job can repeat its import without duplicates. Each record keeps its provenance: the editor, the time of the write, the SHA-256 <code>digest</code> of its text, and the <code>previous</code> digest of the version it replaced. Records live in the table <code>knowledge_records</code> of the namespace's schema.</p>
+<p>To write many records at once, an editor posts <a href="https://jsonlines.org/">JSON Lines</a>, one record <code>{"key", "text", "source"?, "tags"?}</code> per line, to <code>POST /v1/knowledge/{name}/records</code>, or uses the <a href="../kubectl-plugin/">plugin</a>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span>knowledge<span class="w"> </span>import<span class="w"> </span>support<span class="w"> </span>billing<span class="w"> </span>--caller<span class="w"> </span>billing-sync<span class="w"> </span>-f<span class="w"> </span>billing.jsonl<span class="w"> </span>-n<span class="w"> </span>support
+</span></code></pre></div>
+<p>Every line is checked first, so a malformed line writes nothing. Then the records are written in order, each like a <code>PUT</code> of its key; a refused record (a guardrail, <code>maxRecords</code>) stops the import, and the answer says how many were created and updated before it. A repeated import updates the same keys.</p>
 
 
 

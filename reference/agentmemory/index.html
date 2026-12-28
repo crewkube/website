@@ -1926,6 +1926,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2458,6 +2475,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2655,7 +2689,12 @@
 <tr>
 <td><code>spec.embedding.dimensions</code></td>
 <td>int, 1–4096</td>
-<td>The length of the vectors, sent with every request. Stored vectors keep their length: to change model or dimensions, use a new memory.</td>
+<td>The length of the vectors, sent with every request. Stored vectors keep their length: once <code>status.records</code> is above 0, the API server refuses any change, addition, or removal of <code>embedding</code>; use a new memory.</td>
+</tr>
+<tr>
+<td><code>spec.minScore</code></td>
+<td>number, 0–1</td>
+<td>Hits of a search with a query that score below it are left out. Default 0: every match. See <a href="#scores">Scores</a>.</td>
 </tr>
 <tr>
 <td><code>spec.retention.ttl</code></td>
@@ -2666,6 +2705,11 @@
 <td><code>spec.retention.maxRecordsPerPartition</code></td>
 <td>int, 1–100000</td>
 <td>The most records one user or caller keeps; a save over it drops the oldest. Default 1000.</td>
+</tr>
+<tr>
+<td><code>spec.maxRecords</code></td>
+<td>int, 1–10000000</td>
+<td>The most records of the memory, all partitions together. A save over it is refused with a <code>MemoryFull</code> tool error and drops nothing. Default: no limit. An <a href="../agentpolicy/">AgentPolicy</a> <code>memory.maxRecords</code> caps it.</td>
 </tr>
 <tr>
 <td><code>spec.guardrails[]</code></td>
@@ -2681,6 +2725,11 @@
 <td><code>status.usedBy</code></td>
 <td>int</td>
 <td>Agents that name the memory and are granted access.</td>
+</tr>
+<tr>
+<td><code>status.records</code></td>
+<td>int</td>
+<td>The records in the store, all partitions, counted by the operator every 10 minutes (every minute while it is 0 and an Agent uses the memory).</td>
 </tr>
 </tbody>
 </table>
@@ -2699,12 +2748,12 @@
 <tr>
 <td><code>&lt;name&gt;_search</code></td>
 <td><code>query</code> (words; empty returns the newest), optional <code>kind</code>, <code>limit</code> (1–20, default 5)</td>
-<td><code>{"records": [{id, kind, text, saved}]}</code> of the run's partition, best match first, expired records left out</td>
+<td><code>{"records": [{id, kind, text, created, score}]}</code> of the run's partition, best match first, expired records left out; <code>created</code> is an RFC 3339 time, <code>score</code> is present only for a query</td>
 </tr>
 <tr>
 <td><code>&lt;name&gt;_save</code></td>
 <td><code>text</code> (at most 2 KiB), <code>kind</code>: <code>fact</code>, <code>preference</code>, or <code>episode</code></td>
-<td><code>{"id"}</code>; <code>readWrite</code> only</td>
+<td><code>{"id"}</code>, or a <code>MemoryFull</code> tool error at <code>maxRecords</code>; <code>readWrite</code> only</td>
 </tr>
 <tr>
 <td><code>&lt;name&gt;_forget</code></td>
@@ -2714,6 +2763,8 @@
 </tbody>
 </table>
 <p>In a vector memory, every save and every search with a query first asks the embedding model for the text's vector; its tokens and cost count against the run's budget, with the embedding model's <a href="../modelprovider/">pricing</a>. A failing embedding model is a <code>ToolFailed</code> tool error. Without a query, a search lists the newest records and calls no model.</p>
+<h3 id="scores">Scores<a class="headerlink" href="#scores" title="Permanent link">&para;</a></h3>
+<p>A search with a query scores each hit from 0 to 1. In a <code>fulltext</code> memory the score is the share of the query's words the record contains (a word counts when a record word starts with it); in a <code>vector</code> memory it is the cosine similarity mapped to 0–1, <code>(1 + cos) / 2</code>. Hits are ordered by score, best first, and <code>spec.minScore</code> drops the rest. Scores of the two search kinds are not comparable.</p>
 <p>No tool takes a user, owner, or namespace. An Agent with a tool whose name starts with a memory's name and an underscore is not rolled out (<code>InvalidTool</code>).</p>
 <h2 id="records">Records<a class="headerlink" href="#records" title="Permanent link">&para;</a></h2>
 <p>Each record keeps its text and kind, in a vector memory its embedding, when it was saved and expires, and its provenance: the agent, its revision (the <code>status.configDigest</code> of the Agent), the run ID, and the session ID for a session turn. Records live in the table <code>memory_records</code> of the namespace's schema; a platform team can find and delete what one revision wrote there. Expired records are left out of every search and deleted within 10 minutes.</p>
