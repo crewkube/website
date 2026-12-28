@@ -2237,6 +2237,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v04-to-v05" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.4 to v0.5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v03-to-v04" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2461,6 +2472,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v04-to-v05" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.4 to v0.5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v03-to-v04" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2618,6 +2640,31 @@
 <li><strong>v1alpha1</strong>: no compatibility guarantee; fields may change between releases.</li>
 <li><strong>v1beta1</strong>: replaces <code>v1alpha1</code> without conversion: reapply your resources with <code>apiVersion: crewkube.com/v1beta1</code>. From then on, CrewKube follows the <a href="https://kubernetes.io/docs/reference/using-api/deprecation-policy/">Kubernetes API deprecation policy</a>, with conversion to later versions.</li>
 </ul>
+<h2 id="upgrading-from-v04-to-v05">Upgrading from v0.4 to v0.5<a class="headerlink" href="#upgrading-from-v04-to-v05" title="Permanent link">&para;</a></h2>
+<p>v0.5 adds no kinds, only fields (<code>model.serverTools</code>, <code>allowedCallers[].issuer</code>, <code>limits.maxArtifactBytes</code>, the AgentPolicy <code>egress</code> rule, StateStore <code>type: s3</code>, ToolProvider <code>protocol: a2a</code> and URLs outside the cluster, memory and knowledge <code>minScore</code> and <code>maxRecords</code>); every v0.4 resource stays valid.</p>
+<ol>
+<li>
+<p><strong>CRDs first, then the chart</strong>, as from v0.1 to v0.2 below, with version <code>0.5.0</code>. <a href="../../getting-started/upgrade/">Upgrade</a> walks through every step.</p>
+</li>
+<li>
+<p><strong>Every agent rolls out once.</strong> The runtime contract moved to <code>0.5</code>. The gate also runs <code>0.4</code> runners, so a custom <code>spec.runner.image</code> keeps working; storing artifacts needs a <code>0.5</code> runner.</p>
+</li>
+<li>
+<p><strong>Provider-run tools are refused.</strong> The gate now reads every model request and refuses tools the provider runs itself, such as <code>web_search</code> or <code>code_execution</code>, with <code>ServerToolNotAllowed</code> (<code>502</code> to the caller) unless the Agent lists them in <a href="../agent/"><code>model.serverTools</code></a>. Nano never sends them; a custom runner that does needs the field.</p>
+</li>
+<li>
+<p><strong>Every agent speaks MCP and A2A.</strong> <code>/mcp</code> and <code>/a2a</code> serve the same interfaces to the same callers, with the same checks, as the HTTP routes. No caller gains access; a caller the interfaces admit can now also use an MCP or A2A client.</p>
+</li>
+<li>
+<p><strong>New chart values.</strong> <code>clusterDomain</code> (default <code>cluster.local</code>) decides which URLs are in the cluster; set it if your cluster uses another domain. <code>egressGateway.privateNetworks</code> and <code>egressGateway.caBundle</code> let the <a href="../toolprovider/#servers-outside-the-cluster">egress gateway</a> reach servers in a private network outside the cluster. <code>userIssuers[]</code> gain <code>name</code> and <code>groupsClaim</code> for callers outside the cluster.</p>
+</li>
+<li>
+<p><strong>Memory.</strong> The operator counts each AgentMemory's and AgentKnowledge's records (<code>status.records</code>); once it is above zero, <code>embedding</code> can no longer change: create a new memory for another embedding model.</p>
+</li>
+<li>
+<p><strong>RBAC.</strong> The operator's rights are unchanged; <code>crewkube-author</code> covers the new fields.</p>
+</li>
+</ol>
 <h2 id="upgrading-from-v03-to-v04">Upgrading from v0.3 to v0.4<a class="headerlink" href="#upgrading-from-v03-to-v04" title="Permanent link">&para;</a></h2>
 <p>v0.4 only adds fields and kinds (<code>AgentProfile</code>, <code>AgentMemory</code>, <code>AgentKnowledge</code>); every v0.3 resource stays valid.</p>
 <ol>
