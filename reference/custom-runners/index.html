@@ -1758,6 +1758,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#coding-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coding agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2515,6 +2526,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#coding-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coding agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2641,7 +2663,7 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/team/pydantic-ai-runner:1.0.0</span>
 </span></code></pre></div>
-<p>The repository has a complete example in Python on Pydantic AI, <a href="https://github.com/crewkube/crewkube/tree/main/runners/pydantic-ai"><code>runners/pydantic-ai/</code></a> (about 250 lines). It passes the contract tests and runs in the end-to-end tests. It is an example to copy, not a supported CrewKube component.</p>
+<p>The repository has a complete example in Python on Pydantic AI, <a href="https://github.com/crewkube/crewkube/tree/main/runners/pydantic-ai"><code>runners/pydantic-ai/</code></a> (about 250 lines). It passes the contract tests and runs in the end-to-end tests. It is an example to copy, not a supported CrewKube component. A second example, <a href="https://github.com/crewkube/crewkube/tree/main/runners/codex"><code>runners/codex/</code></a>, runs a coding agent: see <a href="#coding-agents">Coding agents</a>.</p>
 <h2 id="what-the-image-must-do">What the image must do<a class="headerlink" href="#what-the-image-must-do" title="Permanent link">&para;</a></h2>
 <p>The runner listens on <code>127.0.0.1:8081</code> only; the gate reaches it over loopback.</p>
 <table>
@@ -2681,11 +2703,11 @@
 <p><strong>Streaming.</strong> A runner that declares <code>streaming</code> also serves <code>POST /v1/execute/stream</code> with the same request. It answers <code>200</code> with <code>text/event-stream</code>: <code>delta</code> events <code>{"text": …}</code> as the model writes, for display only, then exactly one <code>result</code> event with the execute answer or one <code>error</code> event with a problem. A failure before the first event may be a plain problem. The gate calls it only when a caller asks for a stream; without the capability, the caller's stream carries the final output alone.</p>
 <p><strong>Errors.</strong> Answer with a problem (<code>application/problem+json</code>, <code>{"title", "status", "code", "detail"}</code>): <code>ModelUnavailable</code> (503) when the model fails, <code>BudgetExceeded</code> (422) at a limit, <code>DeadlineExceeded</code> (504), <code>InvalidOutput</code> (502). When the tool route answers with a problem, end the execution and pass that problem on unchanged.</p>
 <p><strong>Isolation.</strong> Keep nothing between executions, and keep concurrent executions apart: no per-request state in globals. A runner that cannot do that declares <code>maxConcurrency: 1</code>.</p>
-<p><strong>Image.</strong> Agent Pods run as non-root with a read-only root filesystem: give the image a numeric <code>USER</code> and write nothing at run time.</p>
+<p><strong>Image.</strong> Agent Pods run as non-root with a read-only root filesystem: give the image a numeric <code>USER</code>. The only writable directory is <code>/workspace</code> (an <code>emptyDir</code> of at most 1 GiB, contract <code>0.5</code>), for files an execution works on; it lives as long as the Pod, so delete what an execution leaves behind.</p>
 <h2 id="models-and-tools">Models and tools<a class="headerlink" href="#models-and-tools" title="Permanent link">&para;</a></h2>
 <p>Every outbound call goes to the gate with the execution token, never to the internet. The runner never holds a credential.</p>
 <ul>
-<li><strong>Models.</strong> Point the library's provider SDK at the configuration's <code>model.baseURL</code> and use the execution token as its API key. The gate swaps it for the real key. <code>protocol</code> says which API to speak: <code>openai-chat</code> (Chat Completions) or <code>anthropic-messages</code>. Turn off the SDK's own retries, so the budget and the deadline count every call.</li>
+<li><strong>Models.</strong> Point the library's provider SDK at the configuration's <code>model.baseURL</code> and use the execution token as its API key. The gate swaps it for the real key. <code>protocol</code> says which API to speak: <code>openai-chat</code> (Chat Completions) or <code>anthropic-messages</code>. A runner that speaks only OpenAI's Responses API declares the protocol <code>openai-responses</code> and sends <code>POST {baseURL}/responses</code> to an <code>openai-chat</code> provider (contract <code>0.5</code>); the gate forwards it like a chat call. Providers that serve no Responses API, such as Gemini and many OpenAI-compatible servers, answer it with an error. Turn off the SDK's own retries, so the budget and the deadline count every call.</li>
 <li><strong>Tools, over HTTP.</strong> <code>GET {gateURL}/internal/tools</code> lists the agent's tools with their JSON Schemas; <code>POST {gateURL}/internal/tools/{name}/invoke</code> with <code>{"arguments": …}</code> calls one. Register each as a function tool of the library. An answer <code>{"error": …}</code> is a result the model should see; a problem ends the execution.</li>
 <li>
 <p><strong>Tools, over MCP.</strong> A library that takes tools from MCP servers connects to <code>{gateURL}/internal/mcp</code> (Streamable HTTP) with <code>Authorization: Bearer &lt;executionToken&gt;</code>, one connection per execution. It gives the same tools with the same checks. A tool error comes back as an <code>isError</code> result; a problem that ends the execution comes back as a JSON-RPC error with code <code>-32000</code> and the problem in its data. The Pydantic AI example uses this form.</p>
@@ -2713,6 +2735,32 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>make<span class="w"> </span>contract<span class="w"> </span><span class="nv">COMMAND</span><span class="o">=</span><span class="s2">"python runner.py"</span><span class="w">                                  </span><span class="c1"># a local process, while you write it</span>
 </span></code></pre></div>
 <p>With <code>COMMAND</code>, the configuration's path is in the environment variable <code>CREWKUBE_AGENT_CONFIG</code>; read it there when it is set. The tests skip what a runner does not declare, such as streaming.</p>
+<h2 id="coding-agents">Coding agents<a class="headerlink" href="#coding-agents" title="Permanent link">&para;</a></h2>
+<p>A headless coding agent, such as OpenAI's Codex CLI or Claude Code, runs as a custom runner when a small wrapper serves the runner routes and starts the agent once per execution. The wrapper points the agent's model at the gate's model route and its MCP client at the tool route over MCP, so the agent's own loop, shell, and file edits stay inside the Pod while every model and tool call goes through the gate.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">spec</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/team/codex-runner:1.0.0</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">workload</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span><span class="w">                   </span><span class="c1"># one Pod per run: every run starts with an empty /workspace</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">runtimeClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gvisor</span><span class="w">    </span><span class="c1"># a sandbox for the commands the agent runs</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">runner</span><span class="p">:</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nt">limits</span><span class="p">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">          </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1Gi</span>
+</span></code></pre></div>
+<ul>
+<li><strong>Sandbox.</strong> The agent runs commands the model chooses. Run it in <code>Job</code> mode, so no two runs share a Pod, and on a sandboxing RuntimeClass (gVisor, Kata) where the cluster has one. The agent's own sandbox can stay off: the Pod has no credentials, reaches nothing but its gate, and has a read-only root filesystem.</li>
+<li><strong>Provider-run tools.</strong> Turn off the agent's web search: the gate refuses a model request that carries it (<code>ServerToolNotAllowed</code>) unless the Agent lists it in <code>model.serverTools</code>. Tools the agent runs itself (shell, file edits) are plain function tools to the gate.</li>
+<li><strong>The execution token.</strong> Keep it out of the agent's environment, because the agent's commands could read it. The Codex example starts a loopback proxy per execution that adds the token to each call and watches the gate's answers, so a refused call ends the execution with the gate's problem.</li>
+</ul>
+<p><strong>Codex.</strong> <a href="https://github.com/crewkube/crewkube/tree/main/runners/codex"><code>runners/codex/</code></a> is a Go wrapper around <code>codex exec</code> (the CLI release binary, pinned by checksum). It writes a <code>config.toml</code> per execution: a model provider with <code>wire_api = "responses"</code> and no retries, the gate's tool route as the MCP server <code>crewkube</code>, approvals off, the Agent's instructions as <code>developer_instructions</code>, and web search off. It passes the interface's output schema with <code>--output-schema</code> and answers the last message as the output. It passes the contract tests (no sessions, streaming, or checkpoints) and runs in the end-to-end tests in <code>Job</code> mode. Build it from the repository root: <code>docker build -f runners/codex/Dockerfile .</code>.</p>
+<p><strong>Claude Code.</strong> CrewKube ships no Claude Code image: the Claude Agent SDK, which bundles Claude Code, is governed by Anthropic's Commercial Terms of Service. A wrapper on the SDK (<code>claude-agent-sdk</code> for Python, <code>@anthropic-ai/claude-agent-sdk</code> for TypeScript) follows the same pattern, with an Agent whose ModelProvider has <code>type: anthropic</code> and a runner that declares the protocol <code>anthropic-messages</code>:</p>
+<ul>
+<li><code>env</code> with <code>ANTHROPIC_BASE_URL</code> set to the configuration's <code>model.baseURL</code> and <code>ANTHROPIC_API_KEY</code> set to the execution token (or a loopback proxy, as in the Codex example);</li>
+<li><code>mcp_servers={"crewkube": {"type": "http", "url": gateURL + "/internal/mcp", "headers": {"Authorization": "Bearer " + token}}}</code> and <code>allowed_tools=["mcp__crewkube__*"]</code>;</li>
+<li><code>disallowed_tools=["WebSearch", "WebFetch"]</code>, a <code>system_prompt</code> from the Agent's instructions, <code>max_turns</code>, and <code>cwd</code> in a fresh directory under <code>/workspace</code>;</li>
+<li><code>output_format={"type": "json_schema", "schema": outputSchema}</code>, answering the result message's <code>structured_output</code>.</li>
+</ul>
 
 
 

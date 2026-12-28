@@ -2759,7 +2759,7 @@
 <h3 id="custom-runners">Custom runners<a class="headerlink" href="#custom-runners" title="Permanent link">&para;</a></h3>
 <div class="admonition info">
 <p class="admonition-title">Advanced</p>
-<p>Custom runners are supported from v0.3. <a href="../../reference/custom-runners/">Custom runners</a> describes how to write one; the repository has a working example on Pydantic AI.</p>
+<p>Custom runners are supported from v0.3. <a href="../../reference/custom-runners/">Custom runners</a> describes how to write one; the repository has working examples on Pydantic AI and, for coding agents, on the Codex CLI.</p>
 </div>
 <figure id="figure-8-4">
   <img alt="Runner ecosystem: every runner implements the runtime contract under the gate" src="../../assets/diagrams/runner-ecosystem.svg" />
@@ -2857,7 +2857,7 @@
 </tr>
 </tbody>
 </table>
-<p>Contract tests check a runner image against the contract; the built-in runner and the Pydantic AI example pass them on every build. <code>make contract IMAGE=&lt;image&gt;</code> runs the same suite against any runner image; see <a href="../../reference/custom-runners/">Custom runners</a>.</p>
+<p>Contract tests check a runner image against the contract; the built-in runner and the Pydantic AI and Codex examples pass them on every build. <code>make contract IMAGE=&lt;image&gt;</code> runs the same suite against any runner image; see <a href="../../reference/custom-runners/">Custom runners</a>.</p>
 <h2 id="skills">Skills<a class="headerlink" href="#skills" title="Permanent link">&para;</a></h2>
 <p>Every runner receives the agent's <a href="../skills/">skills</a> as read-only files and places them where its agent loop expects them. The built-in runner loads instructions and reference files; runners with code execution may also run skill scripts.</p>
 
