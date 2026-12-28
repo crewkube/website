@@ -3045,6 +3045,10 @@
 <td>Every other Agent of the namespace with these labels; <code>{}</code> allows them all. For a guard agent that serves every agent a policy covers. Not with <code>assertsUser</code>.</td>
 </tr>
 <tr>
+<td><code>issuer</code></td>
+<td><code>{name, groups}</code>, from v0.5: callers outside the cluster with an OAuth bearer token of the trusted issuer <code>name</code> (the chart's <code>userIssuers</code>), issued for the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>; with <code>groups</code>, only users in one of them (the issuer's <code>groupsClaim</code>). The token's user is the caller and a verified user context. An issuer the chart does not name: <code>IssuerNotFound</code>. Not with <code>assertsUser</code>, and not on a Flow. See <a href="../../concepts/security/#callers-outside-the-cluster">Callers outside the cluster</a>.</td>
+</tr>
+<tr>
 <td><code>assertsUser</code></td>
 <td>Trusts the caller to send a user context (<code>Crewkube-User</code>). From any other caller, a call with one is refused with <code>403 Forbidden</code>.</td>
 </tr>

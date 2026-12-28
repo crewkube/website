@@ -2227,6 +2227,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MCP
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2593,6 +2604,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        MCP
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2724,7 +2746,7 @@
 
 
 <h1 id="http-api">HTTP API<a class="headerlink" href="#http-api" title="Permanent link">&para;</a></h1>
-<p>Every agent's Service listens on port 80. Every route except <code>/health/*</code> needs <code>Authorization: Bearer &lt;ServiceAccount token&gt;</code> with the audience <code>crewkube.com/&lt;namespace of the agent&gt;</code>.</p>
+<p>Every agent's Service listens on port 80. Every route except <code>/health/*</code> and <code>/.well-known/oauth-protected-resource</code> needs <code>Authorization: Bearer &lt;ServiceAccount token&gt;</code> with the audience <code>crewkube.com/&lt;namespace of the agent&gt;</code>, or, for an <a href="../../concepts/security/#callers-outside-the-cluster">issuer caller</a>, a token of that issuer with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2808,6 +2830,14 @@
 <tr>
 <td><code>GET /.well-known/agent-card.json</code></td>
 <td>The A2A agent card, with one skill per interface version the caller may call.</td>
+</tr>
+<tr>
+<td><code>POST /mcp</code></td>
+<td>The <a href="#mcp">MCP adapter</a>: the interfaces as MCP tools.</td>
+</tr>
+<tr>
+<td><code>GET /.well-known/oauth-protected-resource</code></td>
+<td>OAuth protected resource metadata (RFC 9728) for <a href="../../concepts/security/#callers-outside-the-cluster">callers outside the cluster</a>, when an interface admits an issuer's callers: <code>resource</code> is the audience their token needs, <code>authorization_servers</code> the issuers. Else <code>404</code>.</td>
 </tr>
 <tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
@@ -2929,7 +2959,14 @@
 </tr>
 </tbody>
 </table>
-<p>Not offered: streaming (<code>SendStreamingMessage</code>, <code>SubscribeToTask</code>), push notifications, <code>ListTasks</code> (use <code>GET /v1/runs</code>), the extended agent card, and messages to an existing task (a task is one call). User context and call chain go in the same headers as over HTTP.</p>
+<p>Not offered: streaming (<code>SendStreamingMessage</code>, <code>SubscribeToTask</code>), push notifications, <code>ListTasks</code> (use <code>GET /v1/runs</code>), the extended agent card, and messages to an existing task (a task is one call). User context and call chain go in the same headers as over HTTP. When an interface admits an issuer's callers, the card declares the issuer as an OpenID Connect security scheme.</p>
+<h2 id="mcp">MCP<a class="headerlink" href="#mcp" title="Permanent link">&para;</a></h2>
+<p>From v0.5, every agent is also an MCP server at <code>/mcp</code> (Streamable HTTP, MCP 2026-07-28 and 2025-11-25, stateless), on the same token, caller checks, schemas, guardrails, budgets, and audit as the HTTP routes:</p>
+<ul>
+<li><code>tools/list</code> offers one tool <code>&lt;name&gt;_&lt;version&gt;</code> per interface version the caller may call, with its description and input schema, and its output schema when that is an object. Interfaces with a <a href="#sessions">session</a>, or whose input is not a JSON object, are not offered: MCP is stateless here, and its tools take objects.</li>
+<li><code>tools/call</code> is the synchronous HTTP call. The output comes as JSON text and, when it is an object, as <code>structuredContent</code>; any refusal or failure (<code>InvalidInput</code>, <code>GuardrailViolation</code>, a failed run) is a result with <code>isError: true</code> carrying the problem, so a model can act on it.</li>
+<li>Asynchronous runs and sessions go over HTTP or <a href="#a2a">A2A</a>. Without a valid token the answer is <code>401</code>, with <code>WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource"</code> when an interface admits an issuer's callers.</li>
+</ul>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>

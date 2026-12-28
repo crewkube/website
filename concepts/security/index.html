@@ -1334,6 +1334,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="User context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callers-outside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Callers outside the cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2591,6 +2608,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="User context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#callers-outside-the-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Callers outside the cluster
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2899,6 +2933,23 @@
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">usernameClaim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred_username</span><span class="w">  </span><span class="c1"># default sub</span>
 </span></code></pre></div>
 <p>The operator reads each issuer's signing keys (again every 10 minutes) and gives them to the gates, so agent Pods never reach the login system and rotated keys apply without restarts. An interface with <code>requireVerifiedUser: true</code> refuses calls without such a token. The token goes on only to peer agents, whose gates check it again; services and MCP servers get the username, never the token.</p>
+<h3 id="callers-outside-the-cluster">Callers outside the cluster<a class="headerlink" href="#callers-outside-the-cluster" title="Permanent link">&para;</a></h3>
+<p>From v0.5 there are two ways in from outside, and both end in the same <code>allowedCallers</code>. CrewKube creates no Ingress: the platform exposes the agent's Service as it exposes any other.</p>
+<ul>
+<li><strong>Through an API gateway</strong> or a front end that logs users in: it is an ordinary caller with its own ServiceAccount token and <code>assertsUser</code>, and names the user in <code>Crewkube-User</code>.</li>
+<li><strong>Directly, with the user's own token</strong>, as an MCP client or any OAuth 2.1 client does. Give the issuer a <code>name</code> in the chart's values, and admit its users on an interface:</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">userIssuers</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">login</span><span class="w">                        </span><span class="c1"># for allowedCallers[].issuer</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">issuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://login.example.com</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">audience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube</span><span class="w">                 </span><span class="c1"># for Crewkube-User-Token</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">usernameClaim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferred_username</span><span class="w">  </span><span class="c1"># default sub</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">groupsClaim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">groups</span><span class="w">                </span><span class="c1"># default groups</span>
+</span></code></pre></div>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">allowedCallers</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">issuer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="nv">login</span><span class="p p-Indicator">,</span><span class="nt"> groups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">support</span><span class="p p-Indicator">]}</span><span class="w">   </span><span class="c1"># without groups: every user of the issuer</span>
+</span></code></pre></div>
+<p>The client sends <code>Authorization: Bearer &lt;token&gt;</code>, a token of that issuer for the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>, so a token for one agent opens no other. The gate checks signature, expiry, audience, and group; the token's user is then both the caller (<code>issuer:&lt;name&gt;:&lt;username&gt;</code> in runs and audit) and a verified user context, and the token itself goes no further. The agent serves the OAuth protected resource metadata at <code>/.well-known/oauth-protected-resource</code> (the audience as <code>resource</code>, the issuers as <code>authorization_servers</code>), and its MCP adapter answers <code>401</code> with a <code>WWW-Authenticate</code> header that points there, so MCP clients find where to log in.</p>
 
 
 
