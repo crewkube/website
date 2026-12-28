@@ -1744,6 +1744,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#a2a-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A2A agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#servers-outside-the-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2439,6 +2450,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#a2a-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A2A agents
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#servers-outside-the-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2586,7 +2608,7 @@
 <tr>
 <td><code>spec.protocol</code></td>
 <td>string, required</td>
-<td><code>mcp</code>: MCP over Streamable HTTP, version 2026-07-28 with a fallback to 2025-11-25. (<code>a2a</code> is refused with <code>UnsupportedProtocol</code> until v0.5.)</td>
+<td><code>mcp</code>: MCP over Streamable HTTP, version 2026-07-28 with a fallback to 2025-11-25. <code>a2a</code> (from v0.5): an <a href="#a2a-agents">A2A agent</a> that CrewKube does not run, A2A 1.0 over JSON-RPC.</td>
 </tr>
 <tr>
 <td><code>spec.serviceRef</code></td>
@@ -2596,7 +2618,7 @@
 <tr>
 <td><code>spec.path</code></td>
 <td>string</td>
-<td>Path of the MCP endpoint with <code>serviceRef</code>. Default <code>/mcp</code>.</td>
+<td>Path of the MCP or A2A endpoint with <code>serviceRef</code>. Default <code>/mcp</code>.</td>
 </tr>
 <tr>
 <td><code>spec.url</code></td>
@@ -2631,10 +2653,13 @@
 </tbody>
 </table>
 <p>Without a credential, the gate sends a ServiceAccount token of the agent with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;toolprovider&gt;</code>, which the server can verify with a TokenReview. Gates discover the granted tools at startup and every 30 seconds; a missing tool or an unreachable server makes the Agent <code>Degraded</code>.</p>
+<h2 id="a2a-agents">A2A agents<a class="headerlink" href="#a2a-agents" title="Permanent link">&para;</a></h2>
+<p>From v0.5, a ToolProvider with <code>protocol: a2a</code> names an A2A agent's JSON-RPC endpoint; each tool on it is one of the agent's skills (<code>tool</code> is the skill ID) and needs an <code>inputSchema</code> (else <code>InputSchemaRequired</code>), because an agent card describes skills in words only. The gate reads the agent card at <code>/.well-known/agent-card.json</code> of the endpoint's origin at startup and every 30 seconds; an unreachable agent or a skill missing from the card makes the Agent <code>Degraded</code>. It never follows the URLs inside the card: calls go to the ToolProvider's address.</p>
+<p>A call sends the arguments as one data part with <code>SendMessage</code> (header <code>A2A-Version: 1.0</code>), then follows the task until it ends. A completed task answers its first data part, else its text as <code>{"text": …}</code>, validated against an <code>outputSchema</code> when the tool has one. A failed, rejected, or cancelled task, or one asking for input, is a tool error (<code>ToolFailed</code>) the model can adapt to. When the run's deadline passes first, the gate cancels the task. The agent gets the same token, credential, user context, and call chain headers as an MCP server.</p>
 <h2 id="servers-outside-the-cluster">Servers outside the cluster<a class="headerlink" href="#servers-outside-the-cluster" title="Permanent link">&para;</a></h2>
 <p>From v0.5, a namespace with a ToolProvider whose <code>url</code> is outside the cluster gets an <strong>egress gateway</strong>: the Deployment <code>crewkube-egress-gateway</code> (two replicas, the gate image in egress mode), its Service, ServiceAccount, and NetworkPolicies. The operator generates it and removes it with the last such ToolProvider. It is the only way from the namespace's agents to the internet for tools:</p>
 <ul>
-<li><strong>No open proxy.</strong> The gate calls <code>http://crewkube-egress-gateway/toolproviders/&lt;name&gt;</code> with a token for the gateway (audience <code>crewkube.com/&lt;namespace&gt;/egress-gateway</code>). The gateway checks that the calling Agent has a tool on that ToolProvider and that its <code>access</code> admits it, then sends the call to the ToolProvider's own <code>url</code>. No caller ever names an address. A <code>Hard</code> <a href="../agentpolicy/">egress rule</a> of an AgentPolicy covering the Agent that does not allow the host refuses the call (<code>403</code>).</li>
+<li><strong>No open proxy.</strong> The gate calls <code>http://crewkube-egress-gateway/toolproviders/&lt;name&gt;</code> with a token for the gateway (audience <code>crewkube.com/&lt;namespace&gt;/egress-gateway</code>). The gateway checks that the calling Agent has a tool on that ToolProvider and that its <code>access</code> admits it, then sends the call to the ToolProvider's own <code>url</code> (for an A2A agent, <code>.../agent-card</code> reads its card from the origin of that <code>url</code>). No caller ever names an address. A <code>Hard</code> <a href="../agentpolicy/">egress rule</a> of an AgentPolicy covering the Agent that does not allow the host refuses the call (<code>403</code>).</li>
 <li><strong>The credential stays in the gateway.</strong> It mounts the Secret of <code>credentialRef</code>; agent Pods never hold it, and the gate's token never leaves the cluster.</li>
 <li><strong>No way back into the cluster.</strong> The gateway checks every address it connects to, after DNS resolution: loopback, link-local (cloud metadata such as <code>169.254.169.254</code>), private, shared, and reserved addresses are refused (<code>502 ToolFailed</code>), so a name that resolves into the cluster or a private network fails. Its NetworkPolicy allows only the DNS, the API server, and the ToolProviders' ports on public addresses.</li>
 <li><strong>HTTPS only</strong>, with the system's CA certificates.</li>

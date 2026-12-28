@@ -2632,6 +2632,11 @@
 <td>The ToolProvider is missing, not ready, or does not admit this Agent.</td>
 </tr>
 <tr>
+<td><code>InputSchemaRequired</code></td>
+<td><code>ResolvedRefs</code></td>
+<td>A tool on an A2A ToolProvider has no <code>inputSchema</code> (v0.5).</td>
+</tr>
+<tr>
 <td><code>UnsupportedRunner</code></td>
 <td><code>ResolvedRefs</code></td>
 <td>A runner other than <code>nano</code>.</td>
@@ -2670,7 +2675,7 @@
 </table>
 <p>ModelProvider: <code>SecretNotFound</code>, <code>SecretKeyMissing</code>, <code>SecretNotUsable</code>, <code>GatewayUnavailable</code>.</p>
 <p>StateStore: <code>StoreConflict</code>, <code>StoreNotIsolated</code>, <code>StoreAccessDenied</code>, <code>StoreUnreachable</code>, <code>InvalidURL</code>, <code>SecretNotFound</code>, <code>SecretNotUsable</code>, <code>SecretKeyMissing</code> (<a href="../statestore/#checks">checks</a>).</p>
-<p>ToolProvider: <code>ServiceNotFound</code>, <code>InvalidURL</code> (also an address outside the cluster without <code>https</code>), <code>EgressGatewayUnavailable</code> (the namespace's egress gateway has no available replica yet), <code>UnsupportedProtocol</code>, <code>SecretNotFound</code>, <code>SecretNotUsable</code>; <code>Degraded</code> with <code>DependencyFailing</code> or <code>Healthy</code>.</p>
+<p>ToolProvider: <code>ServiceNotFound</code>, <code>InvalidURL</code> (also an address outside the cluster without <code>https</code>), <code>EgressGatewayUnavailable</code> (the namespace's egress gateway has no available replica yet), <code>SecretNotFound</code>, <code>SecretNotUsable</code>; <code>Degraded</code> with <code>DependencyFailing</code> or <code>Healthy</code>.</p>
 <p>Skill: <code>InvalidSkill</code>; for OCI skills also <code>EgressGatewayRequired</code> (registry outside the cluster), <code>PullFailed</code> (retried every minute), <code>SecretNotFound</code>, <code>SecretNotUsable</code>.</p>
 <p>Application: <code>AllReady</code>, <code>MembersNotReady</code>, <code>NoMembers</code>.</p>
 <p>InterfaceContract: <code>InvalidSchema</code>.</p>
