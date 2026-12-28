@@ -2216,6 +2216,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a2a" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A2A
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2571,6 +2582,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#a2a" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A2A
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2780,6 +2802,14 @@
 <td>Deletes one record: <code>{"deleted": &lt;key&gt;}</code>, or <code>404</code>.</td>
 </tr>
 <tr>
+<td><code>POST /a2a</code></td>
+<td>The <a href="#a2a">A2A adapter</a>: A2A 1.0 over JSON-RPC.</td>
+</tr>
+<tr>
+<td><code>GET /.well-known/agent-card.json</code></td>
+<td>The A2A agent card, with one skill per interface version the caller may call.</td>
+</tr>
+<tr>
 <td><code>GET /health/live</code>, <code>GET /health/ready</code></td>
 <td>Probes.</td>
 </tr>
@@ -2867,6 +2897,39 @@
 <p><code>/v1/memory/{name}</code> is scoped exactly like the memory's tools: a <code>user</code> memory answers the records of the user in the user context (<code>Crewkube-User</code> from a caller with <code>assertsUser</code>, or a verified <code>Crewkube-User-Token</code>), a <code>caller</code> memory those of the caller, for requests without a user. The caller must be allowed on one of the agent's interfaces. The other partition kind is <code>403 MemoryAccessDenied</code>.</p>
 <h2 id="knowledge">Knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h2>
 <p><code>/v1/knowledge/{name}</code> answers only the knowledge's <code>editors</code>, any other caller <code>403 Forbidden</code>; being allowed on an interface is neither needed nor enough. A write runs the knowledge's guardrails (<code>422 GuardrailViolation</code>), and a text over 8 KiB or an invalid key is <code>400 InvalidInput</code>. In a vector knowledge, the gate embeds the text before it stores it; a failing embedding model is <code>502 ModelUnavailable</code>.</p>
+<h2 id="a2a">A2A<a class="headerlink" href="#a2a" title="Permanent link">&para;</a></h2>
+<p>From v0.5, every agent also speaks <a href="https://a2a-protocol.org">A2A</a> 1.0 over JSON-RPC at <code>/a2a</code>, on the same port, token, caller checks, schemas, guardrails, budgets, and audit as the HTTP routes: each method is answered by the route it maps to.</p>
+<table>
+<thead>
+<tr>
+<th>A2A</th>
+<th>CrewKube</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent card (<code>GET /.well-known/agent-card.json</code>)</td>
+<td>Served to authenticated callers only. Skill ID = <code>&lt;interface&gt;/&lt;version&gt;</code> for each interface version the caller may call.</td>
+</tr>
+<tr>
+<td><code>SendMessage</code></td>
+<td>A call. The input is the message's first data part, else its text as <code>{"prompt": "&lt;text&gt;"}</code>. The metadata key <code>crewkube.com/interface</code> names the interface as <code>&lt;name&gt;/&lt;version&gt;</code>; a caller that may call just one interface may leave it out. The answer is a task: <code>completed</code> with the output as one data part, or <code>failed</code> with the problem's code and detail when the run started and failed. A call refused before it ran (input, caller, user context) is an A2A error instead.</td>
+</tr>
+<tr>
+<td><code>returnImmediately: true</code></td>
+<td>An <a href="#asynchronous-runs">asynchronous run</a>: a <code>submitted</code> task whose ID is the run ID.</td>
+</tr>
+<tr>
+<td>Task ID</td>
+<td>The run ID. <code>GetTask</code> reads the run (<code>submitted</code>, <code>working</code>, <code>completed</code>, <code>failed</code>, <code>canceled</code>); <code>CancelTask</code> cancels it. Only the caller (and user) that started it can read or cancel it.</td>
+</tr>
+<tr>
+<td>Context ID</td>
+<td>The <a href="#sessions">session</a> ID, for an interface with a <code>session</code>: a message without one starts a session, a message with it continues it (synchronous only). Without a session, the context ID is the run ID.</td>
+</tr>
+</tbody>
+</table>
+<p>Not offered: streaming (<code>SendStreamingMessage</code>, <code>SubscribeToTask</code>), push notifications, <code>ListTasks</code> (use <code>GET /v1/runs</code>), the extended agent card, and messages to an existing task (a task is one call). User context and call chain go in the same headers as over HTTP.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
 <table>
