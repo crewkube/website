@@ -2846,6 +2846,10 @@
 <td>The RuntimeClasses the agents must run under, such as a <a href="../security/#sandbox-runtimes">sandbox</a> (v0.4).</td>
 </tr>
 <tr>
+<td><code>egress.allowedHosts</code></td>
+<td>The hosts that <a href="../../reference/toolprovider/#servers-outside-the-cluster">ToolProviders outside the cluster</a> used by the agents may name, such as <code>*.example.com</code> (v0.5). The egress gateway checks a <code>Hard</code> rule again at every call.</td>
+</tr>
+<tr>
 <td><code>evaluations.required</code></td>
 <td>A new configuration rolls out only after its <a href="../../reference/agentevaluation/#gating-rollouts">evaluations</a> passed on it (v0.4).</td>
 </tr>

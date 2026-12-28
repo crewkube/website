@@ -2753,6 +2753,16 @@
 <td>The RuntimeClasses covered Agents may run under (<code>workload.runtimeClassName</code>); an Agent without one violates the rule.</td>
 </tr>
 <tr>
+<td><code>egress.enforcement</code></td>
+<td><code>Hard</code> or <code>Soft</code>, required, from v0.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>egress.allowedHosts[]</code></td>
+<td>strings, required, from v0.5</td>
+<td>Hosts the <a href="../toolprovider/#servers-outside-the-cluster">ToolProviders outside the cluster</a> of covered Agents may name: <code>api.example.com</code>, or <code>*.example.com</code> for any name under <code>example.com</code>, each optionally with <code>:port</code> (without one, any port). A tool on an outside ToolProvider whose host matches none is a violation; under <code>Hard</code> the egress gateway also refuses the call. ToolProviders in the cluster are not checked. Without an egress rule, any host is allowed.</td>
+</tr>
+<tr>
 <td><code>evaluations.required</code></td>
 <td>bool, required</td>
 <td><code>true</code>: a covered Agent rolls out a new configuration only after its <code>OnRevision</code> <a href="../agentevaluation/#gating-rollouts">evaluations</a> passed on it; the previous one keeps serving.</td>
@@ -2765,7 +2775,7 @@
 </tbody>
 </table>
 <h2 id="several-policies">Several policies<a class="headerlink" href="#several-policies" title="Permanent link">&para;</a></h2>
-<p>The most restrictive wins: the lowest ceiling of each budget field, only the models and provider-run tools every policy allows, the union of required guardrails. Each violation counts under the mode of the policy whose rule it breaks, so one <code>Hard</code> policy is enough to refuse or suspend.</p>
+<p>The most restrictive wins: the lowest ceiling of each budget field, only the models, provider-run tools, and egress hosts every policy allows, the union of required guardrails. Each violation counts under the mode of the policy whose rule it breaks, so one <code>Hard</code> policy is enough to refuse or suspend.</p>
 <h2 id="enforcement">Enforcement<a class="headerlink" href="#enforcement" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
