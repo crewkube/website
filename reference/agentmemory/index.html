@@ -2640,7 +2640,7 @@
 <tr>
 <td><code>spec.search</code></td>
 <td>string</td>
-<td><code>fulltext</code> (default): PostgreSQL full-text search without stemming, so it works the same in every language. A record matches when it contains any word of the query or a word starting with it. <code>vector</code>: by meaning, nearest by cosine distance to the query's embedding; needs <code>embedding</code> and a store with pgvector.</td>
+<td><code>fulltext</code> (default): full-text search without stemming or stop words, so it works the same in every language. A record matches when it contains any word of the query or a word starting with it. <code>vector</code>: by meaning, nearest by cosine distance to the query's embedding; needs <code>embedding</code> and a store that can hold vectors (<code>status.vectorSearch</code> of the <a href="../statestore/">StateStore</a>).</td>
 </tr>
 <tr>
 <td><code>spec.embedding.provider</code></td>

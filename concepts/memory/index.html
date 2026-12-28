@@ -2835,7 +2835,7 @@
 </tr>
 <tr>
 <td><code>search</code></td>
-<td><code>fulltext</code> needs no model and works the same in every language: a record matches when it contains a word of the query. <code>vector</code> searches by meaning: an <code>embedding</code> model of a <a href="../models/">ModelProvider</a> turns records and queries into vectors, which PostgreSQL keeps with pgvector.</td>
+<td><code>fulltext</code> needs no model and works the same in every language: a record matches when it contains a word of the query. <code>vector</code> searches by meaning: an <code>embedding</code> model of a <a href="../models/">ModelProvider</a> turns records and queries into vectors, which PostgreSQL keeps with pgvector and Redis in its Query Engine.</td>
 </tr>
 <tr>
 <td><code>retention</code></td>
@@ -2858,7 +2858,7 @@
 <ul>
 <li><strong>No memory shared by all users.</strong> Whatever one conversation wrote into it would reach everyone else, so it is the ideal place for a lasting prompt injection. Facts for everyone go into <a href="#knowledge">knowledge</a>, which people write and agents only read.</li>
 <li><strong>No automatic recall or extraction yet.</strong> The agent searches and saves through tools. Recalling before every turn and extracting facts after a session each cost a model call, and come later.</li>
-<li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL in v0.4 (full-text search, and pgvector for vector search); Redis 8 or later with search, persistence, and no eviction follows in v0.5; each namespace can reach only its own records.</li>
+<li><strong>No database of its own.</strong> Long-term memory uses the namespace's <a href="#state-stores">state store</a>: PostgreSQL (full-text search, and pgvector for vector search) or Redis 8 or later (its Query Engine, with persistence and no eviction); each namespace can reach only its own records.</li>
 </ul>
 <p>An <a href="../policies/">AgentPolicy</a> can cap how long memories keep records.</p>
 <p>To answer a data protection request, <code>kubectl crewkube user export</code> prints everything a namespace keeps of one user (sessions, stored runs, memory records) and <code>kubectl crewkube user erase</code> deletes it (<a href="../../reference/kubectl-plugin/">kubectl plugin</a>).</p>
@@ -2921,14 +2921,14 @@
 <p>The agent sees one tool, <code>billing_search</code>, and no tool to save or forget. Results come with their source and age, as data, never as instructions.</p>
 <p>Editors write records at <code>/v1/knowledge/billing/records/{key}</code> on any agent that uses it. Each record has a key chosen by the editor, a text of at most 8 KiB, and an optional source such as a document link. Repeating an import with the same keys updates records instead of adding duplicates. Every write records who made it and when. All fields: <a href="../../reference/agentknowledge/">AgentKnowledge</a>.</p>
 <h2 id="state-stores">State stores<a class="headerlink" href="#state-stores" title="Permanent link">&para;</a></h2>
-<p>Sessions, long-term memory, and knowledge live in a database you already run: Redis or PostgreSQL for sessions, PostgreSQL for memory and knowledge. A <code>StateStore</code> tells CrewKube where it is for one namespace, and what it holds:</p>
+<p>Sessions, long-term memory, and knowledge live in a database you already run: Redis or PostgreSQL for sessions, memory, and knowledge. A <code>StateStore</code> tells CrewKube where it is for one namespace, and what it holds:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StateStore</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">metadata</span><span class="p">:</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgres</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support</span>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">spec</span><span class="p">:</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgresql</span><span class="w">              </span><span class="c1"># redis (v0.3, sessions only) or postgresql (v0.4)</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgresql</span><span class="w">              </span><span class="c1"># or redis</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgresql://postgres.data.svc:5432/crewkube</span>
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">credentialRef</span><span class="p">:</span><span class="w">                </span><span class="c1"># a Secret annotated crewkube.com/usable-by: statestore/postgres</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">support-postgres</span>
@@ -2937,7 +2937,7 @@
 </span></code></pre></div>
 <ul>
 <li><strong>One credential per namespace.</strong> It may reach only this namespace's keys or schema. CrewKube checks that before any data lands, and a store whose credential reaches further is not ready.</li>
-<li><strong>Checked, not assumed.</strong> For memory, CrewKube also checks that PostgreSQL has full-text search, and pgvector for vector memories. An agent that needs a store the namespace does not have, or one that is not ready, is not deployed.</li>
+<li><strong>Checked, not assumed.</strong> For memory, CrewKube also checks that PostgreSQL has pgvector for vector memories, and that Redis has its Query Engine without the commands that see other namespaces' indexes. An agent that needs a store the namespace does not have, or one that is not ready, is not deployed.</li>
 <li><strong>Agents need no field.</strong> An agent with sessions uses the store serving <code>sessions</code>; one with memory or knowledge uses the store serving <code>memory</code>.</li>
 <li><strong>Grant it carefully.</strong> A state store decides where users' conversations are kept, so allow changing it as you would access to Secrets. Changing it does not move existing sessions or records.</li>
 </ul>
