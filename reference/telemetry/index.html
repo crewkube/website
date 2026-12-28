@@ -2615,7 +2615,7 @@
 
 <h1 id="telemetry">Telemetry<a class="headerlink" href="#telemetry" title="Permanent link">&para;</a></h1>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
-<p>On port 9090 at <code>/metrics</code>, admitted only from the namespaces in the chart value <code>agents.metricsNamespaces</code> (default <code>monitoring</code>). The chart value <code>agents.podMonitor.enabled</code> adds a PodMonitor that labels them with <code>agent</code>; <code>dashboards.enabled</code> adds a Grafana dashboard as a ConfigMap for the Grafana sidecar.</p>
+<p>On port 9090 at <code>/metrics</code>, admitted only from the namespaces in the chart value <code>agents.metricsNamespaces</code> (default <code>monitoring</code>). The chart value <code>agents.podMonitor.enabled</code> adds a PodMonitor that labels them with <code>agent</code>, and one for the generated model and egress gateways, whose requests name the calling agent themselves; <code>dashboards.enabled</code> adds a Grafana dashboard as a ConfigMap for the Grafana sidecar.</p>
 <table>
 <thead>
 <tr>
@@ -2647,6 +2647,10 @@
 <tr>
 <td><code>crewkube_gate_memory_calls_total</code></td>
 <td>Memory tool calls by memory and operation (<code>search</code>, <code>save</code>, <code>forget</code>).</td>
+</tr>
+<tr>
+<td><code>crewkube_gate_adapter_calls_total</code></td>
+<td>Calls that arrived over the MCP or A2A adapter, by <code>adapter</code> (<code>mcp</code>, <code>a2a</code>) and the HTTP <code>status</code> of the interface route they map to.</td>
 </tr>
 <tr>
 <td><code>crewkube_gate_approvals_total</code></td>
@@ -2697,7 +2701,7 @@
 </tr>
 </tbody>
 </table>
-<p>The dashboard shows calls, latency, concurrency, queued runs, models, cost, decisions, guardrails, sessions, tool approvals, memory calls, policies, and evaluations, filtered by namespace and agent. For the agent graph and single run timelines, use the plugin's read-only <a href="../kubectl-plugin/"><code>kubectl crewkube dashboard</code></a>.</p>
+<p>The dashboard shows calls, latency, concurrency, queued runs, models, cost, decisions, guardrails, sessions, tool approvals, memory calls, egress gateway requests, MCP and A2A adapter calls, policies, and evaluations, filtered by namespace and agent. For the agent graph and single run timelines, use the plugin's read-only <a href="../kubectl-plugin/"><code>kubectl crewkube dashboard</code></a>.</p>
 <h2 id="traces">Traces<a class="headerlink" href="#traces" title="Permanent link">&para;</a></h2>
 <p>With OpenTelemetry (GenAI semantic conventions) when the chart value <code>agents.otlpEndpoint</code> names an OTLP/HTTP collector. Model calls record the requested and the served model.</p>
 <h2 id="audit-log">Audit log<a class="headerlink" href="#audit-log" title="Permanent link">&para;</a></h2>
