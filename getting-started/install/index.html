@@ -2602,6 +2602,38 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># crewkube-flow-engine-7f4d9c6b8-w9q4t          1/1     Running</span>
 </span></code></pre></div>
 <p>The operator and the flow engine run two replicas each, so one can stop, for example in a node drain, without a gap: one replica leads (leader election) and takes over at once, and both serve the admission webhook and the Flow endpoint. A PodDisruptionBudget lets a drain take one at a time. On a single-node test cluster, <code>--set operator.replicas=1 --set flowEngine.replicas=1</code> saves the second Pods.</p>
+<p><strong>Sizing.</strong> Measured on one kind node with the benchmark in <code>test/bench/</code> (<code>make bench</code>), with a fake model so only CrewKube's own cost shows:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency a call adds over calling the model directly</td>
+<td>3–4 ms at p50 with 10 agents (one call at a time), 4 ms with 100 agents</td>
+</tr>
+<tr>
+<td>Gate per agent Pod</td>
+<td>8 MiB memory, about 1m CPU idle</td>
+</tr>
+<tr>
+<td>Built-in runner per agent Pod</td>
+<td>4 MiB memory, about 1m CPU idle</td>
+</tr>
+<tr>
+<td>Time to Ready</td>
+<td>10 agents in 13 s, 100 agents in 52 s, 1,000 agents in about 6 minutes</td>
+</tr>
+<tr>
+<td>Operator with 1,000 agents in one namespace</td>
+<td>180 MiB memory at its peak (the chart's limit is 512Mi), 9,000 generated objects</td>
+</tr>
+</tbody>
+</table>
+<p>Raise <code>operator.resources.limits.memory</code> for a cluster with a few thousand agents. The operator reconciles one Agent at a time: with 1,000 Agents, a change to one of them took about a minute to apply while the operator was still catching up.</p>
 <h2 id="2-install-the-kubectl-plugin">2. Install the kubectl plugin<a class="headerlink" href="#2-install-the-kubectl-plugin" title="Permanent link">&para;</a></h2>
 <p>Each <a href="https://github.com/crewkube/crewkube/releases">release</a> has an archive of the <code>kubectl crewkube</code> plugin for Linux, macOS, and Windows, plus <code>checksums.txt</code>. For example, on Linux amd64:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.5.0/kubectl-crewkube_0.5.0_linux_amd64.tar.gz
