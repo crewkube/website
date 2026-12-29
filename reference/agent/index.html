@@ -2636,7 +2636,7 @@
 
 
 <h1 id="agent">Agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1alpha1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crewkube.com/v1beta1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Agent</span>
 </span></code></pre></div>
 <table>
@@ -2674,14 +2674,9 @@
 <td>Tools the provider runs itself that the agent's model requests may carry: the tool type without its version date (<code>web_search</code>, <code>web_fetch</code>, <code>code_execution</code>, Gemini's <code>google_search</code>), <code>mcp</code> for an MCP connector in the request, <code>web_search</code> for OpenAI's <code>web_search_options</code>. The gate refuses every other one, and every tool type it does not know, with <code>ServerToolNotAllowed</code> (<code>502</code> to the caller). Off by default: these tools reach the internet for the agent, past the egress boundary and the gate's tool checks.</td>
 </tr>
 <tr>
-<td><code>spec.runner.harness</code></td>
-<td>string</td>
-<td>The built-in runner, <code>nano</code> (default). A custom runner leaves it unset.</td>
-</tr>
-<tr>
 <td><code>spec.runner.image</code></td>
-<td>string</td>
-<td>A runner image: a <a href="../custom-runners/">custom runner</a> that implements the runtime contract, or another build of nano.</td>
+<td>string, required in <code>runner</code></td>
+<td>A runner image in place of the built-in runner nano: a <a href="../custom-runners/">custom runner</a> that implements the runtime contract, or another build of nano.</td>
 </tr>
 <tr>
 <td><code>spec.skills[].name</code></td>
