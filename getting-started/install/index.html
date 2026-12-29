@@ -2589,6 +2589,7 @@
 
 <h1 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h1>
 <h2 id="1-install-crewkube">1. Install CrewKube<a class="headerlink" href="#1-install-crewkube" title="Permanent link">&para;</a></h2>
+<p>CrewKube needs a cluster whose network plugin enforces NetworkPolicy (Calico, Cilium, and kindnet do; on a managed cluster, turn on its network policy support): agent Pods reach only what their NetworkPolicies allow, and without enforcement that boundary does not exist.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>install<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.5.0<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--create-namespace<span class="w"> </span>--wait
 </span></code></pre></div>
