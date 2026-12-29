@@ -2649,6 +2649,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>metadata.name</code></td>
+<td>string</td>
+<td>A DNS label of at most 58 characters that starts with a letter: the agent's Services are named <code>&lt;name&gt;</code> and <code>&lt;name&gt;-pods</code>.</td>
+</tr>
+<tr>
 <td><code>spec.instructions</code></td>
 <td>string, required</td>
 <td>The system prompt handed to the runner.</td>
@@ -3113,7 +3118,7 @@
 </tr>
 <tr>
 <td><code>service</code></td>
-<td><code>serviceRef {name, port}</code>, <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code>, or <code>contract {name, version}</code> instead of the schemas</td>
+<td><code>serviceRef {name, port}</code> (port by number or name), <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code>, or <code>contract {name, version}</code> instead of the schemas</td>
 <td>One HTTP operation of a Service of the namespace; the arguments are its JSON body. A response that does not match <code>outputSchema</code> is a failed call. With <code>contract</code>, an <a href="../interfacecontract/">InterfaceContract</a> version gives both schemas.</td>
 </tr>
 <tr>
