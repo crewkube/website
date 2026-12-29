@@ -2270,6 +2270,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v05-to-v06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.5 to v0.6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v04-to-v05" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2505,6 +2516,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#upgrading-from-v05-to-v06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Upgrading from v0.5 to v0.6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrading-from-v04-to-v05" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2673,6 +2695,34 @@
 <li><strong>v1alpha1</strong>: no compatibility guarantee; fields may change between releases.</li>
 <li><strong>v1beta1</strong>: replaces <code>v1alpha1</code> without conversion: reapply your resources with <code>apiVersion: crewkube.com/v1beta1</code>. From then on, CrewKube follows the <a href="https://kubernetes.io/docs/reference/using-api/deprecation-policy/">Kubernetes API deprecation policy</a>, with conversion to later versions.</li>
 </ul>
+<h2 id="upgrading-from-v05-to-v06">Upgrading from v0.5 to v0.6<a class="headerlink" href="#upgrading-from-v05-to-v06" title="Permanent link">&para;</a></h2>
+<p>v0.6 serves the API as <code>crewkube.com/v1beta1</code> only. Releases up to v0.5 served <code>crewkube.com/v1alpha1</code>, and there is no conversion between the two: you remove v0.5 with its CRDs, install v0.6, and apply your resources again with the new <code>apiVersion</code>. Kubernetes does not let a CRD update drop a version it has stored objects in (<code>status.storedVersions</code>), so an in-place <code>helm upgrade</code> cannot do it. <a href="../../getting-started/upgrade/#from-v05-to-v06">Upgrade</a> walks through every step.</p>
+<ol>
+<li>
+<p><strong>Agents stop serving during the upgrade.</strong> Removing the CRDs deletes every CrewKube resource and everything the operator generated for it: Deployments, Services, NetworkPolicies, generated Secrets and ConfigMaps. Your own Secrets, ServiceAccounts, and Services stay. Plan a maintenance window.</p>
+</li>
+<li>
+<p><strong>What survives.</strong> Data in a PostgreSQL or Redis <a href="../statestore/">StateStore</a> (sessions, durable runs, memory, knowledge) and artifacts in S3 stay where they are, and v0.6 reads them again. Runs kept as <code>AgentRun</code> objects (the default run store) and <code>FlowRun</code> objects are deleted with their CRDs: export them first if you need them.</p>
+</li>
+<li>
+<p><strong>Field changes.</strong> <code>spec.runner.harness</code> is gone: nano is the runner without <code>spec.runner</code>, and a custom runner is <code>runner: {image}</code>. An Agent's name is at most 58 characters and starts with a letter (it names a Service). Skill instructions are at most 128 KiB. A Service tool's <code>serviceRef.port</code> also takes a port name. Everything else is unchanged.</p>
+</li>
+<li>
+<p><strong>Runtime contract <code>1.0</code>.</strong> The gate runs runners of contract <code>1.x</code> only; a custom runner of contract <code>0.5</code> does not become ready. Nano and the example runners speak <code>1.0</code>.</p>
+</li>
+<li>
+<p><strong>High availability.</strong> The operator and the flow engine run two replicas with leader election and PodDisruptionBudgets: their requested CPU and memory double. Set <code>operator.replicas</code> and <code>flowEngine.replicas</code> to <code>1</code> on a small test cluster. The operator's memory limit is now 512 MiB.</p>
+</li>
+<li>
+<p><strong>New chart value.</strong> <code>modelGateway.replicas</code> and <code>modelGateway.resources</code> size every generated model gateway.</p>
+</li>
+<li>
+<p><strong>Interface catalog.</strong> The operator keeps one catalog ConfigMap per Agent, <code>crewkube-catalog-&lt;agent&gt;</code>, instead of one per namespace. A developer portal that read <code>crewkube-catalog</code> lists the ConfigMaps labeled <code>app.kubernetes.io/component=catalog</code> instead; <code>kubectl crewkube catalog</code> does that already.</p>
+</li>
+<li>
+<p><strong>Plugin.</strong> Use the v0.6 plugin. It refuses a cluster that serves another API version, and names both.</p>
+</li>
+</ol>
 <h2 id="upgrading-from-v04-to-v05">Upgrading from v0.4 to v0.5<a class="headerlink" href="#upgrading-from-v04-to-v05" title="Permanent link">&para;</a></h2>
 <p>v0.5 adds no kinds, only fields (<code>model.serverTools</code>, <code>allowedCallers[].issuer</code>, <code>limits.maxArtifactBytes</code>, the AgentPolicy <code>egress</code> rule, StateStore <code>type: s3</code>, ToolProvider <code>protocol: a2a</code> and URLs outside the cluster, memory and knowledge <code>minScore</code> and <code>maxRecords</code>); every v0.4 resource stays valid.</p>
 <ol>
