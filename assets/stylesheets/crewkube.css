@@ -77,8 +77,15 @@
 }
 
 .md-header__topic:first-child .md-ellipsis,
-.md-nav--primary > .md-nav__title {
+.md-nav--primary > .md-nav__title,
+.md-nav .md-nav__title[for="__drawer"] {
   font-size: 0;
+}
+
+/* The drawer's title: the whole wordmark, not squeezed into the theme's square icon box. */
+.md-nav .md-nav__title[for="__drawer"] .md-logo {
+  width: auto;
+  height: 1.6rem;
 }
 
 .md-typeset .md-button--primary {

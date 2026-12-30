@@ -54,6 +54,9 @@
   function start(hero) {
     const canvas = hero.querySelector("canvas"), ctx = canvas.getContext("2d")
     const header = document.querySelector(".md-header")
+    // Paused while the phone menu covers the hero: a canvas redrawn every frame under the blurred menu kept Chrome from painting the menu
+    const drawer = document.getElementById("__drawer")
+    const shown = () => visible && !document.hidden && !drawer?.checked
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
     const { edges, pods } = build()
     const agents = pods.filter((p) => p.agent)
@@ -144,7 +147,7 @@
     function step(now) {
       if (!alive) return
       if (!canvas.isConnected) { alive = false; removeEventListener("scroll", onScroll); return }
-      frame = visible && !document.hidden ? requestAnimationFrame(step) : 0
+      frame = shown() ? requestAnimationFrame(step) : 0
       const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now
       angle = 0.35 + Math.sin(now / 9000) * 0.28
       if (now > next) { call(); next = now + 420 }
@@ -157,16 +160,18 @@
       for (const p of pods) { p.glow *= 1 - dt * 1.6; p.mint *= 1 - dt * 1.1 }
       draw()
     }
-    const wake = () => { if (!still && !frame && visible && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(step) } }
+    const wake = () => { if (!still && !frame && shown()) { last = performance.now(); frame = requestAnimationFrame(step) } }
 
     function onScroll() { // light or dark header, depending on what is below it
       if (!header || !hero.isConnected) return // the page was swapped by instant navigation
+      wake() // the menu may have closed without a change event
       if (hero.getBoundingClientRect().bottom > header.offsetHeight * 0.6) header.dataset.mdColorScheme = "slate"
       else delete header.dataset.mdColorScheme
     }
     new ResizeObserver(fit).observe(hero)
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake() }).observe(hero)
     document.addEventListener("visibilitychange", wake)
+    drawer?.addEventListener("change", wake)
     addEventListener("scroll", onScroll, { passive: true })
     fit(); onScroll()
     if (still) { // one finished frame, no movement
