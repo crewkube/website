@@ -31,6 +31,9 @@
         <loc>https://crewkube.com/concepts/agent/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/concepts/evaluation/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/concepts/flows/</loc>
       </url>
       <url>
@@ -49,7 +52,13 @@
         <loc>https://crewkube.com/concepts/policies/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/concepts/principles/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/concepts/runner/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/concepts/runs/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/concepts/security/</loc>
@@ -67,16 +76,10 @@
         <loc>https://crewkube.com/getting-started/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/backup/</loc>
-      </url>
-      <url>
-        <loc>https://crewkube.com/getting-started/cluster-calls/</loc>
+        <loc>https://crewkube.com/getting-started/call/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/getting-started/first-agent/</loc>
-      </url>
-      <url>
-        <loc>https://crewkube.com/getting-started/hosted-model/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/getting-started/install/</loc>
@@ -85,16 +88,34 @@
         <loc>https://crewkube.com/getting-started/interfaces/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/operate/</loc>
+        <loc>https://crewkube.com/getting-started/next-steps/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/skills/</loc>
+        <loc>https://crewkube.com/getting-started/tools/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/uninstall/</loc>
+        <loc>https://crewkube.com/getting-started/why/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/getting-started/upgrade/</loc>
+        <loc>https://crewkube.com/guides/backup/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/hosted-model/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/production/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/skills/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/troubleshooting/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/uninstall/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/guides/upgrade/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/impressum/</loc>
