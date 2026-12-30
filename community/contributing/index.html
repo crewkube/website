@@ -438,6 +438,8 @@
       
         
       
+        
+      
     
     
     
@@ -3896,6 +3898,8 @@
       
         
       
+        
+      
     
     
     
@@ -4132,6 +4136,35 @@
   
   
     <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Release notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../roadmap/" class="md-nav__link">
         
   
@@ -4322,6 +4355,8 @@
       
         
       
+        
+      
     
     
     
@@ -4416,6 +4451,7 @@
 <li><strong>Generated files stay in sync.</strong> After changing <code>api/</code> or RBAC markers, run <code>make generate manifests</code> and commit the result; CI fails on a difference.</li>
 <li><strong>Small, focused commits</strong> with a message that says what changed and why.</li>
 <li><strong>Public API changes</strong> (<code>api/</code>, HTTP routes, headers, the runtime contract) are documented in <code>docs/</code> in the same pull request.</li>
+<li><strong>User-facing changes</strong> add a line to <code>CHANGELOG.md</code> under <code>Unreleased</code>; the release takes its notes from there.</li>
 <li><strong>Known limits</strong> in code are marked <code>shortcut: &lt;the limit&gt;, &lt;when to upgrade&gt;</code>.</li>
 <li><strong>No secrets, internal URLs, or personal data</strong> in code, tests, commits, or docs.</li>
 </ul>
