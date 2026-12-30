@@ -4431,7 +4431,7 @@
 
 
 <h1 id="uninstall">Uninstall<a class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h1>
-<p>Remove CrewKube in this order: first the resources, while the operator still runs, then the operator, then the CRDs. The operator removes a namespace's model gateway only when the last ModelProvider there is deleted, so deleting the resources first leaves nothing behind.</p>
+<p>Remove CrewKube in this order: first the resources, while the operator still runs, then the operator, then the CRDs. The operator removes what it generated for each resource, including a namespace's model and egress gateways once nothing there uses them, so deleting the resources first leaves nothing behind.</p>
 <div class="admonition info">
 <p class="admonition-title">What you need</p>
 <p>Cluster-admin access: the steps delete resources in every namespace, the chart, and the CRDs.</p>
@@ -4439,39 +4439,41 @@
 <h2 id="1-delete-the-agents-and-their-resources">1. Delete the agents and their resources<a class="headerlink" href="#1-delete-the-agents-and-their-resources" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>This deletes every Agent, ModelProvider, ToolProvider, Skill, and Application in the cluster, and with the Agents their stored runs. Calls to the agents fail from then on.</p>
+<p>This deletes every CrewKube resource in the cluster, of every kind: Agents, ModelProviders, ToolProviders, Skills, Flows, policies, stores, triggers, memories, and the rest, and with the Agents their stored runs. Calls to the agents fail from then on. Data in your own Redis, PostgreSQL, or S3 stores stays there.</p>
 </div>
+<p>The kinds, all of the API group <code>crewkube.com</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">kinds</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>api-resources<span class="w"> </span>--api-group<span class="o">=</span>crewkube.com<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>paste<span class="w"> </span>-sd,<span class="w"> </span>-<span class="k">)</span>
+</span></code></pre></div>
 <p>See what will go:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents,modelproviders,toolproviders,skills,applications<span class="w"> </span>--all-namespaces
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span><span class="s2">"</span><span class="nv">$kinds</span><span class="s2">"</span><span class="w"> </span>--all-namespaces
 </span></code></pre></div>
-<p>Delete them:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>agents,modelproviders,toolproviders,skills,applications<span class="w"> </span>--all<span class="w"> </span>--all-namespaces<span class="w"> </span>--wait
+<p>Delete it:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span><span class="s2">"</span><span class="nv">$kinds</span><span class="s2">"</span><span class="w"> </span>--all<span class="w"> </span>--all-namespaces<span class="w"> </span>--wait
 </span></code></pre></div>
-<p>Each Agent takes its Deployment, Service, ConfigMaps, ServiceAccount, and NetworkPolicies with it. The operator removes each namespace's model gateway after the last ModelProvider there is gone. Wait until no workload of CrewKube is left:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deployments<span class="w"> </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># No resources found</span>
+<p>Each Agent takes its Deployment, Service, ConfigMaps, ServiceAccount, and NetworkPolicies with it; Flows, triggers, and evaluations take their Jobs and CronJobs. Wait until no workload of CrewKube is left:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deployments,jobs,cronjobs<span class="w"> </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># No resources found</span>
 </span></code></pre></div>
 <h2 id="2-uninstall-the-operator">2. Uninstall the operator<a class="headerlink" href="#2-uninstall-the-operator" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>crewkube<span class="w"> </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--wait
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>crewkube-system
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>helm<span class="w"> </span>uninstall<span class="w"> </span>crewkube<span class="w"> </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--wait
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>crewkube-system
 </span></code></pre></div>
 <p>This removes the operator, its admission webhook, the webhook's certificate, and the operator's RBAC.</p>
 <h2 id="3-delete-the-crds">3. Delete the CRDs<a class="headerlink" href="#3-delete-the-crds" title="Permanent link">&para;</a></h2>
-<p>Helm never deletes the CRDs of a chart, so you delete them yourself:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>crd<span class="w"> </span>agents.crewkube.com<span class="w"> </span>modelproviders.crewkube.com<span class="w"> </span>skills.crewkube.com<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>toolproviders.crewkube.com<span class="w"> </span>applications.crewkube.com<span class="w"> </span>agentruns.crewkube.com
+<p>Helm never deletes the CRDs of a chart, so you delete them yourself, every CRD of the group <code>crewkube.com</code>:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'\.crewkube\.com$'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>kubectl<span class="w"> </span>delete
 </span></code></pre></div>
 <p>Deleting a CRD deletes every resource of its kind in the cluster.</p>
 <h2 id="4-check-that-nothing-is-left">4. Check that nothing is left<a class="headerlink" href="#4-check-that-nothing-is-left" title="Permanent link">&para;</a></h2>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deployments,services,configmaps,serviceaccounts,roles,rolebindings,networkpolicies<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># No resources found</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>crewkube.com
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>kubectl<span class="w"> </span>get<span class="w"> </span>validatingwebhookconfigurations<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>crewkube
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>deployments,services,configmaps,serviceaccounts,roles,rolebindings,networkpolicies<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># No resources found</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'\.crewkube\.com$'</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>kubectl<span class="w"> </span>get<span class="w"> </span>validatingwebhookconfigurations<span class="w"> </span>-o<span class="w"> </span>name<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>crewkube
 </span></code></pre></div>
-<p>If the operator was removed before step 1, the model gateways are still there. Remove them by their label, in each namespace that had a ModelProvider with a key:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deployments,services,configmaps,serviceaccounts,roles,rolebindings,networkpolicies<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>crewkube-model-gateway
+<p>If the operator was removed before step 1, what it generated is still there. Remove it by its label:</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>deployments,jobs,cronjobs,services,configmaps,serviceaccounts,roles,rolebindings,networkpolicies<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span>--all-namespaces<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/managed-by<span class="o">=</span>crewkube
 </span></code></pre></div>
 <h2 id="what-stays">What stays<a class="headerlink" href="#what-stays" title="Permanent link">&para;</a></h2>
 <p>These belong to you, not to CrewKube; delete them if you no longer need them:</p>
@@ -4483,7 +4485,7 @@
 <li>The <a href="../../reference/assistants/">coding assistant files</a>, if you installed them: <code>rm -r ~/.claude/skills/crewkube</code> (or <code>~/.codex/skills/crewkube</code>).</li>
 </ul>
 <p>For this guide's demo only, deleting its namespaces is enough before step 2:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>demo<span class="w"> </span>models
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>kubectl<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>demo<span class="w"> </span>models
 </span></code></pre></div>
 <h2 id="keep-the-agents-remove-only-the-operator">Keep the agents, remove only the operator<a class="headerlink" href="#keep-the-agents-remove-only-the-operator" title="Permanent link">&para;</a></h2>
 <p>Agents keep serving when the operator is not running: their gate, runner, and NetworkPolicies need no operator. To remove only the operator, run step 2 and keep the CRDs. Nothing reconciles the agents then: changes to CrewKube resources take effect only once the operator is installed again.</p>
