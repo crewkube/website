@@ -3737,7 +3737,7 @@
   
   
     <li class="md-nav__item">
-      <a href="./conditions/" class="md-nav__link">
+      <a href="./errors/" class="md-nav__link">
         
   
   
@@ -3746,7 +3746,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4228,7 +4228,7 @@
 
 
 <h1 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h1>
-<p>Every field of the resources in <code>crewkube.com/v1beta1</code>, the HTTP API of every agent, and the <code>kubectl crewkube</code> plugin. The pages are grouped like the <a href="../concepts/#core-and-optional">concepts</a>: what every agent uses, what is built in, and what needs an integration. <code>kubectl explain agent.spec</code> shows the same fields from the installed CRDs.</p>
+<p>Every field of the resources in <code>crewkube.com/v1beta1</code> (each kind's page ends with all its fields, generated from the CRD), the HTTP API of every agent, and the <code>kubectl crewkube</code> plugin. The pages are grouped like the <a href="../concepts/#core-and-optional">concepts</a>: what every agent uses, what is built in, and what needs an integration. <code>kubectl explain agent.spec</code> shows the same fields from the installed CRDs.</p>
 <h2 id="core">Core<a class="headerlink" href="#core" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4351,15 +4351,15 @@
 <tbody>
 <tr>
 <td><a href="http-api/">HTTP API</a></td>
-<td>Routes, headers, asynchronous runs, sessions, MCP and A2A, and error codes of every agent</td>
+<td>Routes, headers, asynchronous runs, sessions, MCP and A2A of every agent; also as <a href="openapi.yaml">OpenAPI</a></td>
 </tr>
 <tr>
 <td><a href="custom-runners/">Custom runners</a></td>
 <td>The runtime contract, and writing a runner image for another agent library</td>
 </tr>
 <tr>
-<td><a href="conditions/">Condition reasons</a></td>
-<td>Why a resource is not ready</td>
+<td><a href="errors/">Errors and conditions</a></td>
+<td>Every error code of a call, every condition reason of a resource</td>
 </tr>
 <tr>
 <td><a href="telemetry/">Telemetry</a></td>

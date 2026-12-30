@@ -3163,6 +3163,25 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -3180,6 +3199,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3749,7 +3799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3758,7 +3808,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4088,6 +4138,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -4099,6 +4154,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -4289,6 +4363,156 @@
 </table>
 <p>The skill name has lowercase letters, digits, and single hyphens, at most 64 characters. An inline skill has at most 256 KiB.</p>
 <p><strong>OCI skills.</strong> The artifact uses the Agent Skills OCI format (artifact type <code>application/vnd.agentskills.skill.v1</code>): one tar+gzip layer, at most 10 MiB, holding the skill folder or <code>SKILL.md</code> at its root. <code>SKILL.md</code> needs a <code>description</code> in its frontmatter; a <code>name</code> there must equal the Skill's. Agent Pods have no internet access, so the registry must run inside the cluster, such as a pull-through mirror at <code>registry.skills.svc:5000</code>; the egress gateway serves tool calls only. The operator checks the artifact once per digest; each agent Pod that uses it fetches it again in an init container, checks the digests, and gives the runner the files read-only. Only that init container sees the pull secret.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the Skill CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>SkillSpec is the skill itself, in the Agent Skills format: description and instructions are the frontmatter description and the body of SKILL.md, files its other files. Or the skill is an OCI artifact, and all of that comes from the artifact.</td>
+</tr>
+<tr>
+<td><code>spec.description</code></td>
+<td>string</td>
+<td>Description says what the skill is for and when to use it; it is all the model sees until it loads the skill. Required for inline skills. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.files</code></td>
+<td>map of string</td>
+<td>Files are the skill's other files by relative path, such as severity-scale.md or references/api.md. Text only. Files under scripts/ are scripts.</td>
+</tr>
+<tr>
+<td><code>spec.instructions</code></td>
+<td>string</td>
+<td>Instructions are the steps the agent follows once it loads the skill. Required for inline skills. At most 131072.</td>
+</tr>
+<tr>
+<td><code>spec.requires</code></td>
+<td>object</td>
+<td>Requires lists what an Agent must declare to use the skill.</td>
+</tr>
+<tr>
+<td><code>spec.requires.tools</code></td>
+<td>list of string</td>
+<td>Tools the skill relies on. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.source</code></td>
+<td>object</td>
+<td>Source is where an OCI skill comes from, instead of the inline fields.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci</code></td>
+<td>object</td>
+<td>OCI is an Agent Skills folder packaged as an OCI artifact. Required.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.plainHTTP</code></td>
+<td>boolean</td>
+<td>PlainHTTP talks to the registry without TLS, as many in-cluster registries serve.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.pullSecretRef</code></td>
+<td>object</td>
+<td>PullSecretRef names a Secret of type kubernetes.io/dockerconfigjson in the namespace whose crewkube.com/usable-by annotation lists the referring object, such as skill/&lt;name&gt;.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.pullSecretRef.name</code></td>
+<td>string</td>
+<td>Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names Default ``.</td>
+</tr>
+<tr>
+<td><code>spec.source.oci.reference</code></td>
+<td>string</td>
+<td>Reference is &lt;registry&gt;/&lt;repository&gt;@sha256:&lt;digest&gt;, such as registry.skills.svc:5000/team/incident-triage@sha256:0f3a... Required. At most 512.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>SkillStatus is what the reconciler found.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Ready.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.description</code></td>
+<td>string</td>
+<td>Description of the skill: the spec's, or the one in an OCI skill's SKILL.md.</td>
+</tr>
+<tr>
+<td><code>status.digest</code></td>
+<td>string</td>
+<td>Digest identifies the skill's content; for an OCI skill, the artifact's manifest digest.</td>
+</tr>
+<tr>
+<td><code>status.files</code></td>
+<td>list of string</td>
+<td>Files lists the skill's files, SKILL.md included.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.scripts</code></td>
+<td>boolean</td>
+<td>Scripts is true when the skill has files under scripts/.</td>
+</tr>
+<tr>
+<td><code>status.source</code></td>
+<td>string</td>
+<td>Source is inline or oci.</td>
+</tr>
+<tr>
+<td><code>status.usedBy</code></td>
+<td>integer</td>
+<td>UsedBy is the number of Agents in the namespace that use the skill.</td>
+</tr>
+</tbody>
+</table>
 
 
 

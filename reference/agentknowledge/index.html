@@ -3657,6 +3657,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3810,7 +3821,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3819,7 +3830,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4194,6 +4205,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4428,6 +4450,201 @@
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span>knowledge<span class="w"> </span>import<span class="w"> </span>support<span class="w"> </span>billing<span class="w"> </span>--caller<span class="w"> </span>billing-sync<span class="w"> </span>-f<span class="w"> </span>billing.jsonl<span class="w"> </span>-n<span class="w"> </span>support
 </span></code></pre></div>
 <p>Every line is checked first, so a malformed line writes nothing. Then the records are written in order, each like a <code>PUT</code> of its key; a refused record (a guardrail, <code>maxRecords</code>) stops the import, and the answer says how many were created and updated before it. A repeated import updates the same keys.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentKnowledge CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentKnowledgeSpec is shared knowledge: curated records that its editors write and the Agents it grants access only read.</td>
+</tr>
+<tr>
+<td><code>spec.access</code></td>
+<td>list of object</td>
+<td>Access lists the Agents of the namespace that may search the knowledge. Required. At most 16. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector</code></td>
+<td>object</td>
+<td>A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects. Required.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.access[].agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.description</code></td>
+<td>string</td>
+<td>Description tells the model what the knowledge holds; it becomes the description of its search tool. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.editors</code></td>
+<td>list of object</td>
+<td>Editors are the ServiceAccounts of the namespace that may write records, such as a sync job's. Agents never can. Required. At most 16. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.editors[].serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount of the knowledge's namespace. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.embedding</code></td>
+<td>object</td>
+<td>Embedding is the model that turns records and queries into vectors, for search: vector. Editors' writes are not charged to any run. It cannot change once the knowledge holds records (status.records).</td>
+</tr>
+<tr>
+<td><code>spec.embedding.dimensions</code></td>
+<td>integer</td>
+<td>Dimensions is the length of the model's vectors; it is sent with every request, and a change needs a new memory, because stored vectors keep their length. Required. Maximum 4096. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.embedding.model</code></td>
+<td>string</td>
+<td>Model is the embedding model's name at the provider. Required. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.embedding.provider</code></td>
+<td>string</td>
+<td>Provider names the ModelProvider; it must admit every Agent that uses the memory, and speak the OpenAI embeddings API (type openai or openai-compatible). Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails</code></td>
+<td>list of object</td>
+<td>Guardrails apply to every written record: a block refuses the write, a redact stores the redacted text. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.maxRecords</code></td>
+<td>integer</td>
+<td>MaxRecords is the most records the knowledge keeps; a write of a new key over it is refused. Default 10000. Maximum 100000. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.minScore</code></td>
+<td>number</td>
+<td>MinScore drops search results scoring below it: 0 to 1, the share of the query's words a record contains for fulltext, the cosine similarity mapped to 0 to 1 for vector. Default: none dropped. Maximum 1. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.retention</code></td>
+<td>object</td>
+<td>Retention, when set, expires records a while after their last write. Default: records are kept until an editor deletes them.</td>
+</tr>
+<tr>
+<td><code>spec.retention.ttl</code></td>
+<td>string</td>
+<td>TTL is how long a record is kept from its last write. Required.</td>
+</tr>
+<tr>
+<td><code>spec.search</code></td>
+<td>string</td>
+<td>Search is how records are found: fulltext, full-text search without stemming, or vector, by meaning with the embedding model. One of <code>fulltext</code>, <code>vector</code>. Default <code>fulltext</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentKnowledgeStatus is the observed state of an AgentKnowledge.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.records</code></td>
+<td>integer</td>
+<td>Records is how many records the knowledge held when the operator last counted them, every 10 minutes and on every change; while it is above 0, the embedding cannot change.</td>
+</tr>
+<tr>
+<td><code>status.usedBy</code></td>
+<td>integer</td>
+<td>UsedBy is the number of Agents in the namespace that use the knowledge with access granted.</td>
+</tr>
+</tbody>
+</table>
 
 
 

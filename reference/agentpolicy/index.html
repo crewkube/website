@@ -3347,6 +3347,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3832,7 +3843,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3841,7 +3852,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4238,6 +4249,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4570,6 +4592,471 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">production   12       ["billing"]  3d</span>
 </span></code></pre></div>
 <p>Each covered Agent reports <code>status.policies</code>, <code>status.effectiveBudget</code> (its budget under the ceilings), and the condition <code>PolicyCompliant</code>.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentPolicy CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentPolicySpec constrains the Agents of its namespace. It never grants access.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector</code></td>
+<td>object</td>
+<td>AgentSelector picks the Agents the policy covers; empty covers every Agent of the namespace.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.approvals</code></td>
+<td>object</td>
+<td>Approvals names tools that must declare an approval, by name or by target.</td>
+</tr>
+<tr>
+<td><code>spec.approvals.agents</code></td>
+<td>list of string</td>
+<td>At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.approvals.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.approvals.services</code></td>
+<td>list of string</td>
+<td>At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.approvals.toolProviders</code></td>
+<td>list of string</td>
+<td>At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.approvals.tools</code></td>
+<td>list of string</td>
+<td>At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.egress</code></td>
+<td>object</td>
+<td>Egress limits the hosts of the ToolProviders outside the cluster the Agents use. Several matching policies allow only the hosts every one of them allows.</td>
+</tr>
+<tr>
+<td><code>spec.egress.allowedHosts</code></td>
+<td>list of string</td>
+<td>AllowedHosts are host names such as api.example.com, or *.example.com for any name under example.com, each optionally with :port; without a port any port matches. Required. At most 64. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.egress.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.evaluations</code></td>
+<td>object</td>
+<td>Evaluations gates the Agents' rollouts on their evaluations.</td>
+</tr>
+<tr>
+<td><code>spec.evaluations.required</code></td>
+<td>boolean</td>
+<td>Required turns the gate on. Required.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails</code></td>
+<td>object</td>
+<td>Guardrails are required on every interface of the Agents, always applied: input guardrails before the Agent's own, output guardrails after them, tool-result guardrails before them.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input</code></td>
+<td>list of object</td>
+<td>Input guardrails run after input schema validation; a block answers GuardrailViolation (422). At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.input[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output</code></td>
+<td>list of object</td>
+<td>Output guardrails run after output schema validation; a block answers OutputBlocked (502). At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.output[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults</code></td>
+<td>list of object</td>
+<td>ToolResults guardrails run on every tool and peer result before the runner sees it, where prompt injection enters; a block answers the runner with a GuardrailViolation tool error. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.guardrails.toolResults[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.limits</code></td>
+<td>object</td>
+<td>Limits are ceilings on each Agent's limits. Several matching policies give the lowest.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget</code></td>
+<td>object</td>
+<td>Budget ceilings; an Agent value above one is a violation, an unset one becomes the ceiling.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxAgentInvocations</code></td>
+<td>integer</td>
+<td>MaxAgentInvocations is the most peer agent calls the whole call tree below this agent may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxCost</code></td>
+<td>string</td>
+<td>MaxCost is the most one call may cost across its call tree, in the cluster's currency, such as "0.50". The gate estimates each model answer's cost from the prices on the ModelProvider, or takes the cost a model gateway reports.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDelegationDepth</code></td>
+<td>integer</td>
+<td>MaxDelegationDepth is how many levels of peer agent calls may follow below this agent; 0 allows none. Maximum 32. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDuration</code></td>
+<td>string</td>
+<td>MaxDuration is the call's deadline. Default 60s.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxModelCalls</code></td>
+<td>integer</td>
+<td>MaxModelCalls is the most model calls one call may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxTokens</code></td>
+<td>integer</td>
+<td>MaxTokens is the most tokens one call may use. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxToolCalls</code></td>
+<td>integer</td>
+<td>MaxToolCalls is the most tool calls one call may make; the gate counts them. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.limits.maxArtifactBytes</code></td>
+<td>integer or string</td>
+<td>MaxArtifactBytes is the ceiling on limits.maxArtifactBytes, the default 100Mi included.</td>
+</tr>
+<tr>
+<td><code>spec.memory</code></td>
+<td>object</td>
+<td>Memory caps how long the memories the agents use keep records.</td>
+</tr>
+<tr>
+<td><code>spec.memory.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.memory.maxRecords</code></td>
+<td>integer</td>
+<td>MaxRecords is the highest maxRecords a used memory may have; a memory without maxRecords violates it. The gate keeps no memory fuller than this, whatever the AgentMemory says. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.memory.maxRetention</code></td>
+<td>string</td>
+<td>MaxRetention is the longest retention.ttl a used memory may have.</td>
+</tr>
+<tr>
+<td><code>spec.models</code></td>
+<td>object</td>
+<td>Models allowed to the Agents. Several matching policies allow what all of them allow.</td>
+</tr>
+<tr>
+<td><code>spec.models.allowed</code></td>
+<td>list of object</td>
+<td>Allowed models: a ModelProvider of the namespace, and optionally one model name of it. Absent allows every model. At most 64. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.models.allowed[].name</code></td>
+<td>string</td>
+<td>Name of the model; empty allows every model of the provider. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.models.allowed[].provider</code></td>
+<td>string</td>
+<td>Provider is a ModelProvider's name. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.models.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.models.serverTools</code></td>
+<td>list of string</td>
+<td>ServerTools are the provider-run tools an Agent may list in model.serverTools; absent or empty allows none. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.runtime</code></td>
+<td>object</td>
+<td>Runtime requires the Agents to run under one of these RuntimeClasses, such as a sandbox.</td>
+</tr>
+<tr>
+<td><code>spec.runtime.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.runtime.runtimeClassNames</code></td>
+<td>list of string</td>
+<td>RuntimeClassNames the Agents may run under. Required. At most 16. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.sessions</code></td>
+<td>object</td>
+<td>Sessions bounds the session settings of the Agents' interfaces.</td>
+</tr>
+<tr>
+<td><code>spec.sessions.enforcement</code></td>
+<td>string</td>
+<td>Enforcement says what a violated rule does. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>spec.sessions.maxTtl</code></td>
+<td>string</td>
+<td>MaxTTL is the longest session ttl an interface may set. Required.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentPolicyStatus reports the Agents the policy covers.</td>
+</tr>
+<tr>
+<td><code>status.matchedAgents</code></td>
+<td>integer</td>
+<td>MatchedAgents is how many Agents the policy covers.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td>ObservedGeneration is the generation the status describes.</td>
+</tr>
+<tr>
+<td><code>status.violations</code></td>
+<td>list of object</td>
+<td>Violations of this policy by the Agents it covers.</td>
+</tr>
+<tr>
+<td><code>status.violations[].agent</code></td>
+<td>string</td>
+<td>Agent that violates the rule. Required.</td>
+</tr>
+<tr>
+<td><code>status.violations[].enforcement</code></td>
+<td>string</td>
+<td>Enforcement of the rule. Required. One of <code>Hard</code>, <code>Soft</code>.</td>
+</tr>
+<tr>
+<td><code>status.violations[].field</code></td>
+<td>string</td>
+<td>Field of the Agent, such as spec.model. Required.</td>
+</tr>
+<tr>
+<td><code>status.violations[].rule</code></td>
+<td>string</td>
+<td>Rule is the violated rule's field of the policy spec, such as models, limits, or egress. Required.</td>
+</tr>
+</tbody>
+</table>
 
 
 

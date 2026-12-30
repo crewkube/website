@@ -3279,6 +3279,25 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentProfile
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -3296,6 +3315,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3749,7 +3799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3758,7 +3808,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4088,6 +4138,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -4099,6 +4154,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -4289,6 +4363,226 @@
 <p>At least one of the four is set. A profile cannot set instructions, interfaces, callers, tools, skills, or memory: what an agent does and who may reach it stay in the Agent.</p>
 <p><strong>Precedence.</strong> Field by field, the Agent's own value wins over the profile's, and the profile's over the platform defaults. Objects merge per field, for example <code>limits.budget</code> or the <code>requests</code> of a container; a list or a value is taken whole. An <a href="../agentpolicy/">AgentPolicy</a> stays the ceiling over the result.</p>
 <p><strong>Rollout.</strong> The merged values are part of each Agent's configuration, so changing a profile rolls out the Agents that name it, and only them. An Agent that names a missing profile reports <code>ResolvedRefs=False</code> with <code>ProfileNotFound</code>; a running one keeps its last configuration.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentProfile CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentProfileSpec holds defaults for four sections of the Agents that name the profile. An Agent's own value wins, field by field; lists are never merged. What an agent does and who may reach it stay in the Agent.</td>
+</tr>
+<tr>
+<td><code>spec.limits</code></td>
+<td>object</td>
+<td>Limits are the agent's own limits, enforced by the gate.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget</code></td>
+<td>object</td>
+<td>Budget bounds one call.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxAgentInvocations</code></td>
+<td>integer</td>
+<td>MaxAgentInvocations is the most peer agent calls the whole call tree below this agent may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxCost</code></td>
+<td>string</td>
+<td>MaxCost is the most one call may cost across its call tree, in the cluster's currency, such as "0.50". The gate estimates each model answer's cost from the prices on the ModelProvider, or takes the cost a model gateway reports.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDelegationDepth</code></td>
+<td>integer</td>
+<td>MaxDelegationDepth is how many levels of peer agent calls may follow below this agent; 0 allows none. Maximum 32. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDuration</code></td>
+<td>string</td>
+<td>MaxDuration is the call's deadline. Default 60s.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxModelCalls</code></td>
+<td>integer</td>
+<td>MaxModelCalls is the most model calls one call may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxTokens</code></td>
+<td>integer</td>
+<td>MaxTokens is the most tokens one call may use. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxToolCalls</code></td>
+<td>integer</td>
+<td>MaxToolCalls is the most tool calls one call may make; the gate counts them. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.concurrency</code></td>
+<td>integer</td>
+<td>Concurrency is the number of calls one replica serves at once. Default 4. Maximum 1024. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.maxArtifactBytes</code></td>
+<td>integer or string</td>
+<td>MaxArtifactBytes bounds one artifact the runner writes. Default 100Mi.</td>
+</tr>
+<tr>
+<td><code>spec.model</code></td>
+<td>object</td>
+<td>ModelRef names the agent's model.</td>
+</tr>
+<tr>
+<td><code>spec.model.name</code></td>
+<td>string</td>
+<td>Name is the model's name at the provider, for example qwen3:0.6b or gpt-5. Required. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.model.provider</code></td>
+<td>string</td>
+<td>Provider is the name of a ModelProvider in the agent's namespace. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.model.serverTools</code></td>
+<td>list of string</td>
+<td>ServerTools are the tools the provider runs itself that the agent's model requests may carry, such as web_search or code_execution: the tool type without its version date, mcp for an MCP connector in the request. The gate refuses every other one with ServerToolNotAllowed. They reach the internet for the agent, past the egress boundary and the gate's tool checks. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.runner</code></td>
+<td>object</td>
+<td>Runner is a custom runner: an image that implements the runtime contract.</td>
+</tr>
+<tr>
+<td><code>spec.runner.image</code></td>
+<td>string</td>
+<td>Image of the runner, in place of the built-in runner nano. Required. At most 512.</td>
+</tr>
+<tr>
+<td><code>spec.workload</code></td>
+<td>object</td>
+<td>Workload sets the mode, replicas, and compute resources.</td>
+</tr>
+<tr>
+<td><code>spec.workload.mode</code></td>
+<td>string</td>
+<td>Mode is Deployment (default); OnDemand: scaled to zero by KEDA and its HTTP add-on, which hold a call while the first Pod starts, and queued asynchronous runs start it too (needs KEDA installed); or Job: each asynchronous run gets a Job of its own with the gate and the runner, at most limits.concurrency at a time, deleted an hour after it ended; gates without a runner (replicas) accept the runs and answer synchronous calls 405 SyncNotSupported. One of <code>Deployment</code>, <code>OnDemand</code>, <code>Job</code>.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand</code></td>
+<td>object</td>
+<td>OnDemand settings, for mode OnDemand.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.idleTimeout</code></td>
+<td>string</td>
+<td>IdleTimeout after the last call or run before the agent scales to zero. Default 5m.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.maxReplicas</code></td>
+<td>integer</td>
+<td>MaxReplicas KEDA may start. Default 10. Maximum 100. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.workload.replicas</code></td>
+<td>integer</td>
+<td>Replicas of the agent. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler (or kubectl scale) on its Deployment. In mode Job, the replicas that accept runs. Maximum 100. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources</code></td>
+<td>object</td>
+<td>Resources of the gate and the runner containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate</code></td>
+<td>object</td>
+<td>ResourceRequirements describes the compute resource requirements.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims</code></td>
+<td>list of object</td>
+<td>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container. This field depends on the DynamicResourceAllocation feature gate. This field is immutable. It can only be set for containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims[].name</code></td>
+<td>string</td>
+<td>Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. Required.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims[].request</code></td>
+<td>string</td>
+<td>Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.limits</code></td>
+<td>map of integer or string</td>
+<td>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.requests</code></td>
+<td>map of integer or string</td>
+<td>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner</code></td>
+<td>object</td>
+<td>ResourceRequirements describes the compute resource requirements.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims</code></td>
+<td>list of object</td>
+<td>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container. This field depends on the DynamicResourceAllocation feature gate. This field is immutable. It can only be set for containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims[].name</code></td>
+<td>string</td>
+<td>Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. Required.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims[].request</code></td>
+<td>string</td>
+<td>Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.limits</code></td>
+<td>map of integer or string</td>
+<td>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.requests</code></td>
+<td>map of integer or string</td>
+<td>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.runtimeClassName</code></td>
+<td>string</td>
+<td>RuntimeClassName runs the agent's Pods, and in mode Job its runs' Pods, under this RuntimeClass, such as a gVisor or Kata Containers sandbox the cluster provides. CrewKube installs none; an Agent naming a RuntimeClass that does not exist is not rolled out (RuntimeClassNotFound). At most 253.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.usedBy</code></td>
+<td>integer</td>
+<td>UsedBy is the number of Agents in the namespace that name the profile.</td>
+</tr>
+</tbody>
+</table>
 
 
 

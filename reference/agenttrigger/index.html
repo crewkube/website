@@ -3412,6 +3412,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3810,7 +3821,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3819,7 +3830,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4194,6 +4205,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4434,6 +4456,146 @@
 <tr>
 <td><code>OwnershipConflict</code></td>
 <td>A CronJob or ServiceAccount of that name exists and is not the trigger's.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentTrigger CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentTriggerSpec calls one interface of one Agent on a schedule, with the trigger's own identity.</td>
+</tr>
+<tr>
+<td><code>spec.input</code></td>
+<td>object</td>
+<td>Input is the call's input: literal JSON, or values written exactly "${expr}" in CEL over trigger.name and trigger.scheduledTime (RFC 3339). Default {}.</td>
+</tr>
+<tr>
+<td><code>spec.overlap</code></td>
+<td>string</td>
+<td>Overlap: Skip (default) skips a time while the previous run is going; Allow starts another run. One of <code>Skip</code>, <code>Allow</code>. Default <code>Skip</code>.</td>
+</tr>
+<tr>
+<td><code>spec.schedule</code></td>
+<td>string</td>
+<td>Schedule in cron format, such as "0 6 * * *". Required. At most 128.</td>
+</tr>
+<tr>
+<td><code>spec.suspend</code></td>
+<td>boolean</td>
+<td>Suspend stops new calls; a run that is going finishes.</td>
+</tr>
+<tr>
+<td><code>spec.target</code></td>
+<td>object</td>
+<td>Target is the interface called. Required.</td>
+</tr>
+<tr>
+<td><code>spec.target.agent</code></td>
+<td>string</td>
+<td>Required. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.target.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.target.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.timeZone</code></td>
+<td>string</td>
+<td>TimeZone of the schedule, such as Europe/Berlin. Default UTC. At most 64.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentTriggerStatus is the observed state of an AgentTrigger.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Ready once the target exists and admits the trigger and the input is valid.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.lastRun</code></td>
+<td>object</td>
+<td>LastRun is the run of the last call that ended.</td>
+</tr>
+<tr>
+<td><code>status.lastRun.error</code></td>
+<td>string</td>
+<td>Error of a failed run or call.</td>
+</tr>
+<tr>
+<td><code>status.lastRun.id</code></td>
+<td>string</td>
+<td>ID of the run; read it with GET /v1/runs/{id} as the trigger's caller.</td>
+</tr>
+<tr>
+<td><code>status.lastRun.scheduledTime</code></td>
+<td>string</td>
+<td>ScheduledTime the call was for.</td>
+</tr>
+<tr>
+<td><code>status.lastRun.status</code></td>
+<td>string</td>
+<td>Status: the run's phase, or Failed when the call did not start one. Required. One of <code>Accepted</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, <code>Interrupted</code>.</td>
+</tr>
+<tr>
+<td><code>status.lastScheduleTime</code></td>
+<td>string</td>
+<td>LastScheduleTime is the last time a call was started.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>

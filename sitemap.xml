@@ -226,10 +226,10 @@
         <loc>https://crewkube.com/reference/assistants/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/reference/conditions/</loc>
+        <loc>https://crewkube.com/reference/custom-runners/</loc>
       </url>
       <url>
-        <loc>https://crewkube.com/reference/custom-runners/</loc>
+        <loc>https://crewkube.com/reference/errors/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/reference/flow/</loc>

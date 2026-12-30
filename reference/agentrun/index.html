@@ -3308,6 +3308,25 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  AgentRun
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -3325,6 +3344,37 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3749,7 +3799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3758,7 +3808,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4088,6 +4138,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -4099,6 +4154,25 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -4298,6 +4372,186 @@
 </tbody>
 </table>
 <p>Limits: 100 accepted or running runs per agent and 1,000 per namespace (more get <code>429 RateLimited</code>); runs are deleted seven days after acceptance or with their Agent.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentRun CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentRunSpec is the call as it was accepted. The gate that accepts an async call writes it; nobody changes it afterwards except to request cancellation.</td>
+</tr>
+<tr>
+<td><code>spec.agent</code></td>
+<td>string</td>
+<td>Agent serves the run. Required.</td>
+</tr>
+<tr>
+<td><code>spec.budget</code></td>
+<td>string</td>
+<td>Budget is the incoming Crewkube-Budget.</td>
+</tr>
+<tr>
+<td><code>spec.callChain</code></td>
+<td>string</td>
+<td>CallChain is the incoming Crewkube-Call-Chain.</td>
+</tr>
+<tr>
+<td><code>spec.caller</code></td>
+<td>string</td>
+<td>Caller is the token subject of the caller; only it can read or cancel the run. Required.</td>
+</tr>
+<tr>
+<td><code>spec.cancelRequested</code></td>
+<td>boolean</td>
+<td>CancelRequested asks the gate that runs it to stop.</td>
+</tr>
+<tr>
+<td><code>spec.input</code></td>
+<td>any</td>
+<td>Input is the request body. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interface</code></td>
+<td>string</td>
+<td>Interface and Version that were called. Required.</td>
+</tr>
+<tr>
+<td><code>spec.user</code></td>
+<td>string</td>
+<td>User and UserIssuer are the trusted user context the run acts for.</td>
+</tr>
+<tr>
+<td><code>spec.userIssuer</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>spec.version</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentRunStatus is what became of the run.</td>
+</tr>
+<tr>
+<td><code>status.approvals</code></td>
+<td>map of object</td>
+<td>Approvals are the run's tool calls that needed an approval, by idempotency key: the call while it waits, then its answer.</td>
+</tr>
+<tr>
+<td><code>status.completionTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.error</code></td>
+<td>object</td>
+<td>Error of a failed, cancelled, or interrupted run.</td>
+</tr>
+<tr>
+<td><code>status.error.code</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.error.detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.output</code></td>
+<td>any</td>
+<td>Output of a succeeded run.</td>
+</tr>
+<tr>
+<td><code>status.phase</code></td>
+<td>string</td>
+<td>RunPhase is where an async run stands. An empty phase is Accepted. One of <code>Accepted</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, <code>Interrupted</code>.</td>
+</tr>
+<tr>
+<td><code>status.pod</code></td>
+<td>string</td>
+<td>Pod runs it.</td>
+</tr>
+<tr>
+<td><code>status.revision</code></td>
+<td>string</td>
+<td>Revision is the configuration digest of the agent revision that runs it: the Agent's status.configDigest at the time, which names its ControllerRevision &lt;agent&gt;-&lt;digest&gt;.</td>
+</tr>
+<tr>
+<td><code>status.servedModel</code></td>
+<td>string</td>
+<td>ServedModel is the model that answered the run's last model call, as the provider or gateway named it; it can differ from the Agent's model name when a gateway maps an alias.</td>
+</tr>
+<tr>
+<td><code>status.startTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.timeline</code></td>
+<td>list of object</td>
+<td>Timeline of the run, oldest first.</td>
+</tr>
+<tr>
+<td><code>status.timeline[].approval</code></td>
+<td>string</td>
+<td>Approval is the answer to a tool call that needed one: approved, rejected, or timedOut; By is the approver's ServiceAccount.</td>
+</tr>
+<tr>
+<td><code>status.timeline[].by</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.timeline[].durationMs</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.timeline[].idempotencyKey</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.timeline[].peerRunId</code></td>
+<td>string</td>
+<td>PeerRunID is the run ID a peer agent answered with.</td>
+</tr>
+<tr>
+<td><code>status.timeline[].phase</code></td>
+<td>string</td>
+<td>Phase is set for a phase change. One of <code>Accepted</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Cancelled</code>, <code>Interrupted</code>.</td>
+</tr>
+<tr>
+<td><code>status.timeline[].status</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.timeline[].time</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.timeline[].tool</code></td>
+<td>string</td>
+<td>Tool, IdempotencyKey, Status, and DurationMs describe a tool call.</td>
+</tr>
+</tbody>
+</table>
 
 
 

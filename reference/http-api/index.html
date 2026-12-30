@@ -3898,7 +3898,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3907,7 +3907,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4493,7 +4493,7 @@
 
 
 <h1 id="http-api">HTTP API<a class="headerlink" href="#http-api" title="Permanent link">&para;</a></h1>
-<p>Every agent's Service listens on port 80. Every route except <code>/health/*</code> and <code>/.well-known/oauth-protected-resource</code> needs <code>Authorization: Bearer &lt;ServiceAccount token&gt;</code> with the audience <code>crewkube.com/&lt;namespace of the agent&gt;</code>, or, for an <a href="../../concepts/security/#callers-outside-the-cluster">issuer caller</a>, a token of that issuer with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>.</p>
+<p>Every agent's Service listens on port 80. Every route except <code>/health/*</code> and <code>/.well-known/oauth-protected-resource</code> needs <code>Authorization: Bearer &lt;ServiceAccount token&gt;</code> with the audience <code>crewkube.com/&lt;namespace of the agent&gt;</code>, or, for an <a href="../../concepts/security/#callers-outside-the-cluster">issuer caller</a>, a token of that issuer with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>. The whole API is also an OpenAPI 3.1 document, <a href="../openapi.yaml"><code>openapi.yaml</code></a>, for clients and API tools; each agent serves <code>GET /v1/openapi.json</code> with the schemas of its own interfaces.</p>
 <table>
 <thead>
 <tr>
@@ -4730,163 +4730,7 @@
 <li>Limit: the metadata's <code>resource</code> is the token audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>, not the URL the client connects to. MCP clients that check it against that URL before signing the user in (as the MCP authorization spec asks) stop there. Get the token from the issuer yourself and configure the client to send it as <code>Authorization: Bearer &lt;token&gt;</code>.</li>
 </ul>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
-<p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a <code>code</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Status</th>
-<th><code>code</code></th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>400</td>
-<td><code>InvalidInput</code></td>
-<td>The input does not match the interface's schema, or a header is invalid.</td>
-</tr>
-<tr>
-<td>400</td>
-<td><code>UserContextRequired</code></td>
-<td>The interface requires <code>Crewkube-User</code>, or with <code>requireVerifiedUser</code> a verified <code>Crewkube-User-Token</code>.</td>
-</tr>
-<tr>
-<td>401</td>
-<td><code>Unauthenticated</code></td>
-<td>No token, or a token that is invalid, expired, or for another audience; also an invalid <code>Crewkube-User-Token</code>.</td>
-</tr>
-<tr>
-<td>403</td>
-<td><code>Forbidden</code></td>
-<td>The caller is not allowed on this interface, or sent a user context without <code>assertsUser</code>.</td>
-</tr>
-<tr>
-<td>403</td>
-<td><code>MemoryAccessDenied</code></td>
-<td>On <code>/v1/memory</code>: a <code>user</code> memory without a user context, or a <code>caller</code> memory with one.</td>
-</tr>
-<tr>
-<td>409</td>
-<td><code>KnowledgeFull</code></td>
-<td>On <code>/v1/knowledge</code>: a new key in a knowledge that holds its <code>maxRecords</code>.</td>
-</tr>
-<tr>
-<td>404</td>
-<td><code>NotFound</code></td>
-<td>Unknown interface, version, or run.</td>
-</tr>
-<tr>
-<td>404</td>
-<td><code>SessionNotFound</code></td>
-<td>Unknown or expired session, or one of another owner or interface version.</td>
-</tr>
-<tr>
-<td>409</td>
-<td><code>SessionBusy</code></td>
-<td>Another turn of the session is running.</td>
-</tr>
-<tr>
-<td>409</td>
-<td><code>ApprovalNotPending</code></td>
-<td>No call of the run waits for this approver, or several do and <code>call</code> names none of them.</td>
-</tr>
-<tr>
-<td>409</td>
-<td><code>ResumeUnsupported</code></td>
-<td>The run is not <code>Interrupted</code>, the namespace's run store keeps no checkpoints, the agent's runner does not declare <code>checkpoints</code>, or it saved none.</td>
-</tr>
-<tr>
-<td>405</td>
-<td><code>SyncNotSupported</code></td>
-<td>The agent runs in <code>Job</code> mode: send the call with <code>Prefer: respond-async</code>.</td>
-</tr>
-<tr>
-<td>412</td>
-<td><code>SessionConflict</code></td>
-<td><code>If-Match</code> names another turn count, or the session changed during the turn; the turn was not added.</td>
-</tr>
-<tr>
-<td>413</td>
-<td><code>PayloadTooLarge</code></td>
-<td>The body is larger than 1 MiB, or larger than 256 KiB for an asynchronous run.</td>
-</tr>
-<tr>
-<td>422</td>
-<td><code>BudgetExceeded</code></td>
-<td>The call reached a budget limit, here or in a peer agent below it.</td>
-</tr>
-<tr>
-<td>422</td>
-<td><code>CallCycle</code></td>
-<td>A tool call would come back to an agent already in the call chain.</td>
-</tr>
-<tr>
-<td>422</td>
-<td><code>GuardrailViolation</code></td>
-<td>An input guardrail blocked the call.</td>
-</tr>
-<tr>
-<td>429</td>
-<td><code>RateLimited</code></td>
-<td>The agent's queue of asynchronous runs is full; retry after <code>Retry-After</code>.</td>
-</tr>
-<tr>
-<td>502</td>
-<td><code>InvalidOutput</code></td>
-<td>The model's output does not match the schema, also after one repair.</td>
-</tr>
-<tr>
-<td>502</td>
-<td><code>OutputBlocked</code></td>
-<td>An output guardrail blocked the answer.</td>
-</tr>
-<tr>
-<td>502</td>
-<td><code>ToolFailed</code></td>
-<td>A tool failed in a way the runner could not recover from.</td>
-</tr>
-<tr>
-<td>502</td>
-<td><code>ServerToolNotAllowed</code></td>
-<td>The agent's model request carried a tool the provider runs itself (web search, code execution, an MCP connector) that the Agent does not list in <code>model.serverTools</code>.</td>
-</tr>
-<tr>
-<td>503</td>
-<td><code>PolicyViolation</code></td>
-<td>The agent is suspended: a policy change made it violate a <code>Hard</code> <a href="../agentpolicy/">AgentPolicy</a> rule. Not retryable until the agent or the policy is fixed.</td>
-</tr>
-<tr>
-<td>503</td>
-<td><code>Overloaded</code></td>
-<td>The replica is at its concurrency limit; retry after <code>Retry-After</code>.</td>
-</tr>
-<tr>
-<td>503</td>
-<td><code>ModelUnavailable</code></td>
-<td>The model provider did not answer or refused, or the gate's circuit breaker is open after three failures in a row (<code>Retry-After</code>).</td>
-</tr>
-<tr>
-<td>503</td>
-<td><code>ArtifactsUnavailable</code></td>
-<td>An input names an artifact, and no artifact store serves the namespace, or it did not answer.</td>
-</tr>
-<tr>
-<td>503</td>
-<td><code>SessionStoreUnavailable</code></td>
-<td>The session store did not answer; the turn was not added.</td>
-</tr>
-<tr>
-<td>504</td>
-<td><code>DeadlineExceeded</code></td>
-<td>The call reached <code>maxDuration</code>.</td>
-</tr>
-<tr>
-<td>500</td>
-<td><code>Internal</code></td>
-<td>An unexpected error in the agent.</td>
-</tr>
-</tbody>
-</table>
+<p>Errors are <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a> problem details (<code>application/problem+json</code>) with a stable <code>code</code>. Every code, with its status and meaning, is in <a href="../errors/#call-errors">Errors and conditions</a>.</p>
 
 
 

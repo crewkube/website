@@ -3296,6 +3296,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3810,7 +3821,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3819,7 +3830,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4194,6 +4205,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4407,6 +4429,131 @@
 <h2 id="changing-a-contract">Changing a contract<a class="headerlink" href="#changing-a-contract" title="Permanent link">&para;</a></h2>
 <p>Each implementing Agent compares the contract's schemas with the ones it applied last, as for inline schemas. An incompatible edit of a version is therefore applied by none of them: each keeps serving and reports <code>IncompatibleInterfaceChange</code>, and the contract lists them under <code>incompatible</code>. Publish a new version instead, and move the interfaces to it. A compatible edit rolls out every implementing Agent and the Agents calling them.</p>
 <p>A decision contract carries only the options and the reason; its implementations have no <code>examples</code>, <code>minConfidence</code>, or <code>whenUnsure</code>.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the InterfaceContract CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>InterfaceContractSpec is one operation's description and its schemas per version, shared by every Agent interface that implements it.</td>
+</tr>
+<tr>
+<td><code>spec.description</code></td>
+<td>string</td>
+<td>Description says what the operation does; discovery and OpenAPI show it for every implementation. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.versions</code></td>
+<td>list of object</td>
+<td>Versions of the contract. An incompatible edit of a version is applied by no implementation; publish a new version instead. Required. At most 32. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].decision</code></td>
+<td>object</td>
+<td>Decision makes every implementation answer with one of its options. Not with outputSchema.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].decision.options</code></td>
+<td>map of string</td>
+<td>Options maps each option's name to its description. Adding or renaming an option needs a new version. Required.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].decision.reason</code></td>
+<td>boolean</td>
+<td>Reason adds a short reason to the output.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].inputSchema</code></td>
+<td>object</td>
+<td>InputSchema is the JSON Schema 2020-12 of the request body. Required.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].outputSchema</code></td>
+<td>object</td>
+<td>OutputSchema is the JSON Schema 2020-12 of the response body. Not with decision.</td>
+</tr>
+<tr>
+<td><code>spec.versions[].version</code></td>
+<td>string</td>
+<td>Version, such as v1: an interface implements the contract version named like its own version. Required.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>InterfaceContractStatus is the observed state of an InterfaceContract.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Ready once every version's schemas compile.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.implementations</code></td>
+<td>list of object</td>
+<td>Implementations lists, per version, the Agents of the namespace whose interfaces implement it.</td>
+</tr>
+<tr>
+<td><code>status.implementations[].agents</code></td>
+<td>list of string</td>
+<td>Agents implementing the version.</td>
+</tr>
+<tr>
+<td><code>status.implementations[].incompatible</code></td>
+<td>list of string</td>
+<td>Incompatible lists the Agents that refuse the version's current schemas (IncompatibleInterfaceChange) and keep serving the ones they applied last.</td>
+</tr>
+<tr>
+<td><code>status.implementations[].version</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 
 
 

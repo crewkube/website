@@ -3542,6 +3542,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3882,7 +3893,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3891,7 +3902,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4332,6 +4343,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Runs on request, in CI, and with Argo CD
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
       </span>
     </span>
   </a>
@@ -4821,6 +4843,376 @@
 <p>starts a new run and, with <code>--wait</code>, prints the result and the failed cases. It exits <code>0</code> when the run passed, <code>1</code> when it failed, and <code>2</code> when it could not run, so a CI job or an Argo CD <code>PostSync</code> hook Job fails with it. The command sets the annotation <code>crewkube.com/run-requested</code> to the time of the request; any change of that annotation starts a run.</p>
 <p>One run goes at a time: a new revision or request cancels the running one.</p>
 <p>Creating an evaluation runs the Agent's model with its configuration, so the <code>crewkube-author</code> role that edits Agents also covers AgentEvaluations.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the AgentEvaluation CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentEvaluationSpec runs a dataset of cases against one interface of one Agent and checks every answer. The cases call a candidate copy of the Agent with mocked tools, never the live Agent.</td>
+</tr>
+<tr>
+<td><code>spec.cases</code></td>
+<td>list of object</td>
+<td>Cases are the dataset, inline. At most 500.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect</code></td>
+<td>object</td>
+<td>Expect holds the assertions; the answer is always checked against the output schema.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect.cel</code></td>
+<td>string</td>
+<td>CEL must be true over input, output, and run (toolCalls[]{name, input}, latency, tokens). At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect.decision</code></td>
+<td>string</td>
+<td>Decision is the option a decision interface must answer. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect.error</code></td>
+<td>string</td>
+<td>Error is the problem code the call must fail with, such as GuardrailViolation. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect.judge</code></td>
+<td>string</td>
+<td>Judge is the criterion the judge must say the answer meets. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].expect.output</code></td>
+<td>any</td>
+<td>Output must be contained in the answer: objects by key, arrays and scalars equal.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].input</code></td>
+<td>any</td>
+<td>Input of the call. Required.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].name</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>spec.cases[].user</code></td>
+<td>string</td>
+<td>User is sent as the call's user context, for interfaces with requireUserContext. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom</code></td>
+<td>object</td>
+<td>CasesFrom reads more cases from a ConfigMap's key cases.yaml, a YAML list of cases.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.configMapRef</code></td>
+<td>object</td>
+<td>LocalObjectReference contains enough information to let you locate the referenced object inside the same namespace.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.configMapRef.name</code></td>
+<td>string</td>
+<td>Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names Default ``.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci</code></td>
+<td>object</td>
+<td>OCI is a dataset artifact, one tar+gzip layer with cases.yaml at its root, pinned by digest. A pull secret's crewkube.com/usable-by annotation lists agentevaluation/&lt;name&gt;.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.plainHTTP</code></td>
+<td>boolean</td>
+<td>PlainHTTP talks to the registry without TLS, as many in-cluster registries serve.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.pullSecretRef</code></td>
+<td>object</td>
+<td>PullSecretRef names a Secret of type kubernetes.io/dockerconfigjson in the namespace whose crewkube.com/usable-by annotation lists the referring object, such as skill/&lt;name&gt;.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.pullSecretRef.name</code></td>
+<td>string</td>
+<td>Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names Default ``.</td>
+</tr>
+<tr>
+<td><code>spec.casesFrom.oci.reference</code></td>
+<td>string</td>
+<td>Reference is &lt;registry&gt;/&lt;repository&gt;@sha256:&lt;digest&gt;, such as registry.skills.svc:5000/team/incident-triage@sha256:0f3a... Required. At most 512.</td>
+</tr>
+<tr>
+<td><code>spec.judge</code></td>
+<td>object</td>
+<td>Judge answers judge assertions: an interface returning {pass, reason} for {criterion, input, output}.</td>
+</tr>
+<tr>
+<td><code>spec.judge.agent</code></td>
+<td>string</td>
+<td>Required. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.judge.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.judge.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.parallelism</code></td>
+<td>integer</td>
+<td>Parallelism is how many cases are called at a time. Default 2. Maximum 16. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.repeat</code></td>
+<td>integer</td>
+<td>Repeat runs every case this many times; a case passes only if every repetition does. Default 1. Maximum 10. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.rerun</code></td>
+<td>string</td>
+<td>Rerun: OnRevision (default) runs again whenever the Agent's revision changes; Manual only on creation, on a spec change, or on request (annotation crewkube.com/run-requested). One of <code>OnRevision</code>, <code>Manual</code>. Default <code>OnRevision</code>.</td>
+</tr>
+<tr>
+<td><code>spec.target</code></td>
+<td>object</td>
+<td>Target is the interface evaluated. Required.</td>
+</tr>
+<tr>
+<td><code>spec.target.agent</code></td>
+<td>string</td>
+<td>Required. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.target.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.target.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds</code></td>
+<td>object</td>
+<td>Thresholds the run must meet to pass. With none, every case must pass.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.accuracy</code></td>
+<td>number</td>
+<td>Accuracy is the least share of right decisions, for decision interfaces. Maximum 1. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.maxCost</code></td>
+<td>string</td>
+<td>MaxCost is the most all cases together may cost, in the cluster's currency.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.maxTokens</code></td>
+<td>integer</td>
+<td>MaxTokens is the most model tokens all cases together may use. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.p95Latency</code></td>
+<td>string</td>
+<td>P95Latency is the most the 95<sup>th</sup> percentile of call latencies may be.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.passRate</code></td>
+<td>number</td>
+<td>PassRate is the least share of passed cases, 0 to 1. Maximum 1. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.thresholds.schemaCompliance</code></td>
+<td>number</td>
+<td>SchemaCompliance is the least share of answers valid against the output schema. Maximum 1. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.timeout</code></td>
+<td>string</td>
+<td>Timeout of a whole run. Default 30m.</td>
+</tr>
+<tr>
+<td><code>spec.tools</code></td>
+<td>list of object</td>
+<td>Tools are the mocked tool answers. A tool call without a mock fails the case with ToolNotMocked. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].name</code></td>
+<td>string</td>
+<td>Name of the Agent's tool. Required. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].output</code></td>
+<td>any</td>
+<td>Output is the tool's answer, as JSON. Required.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentEvaluationStatus is the result of the last run.</td>
+</tr>
+<tr>
+<td><code>status.cases</code></td>
+<td>object</td>
+<td>Cases counts the cases of the last run.</td>
+</tr>
+<tr>
+<td><code>status.cases.failed</code></td>
+<td>integer</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.cases.passed</code></td>
+<td>integer</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.cases.total</code></td>
+<td>integer</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.completionTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Passed once the last run met every threshold.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.configDigest</code></td>
+<td>string</td>
+<td>ConfigDigest is the Agent configuration the last run evaluated.</td>
+</tr>
+<tr>
+<td><code>status.confusion</code></td>
+<td>map of map of integer</td>
+<td>Confusion counts, for decision interfaces, expected option -&gt; answered option -&gt; cases.</td>
+</tr>
+<tr>
+<td><code>status.failed</code></td>
+<td>list of object</td>
+<td>Failed lists at most 20 failed cases, name and reason, never payloads. At most 20.</td>
+</tr>
+<tr>
+<td><code>status.failed[].case</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.failed[].reason</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.job</code></td>
+<td>string</td>
+<td>Job is the last run's Job; its log holds every case's input, output, and verdict.</td>
+</tr>
+<tr>
+<td><code>status.metrics</code></td>
+<td>object</td>
+<td>Metrics of the last run.</td>
+</tr>
+<tr>
+<td><code>status.metrics.accuracy</code></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.metrics.cost</code></td>
+<td>string</td>
+<td>Cost of all cases, in the cluster's currency; omitted when no model has a price.</td>
+</tr>
+<tr>
+<td><code>status.metrics.p95Latency</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.metrics.passRate</code></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.metrics.schemaCompliance</code></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.metrics.tokens</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.phase</code></td>
+<td>string</td>
+<td>Phase of the last run. One of <code>Running</code>, <code>Passed</code>, <code>Failed</code>, <code>Error</code>.</td>
+</tr>
+<tr>
+<td><code>status.revision</code></td>
+<td>integer</td>
+<td>Revision is the Agent revision the last run evaluated; unset for a configuration that waits for its evaluations (the Agent's status.pendingDigest).</td>
+</tr>
+<tr>
+<td><code>status.startTime</code></td>
+<td>string</td>
+<td>StartTime and CompletionTime of the last run.</td>
+</tr>
+</tbody>
+</table>
 
 
 

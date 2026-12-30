@@ -3117,6 +3117,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3832,7 +3843,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3841,7 +3852,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4238,6 +4249,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4571,7 +4593,7 @@
 <tr>
 <td><code>status.conditions</code></td>
 <td>list</td>
-<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>, <code>Degraded</code>, and <code>PolicyCompliant</code> when a policy covers the agent; see <a href="../conditions/">condition reasons</a>.</td>
+<td><code>ResolvedRefs</code>, <code>WorkloadReady</code>, <code>Ready</code>, <code>Degraded</code>, and <code>PolicyCompliant</code> when a policy covers the agent; see <a href="../errors/#condition-reasons">condition reasons</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -4844,6 +4866,1096 @@
 </tbody>
 </table>
 <p>The gate makes every tool call with the agent's own token (audience <code>crewkube.com/&lt;namespace&gt;</code> for peers, <code>crewkube.com/&lt;namespace&gt;/&lt;service&gt;</code> for Services), the call chain, an idempotency key, and the user context. A call chain that comes back to an agent ends the call with <code>422 CallCycle</code>.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the Agent CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>AgentSpec declares one agent. Defaults are applied in the operator's effective configuration, never written back into the spec, so GitOps tools see no drift.</td>
+</tr>
+<tr>
+<td><code>spec.applicationRef</code></td>
+<td>object</td>
+<td>ApplicationRef makes the Agent a member of an Application in its namespace. Optional and mutable; the Application only reports, it never changes the Agent.</td>
+</tr>
+<tr>
+<td><code>spec.applicationRef.name</code></td>
+<td>string</td>
+<td>Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.callers</code></td>
+<td>list of object</td>
+<td>Callers are the allowed callers of the default interface. Refused together with interfaces. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agent</code></td>
+<td>string</td>
+<td>Agent of the agent's namespace; it calls with its own ServiceAccount. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector</code></td>
+<td>object</td>
+<td>AgentSelector allows every Agent of the namespace with these labels; empty allows every Agent. One guard agent can so serve all the Agents a policy covers.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].assertsUser</code></td>
+<td>boolean</td>
+<td>AssertsUser trusts the caller to send a user context; from any other caller, a call with one is refused.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].flow</code></td>
+<td>string</td>
+<td>Flow of the agent's namespace; its steps call with the Flow's ServiceAccount, flow-&lt;name&gt;. At most 58.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].issuer</code></td>
+<td>object</td>
+<td>Issuer admits callers outside the cluster with an OAuth bearer token of an issuer the cluster trusts (Helm value userIssuers, by name), issued for the audience crewkube.com/&lt;namespace&gt;/&lt;agent&gt;. The token's user is the caller and a verified user context.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].issuer.groups</code></td>
+<td>list of string</td>
+<td>Groups admits only users in one of these groups (the issuer's groupsClaim). Default: every user. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].issuer.name</code></td>
+<td>string</td>
+<td>Name of the issuer in the Helm value userIssuers. Required.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount of the agent's namespace. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.callers[].trigger</code></td>
+<td>string</td>
+<td>Trigger is an AgentTrigger of the agent's namespace; it calls with its own ServiceAccount. At most 52.</td>
+</tr>
+<tr>
+<td><code>spec.instructions</code></td>
+<td>string</td>
+<td>Instructions is the system prompt handed to the runner. Required. At most 65536.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces</code></td>
+<td>list of object</td>
+<td>Interfaces are the agent's inbound operations. Without interfaces, the agent has the default interface ask/v1: input {prompt: string}, output {text: string}. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers</code></td>
+<td>list of object</td>
+<td>AllowedCallers may call this interface. Without callers, nobody can. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agent</code></td>
+<td>string</td>
+<td>Agent of the agent's namespace; it calls with its own ServiceAccount. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector</code></td>
+<td>object</td>
+<td>AgentSelector allows every Agent of the namespace with these labels; empty allows every Agent. One guard agent can so serve all the Agents a policy covers.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].assertsUser</code></td>
+<td>boolean</td>
+<td>AssertsUser trusts the caller to send a user context; from any other caller, a call with one is refused.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].flow</code></td>
+<td>string</td>
+<td>Flow of the agent's namespace; its steps call with the Flow's ServiceAccount, flow-&lt;name&gt;. At most 58.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].issuer</code></td>
+<td>object</td>
+<td>Issuer admits callers outside the cluster with an OAuth bearer token of an issuer the cluster trusts (Helm value userIssuers, by name), issued for the audience crewkube.com/&lt;namespace&gt;/&lt;agent&gt;. The token's user is the caller and a verified user context.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].issuer.groups</code></td>
+<td>list of string</td>
+<td>Groups admits only users in one of these groups (the issuer's groupsClaim). Default: every user. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].issuer.name</code></td>
+<td>string</td>
+<td>Name of the issuer in the Helm value userIssuers. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount of the agent's namespace. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].allowedCallers[].trigger</code></td>
+<td>string</td>
+<td>Trigger is an AgentTrigger of the agent's namespace; it calls with its own ServiceAccount. At most 52.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].contract</code></td>
+<td>string</td>
+<td>Contract names an InterfaceContract of the namespace; its version named like this interface's gives the description and schemas. Not with inputSchema, outputSchema, decision, or description. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision</code></td>
+<td>object</td>
+<td>Decision makes the interface answer with one option from a fixed set; the operator generates the output schema. Not with outputSchema.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.examples</code></td>
+<td>list of object</td>
+<td>Examples of inputs and their decisions, given to the model. At most 20.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.examples[].decision</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.examples[].input</code></td>
+<td>any</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.minConfidence</code></td>
+<td>number</td>
+<td>MinConfidence is the lowest confidence (the probability of the chosen option, from the model's token probabilities) a decision may have; below it, or without a confidence, the decision is whenUnsure with unsure true. Needs a provider with token probabilities (ConfidenceUnsupported). Maximum 1. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.options</code></td>
+<td>map of string</td>
+<td>Options maps each option's name to its description. Adding or renaming an option needs a new version. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.reason</code></td>
+<td>boolean</td>
+<td>Reason adds a short reason to the output.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].decision.whenUnsure</code></td>
+<td>string</td>
+<td>WhenUnsure is the option an unsure decision gets. Required with minConfidence.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].description</code></td>
+<td>string</td>
+<td>Description says what the interface does; discovery and OpenAPI show it. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails</code></td>
+<td>object</td>
+<td>Guardrails check the input before the runner sees it and the output before the caller does. The gate enforces them, for every runner.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input</code></td>
+<td>list of object</td>
+<td>Input guardrails run after input schema validation; a block answers GuardrailViolation (422). At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.input[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output</code></td>
+<td>list of object</td>
+<td>Output guardrails run after output schema validation; a block answers OutputBlocked (502). At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.output[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults</code></td>
+<td>list of object</td>
+<td>ToolResults guardrails run on every tool and peer result before the runner sees it, where prompt injection enters; a block answers the runner with a GuardrailViolation tool error. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].action</code></td>
+<td>string</td>
+<td>Action on a match: block (default), redact (replace each match with [REDACTED:&lt;type&gt;]; built-in checks but size), or flag (only record it). One of <code>block</code>, <code>redact</code>, <code>flag</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].agent</code></td>
+<td>string</td>
+<td>Agent is a guard: an Agent of the namespace whose interface answers {"allow": bool, "reason": string} for the JSON value it gets as input. It must allow this agent as a caller. A guard that does not answer counts as a block. Its calls are not charged to the run's budget. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].cel</code></td>
+<td>string</td>
+<td>CEL is a rule on the JSON value, named self, that must be true, such as "self.refund.amount &lt;= 500". A rule that cannot be evaluated, for example on a missing field, fails. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].check</code></td>
+<td>string</td>
+<td>Check is a built-in check of every string in the JSON: secrets (private keys, cloud, Git host, and model provider tokens, JWTs), pii (see types), size, or denylist. One of <code>secrets</code>, <code>pii</code>, <code>size</code>, <code>denylist</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].interface</code></td>
+<td>string</td>
+<td>Interface of the guard agent. Default: check.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].maxBytes</code></td>
+<td>integer</td>
+<td>MaxBytes bounds the whole JSON value (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].maxLength</code></td>
+<td>integer</td>
+<td>MaxLength bounds every string, in characters (size check). Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].patterns</code></td>
+<td>list of string</td>
+<td>Patterns the denylist check matches, as RE2 regular expressions. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].types</code></td>
+<td>list of string</td>
+<td>Types limits the pii check: email, phone, iban, card, ip. Default: all.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].version</code></td>
+<td>string</td>
+<td>Version of the guard agent's interface. Default: v1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].guardrails.toolResults[].words</code></td>
+<td>list of string</td>
+<td>Words the denylist check matches as whole words, ignoring case. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].inputSchema</code></td>
+<td>object</td>
+<td>InputSchema is the JSON Schema 2020-12 of the request body. Required without contract.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].instructions</code></td>
+<td>string</td>
+<td>Instructions are added to the agent's instructions for this interface. At most 16384.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].name</code></td>
+<td>string</td>
+<td>Name of the interface, part of its route /v1/interfaces/{name}/{version}. Required.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].outputSchema</code></td>
+<td>object</td>
+<td>OutputSchema is the JSON Schema 2020-12 of the response body. Not with decision.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].requireUserContext</code></td>
+<td>boolean</td>
+<td>RequireUserContext rejects calls without a user context (Crewkube-User) with UserContextRequired.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].requireVerifiedUser</code></td>
+<td>boolean</td>
+<td>RequireVerifiedUser rejects calls without a user token (Crewkube-User-Token) that the gate verified against an issuer the cluster trusts, with UserContextRequired.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session</code></td>
+<td>object</td>
+<td>Session makes the interface conversational: the gate keeps each session's turns in the namespace's StateStore serving sessions and gives the runner the earlier turns with every new one.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session.maxHistoryTokens</code></td>
+<td>integer</td>
+<td>MaxHistoryTokens bounds the history sent with a turn, estimated at four bytes a token; the oldest turns are left out first. Default: no bound beyond maxTurns. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session.maxTurns</code></td>
+<td>integer</td>
+<td>MaxTurns is how many turns the history keeps; older ones drop out. Default 50. Maximum 1000. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session.owner</code></td>
+<td>string</td>
+<td>Owner is user (default) or caller. One of <code>user</code>, <code>caller</code>.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session.stateSchema</code></td>
+<td>object</td>
+<td>StateSchema is the JSON Schema of state the agent carries from turn to turn, at most 8 KiB; the caller never sees it in responses.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].session.ttl</code></td>
+<td>string</td>
+<td>TTL is how long a session lives after its last turn. Default 24h.</td>
+</tr>
+<tr>
+<td><code>spec.interfaces[].version</code></td>
+<td>string</td>
+<td>Version of the interface, such as v1. Required.</td>
+</tr>
+<tr>
+<td><code>spec.knowledge</code></td>
+<td>list of object</td>
+<td>Knowledge names the AgentKnowledges of the namespace the agent searches. The gate serves each as the tool &lt;name&gt;_search; agents never write knowledge. At most 8.</td>
+</tr>
+<tr>
+<td><code>spec.knowledge[].name</code></td>
+<td>string</td>
+<td>Name of an AgentKnowledge in the agent's namespace; its search tool is named after it, and no memory of the agent may have the same name. Required.</td>
+</tr>
+<tr>
+<td><code>spec.limits</code></td>
+<td>object</td>
+<td>Limits are the agent's own limits. Default: 60 s per call, 4 calls at once per replica.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget</code></td>
+<td>object</td>
+<td>Budget bounds one call.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxAgentInvocations</code></td>
+<td>integer</td>
+<td>MaxAgentInvocations is the most peer agent calls the whole call tree below this agent may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxCost</code></td>
+<td>string</td>
+<td>MaxCost is the most one call may cost across its call tree, in the cluster's currency, such as "0.50". The gate estimates each model answer's cost from the prices on the ModelProvider, or takes the cost a model gateway reports.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDelegationDepth</code></td>
+<td>integer</td>
+<td>MaxDelegationDepth is how many levels of peer agent calls may follow below this agent; 0 allows none. Maximum 32. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxDuration</code></td>
+<td>string</td>
+<td>MaxDuration is the call's deadline. Default 60s.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxModelCalls</code></td>
+<td>integer</td>
+<td>MaxModelCalls is the most model calls one call may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxTokens</code></td>
+<td>integer</td>
+<td>MaxTokens is the most tokens one call may use. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.budget.maxToolCalls</code></td>
+<td>integer</td>
+<td>MaxToolCalls is the most tool calls one call may make; the gate counts them. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.concurrency</code></td>
+<td>integer</td>
+<td>Concurrency is the number of calls one replica serves at once. Default 4. Maximum 1024. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.limits.maxArtifactBytes</code></td>
+<td>integer or string</td>
+<td>MaxArtifactBytes bounds one artifact the runner writes. Default 100Mi.</td>
+</tr>
+<tr>
+<td><code>spec.memory</code></td>
+<td>list of object</td>
+<td>Memory names the AgentMemories of the namespace the agent uses. The gate serves each as the tools &lt;name&gt;_search, and with readWrite also &lt;name&gt;_save and &lt;name&gt;_forget. The effective mode is the lower of this one and the memory's access for the agent. At most 8.</td>
+</tr>
+<tr>
+<td><code>spec.memory[].mode</code></td>
+<td>string</td>
+<td>Mode is read (default) or readWrite. One of <code>read</code>, <code>readWrite</code>. Default <code>read</code>.</td>
+</tr>
+<tr>
+<td><code>spec.memory[].name</code></td>
+<td>string</td>
+<td>Name of an AgentMemory in the agent's namespace; its tools are named after it. Required.</td>
+</tr>
+<tr>
+<td><code>spec.model</code></td>
+<td>object</td>
+<td>Model names a ModelProvider of the agent's namespace and the model to use. Optional with a profile that sets one.</td>
+</tr>
+<tr>
+<td><code>spec.model.name</code></td>
+<td>string</td>
+<td>Name is the model's name at the provider, for example qwen3:0.6b or gpt-5. Required. At most 256.</td>
+</tr>
+<tr>
+<td><code>spec.model.provider</code></td>
+<td>string</td>
+<td>Provider is the name of a ModelProvider in the agent's namespace. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.model.serverTools</code></td>
+<td>list of string</td>
+<td>ServerTools are the tools the provider runs itself that the agent's model requests may carry, such as web_search or code_execution: the tool type without its version date, mcp for an MCP connector in the request. The gate refuses every other one with ServerToolNotAllowed. They reach the internet for the agent, past the egress boundary and the gate's tool checks. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.profile</code></td>
+<td>string</td>
+<td>Profile names an AgentProfile of the agent's namespace whose model, runner, limits, and workload are the agent's defaults; the agent's own values win, field by field. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.runner</code></td>
+<td>object</td>
+<td>Runner sets a custom runner image. Default: the built-in runner nano.</td>
+</tr>
+<tr>
+<td><code>spec.runner.image</code></td>
+<td>string</td>
+<td>Image of the runner, in place of the built-in runner nano. Required. At most 512.</td>
+</tr>
+<tr>
+<td><code>spec.skills</code></td>
+<td>list of object</td>
+<td>Skills the agent may load, by Skill name in the agent's namespace. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.skills[].ignoreScripts</code></td>
+<td>boolean</td>
+<td>IgnoreScripts loads only the instructions and files of a skill with scripts, for runners that cannot execute code, such as the built-in runner.</td>
+</tr>
+<tr>
+<td><code>spec.skills[].name</code></td>
+<td>string</td>
+<td>Name of a Skill in the agent's namespace. Required. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.toolSearch</code></td>
+<td>object</td>
+<td>ToolSearch, for an agent that declares more tools than its threshold, shows the model only the pinned tools and two tools the gate serves: tools_search finds declared tools by their names and descriptions, tools_call calls one. Nothing undeclared becomes reachable.</td>
+</tr>
+<tr>
+<td><code>spec.toolSearch.pinned</code></td>
+<td>list of string</td>
+<td>Pinned names declared tools the model always sees, such as the most frequent ones. At most 16.</td>
+</tr>
+<tr>
+<td><code>spec.toolSearch.threshold</code></td>
+<td>integer</td>
+<td>Threshold is the number of declared tools up to which the model sees them all. Required. Maximum 64. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.tools</code></td>
+<td>list of object</td>
+<td>Tools are the outbound operations the agent's model may call, each bound to one target. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval</code></td>
+<td>object</td>
+<td>Approval holds each call of the tool until an approver approves it (async runs only).</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers</code></td>
+<td>list of object</td>
+<td>Approvers may approve or reject a waiting call, in the form of allowedCallers. They see the call's arguments, which are user data. Required. At most 16. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agent</code></td>
+<td>string</td>
+<td>Agent of the agent's namespace; it calls with its own ServiceAccount. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector</code></td>
+<td>object</td>
+<td>AgentSelector allows every Agent of the namespace with these labels; empty allows every Agent. One guard agent can so serve all the Agents a policy covers.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].assertsUser</code></td>
+<td>boolean</td>
+<td>AssertsUser trusts the caller to send a user context; from any other caller, a call with one is refused.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].flow</code></td>
+<td>string</td>
+<td>Flow of the agent's namespace; its steps call with the Flow's ServiceAccount, flow-&lt;name&gt;. At most 58.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].issuer</code></td>
+<td>object</td>
+<td>Issuer admits callers outside the cluster with an OAuth bearer token of an issuer the cluster trusts (Helm value userIssuers, by name), issued for the audience crewkube.com/&lt;namespace&gt;/&lt;agent&gt;. The token's user is the caller and a verified user context.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].issuer.groups</code></td>
+<td>list of string</td>
+<td>Groups admits only users in one of these groups (the issuer's groupsClaim). Default: every user. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].issuer.name</code></td>
+<td>string</td>
+<td>Name of the issuer in the Helm value userIssuers. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount of the agent's namespace. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.approvers[].trigger</code></td>
+<td>string</td>
+<td>Trigger is an AgentTrigger of the agent's namespace; it calls with its own ServiceAccount. At most 52.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].approval.timeout</code></td>
+<td>string</td>
+<td>Timeout is how long a call waits; a call not answered by then is rejected. Default and maximum: the run's remaining deadline.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].budgetShare</code></td>
+<td>integer</td>
+<td>BudgetShare is the percent of the remaining budget a call to this peer agent gets. Without it, each call gets an equal share of what remains among the calls in flight and the caller. Maximum 100. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].description</code></td>
+<td>string</td>
+<td>Description tells the model what the tool does and when to use it. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].name</code></td>
+<td>string</td>
+<td>Name the model calls the tool by. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target</code></td>
+<td>object</td>
+<td>Target is what the gate calls. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.agent</code></td>
+<td>object</td>
+<td>Agent is an interface of another Agent of the namespace. Its input schema is the tool's. The peer must list this agent in the interface's allowedCallers.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.agent.interface</code></td>
+<td>string</td>
+<td>Interface of the Agent. Default ask, the default interface.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.agent.name</code></td>
+<td>string</td>
+<td>Name of the Agent. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.agent.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service</code></td>
+<td>object</td>
+<td>Service is one HTTP operation of a Service of the namespace; the arguments are its JSON body.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.contract</code></td>
+<td>object</td>
+<td>Contract names an InterfaceContract version the operation implements; it gives the input and output schemas. Not with inputSchema or outputSchema.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.contract.name</code></td>
+<td>string</td>
+<td>Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.contract.version</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.inputSchema</code></td>
+<td>object</td>
+<td>InputSchema is the JSON Schema 2020-12 of the tool's arguments, the request body. Required without contract.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.method</code></td>
+<td>string</td>
+<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.outputSchema</code></td>
+<td>object</td>
+<td>OutputSchema is the JSON Schema 2020-12 the response must match; a response that does not is a failed call.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.path</code></td>
+<td>string</td>
+<td>Path of the operation, such as /orders/lookup. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.serviceRef</code></td>
+<td>object</td>
+<td>ServiceRef names the Service and its port. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.serviceRef.name</code></td>
+<td>string</td>
+<td>Required. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.service.serviceRef.port</code></td>
+<td>integer or string</td>
+<td>Port is the Service port's number or name. Required.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.toolProvider</code></td>
+<td>object</td>
+<td>ToolProvider is one tool of a ToolProvider of the namespace. The model sees the description from this Agent, never the server's.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.toolProvider.inputSchema</code></td>
+<td>object</td>
+<td>InputSchema pins the tool's input schema: the gate refuses calls while the server's differs.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.toolProvider.name</code></td>
+<td>string</td>
+<td>Name of the ToolProvider. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.toolProvider.outputSchema</code></td>
+<td>object</td>
+<td>OutputSchema is what the tool's results must match.</td>
+</tr>
+<tr>
+<td><code>spec.tools[].target.toolProvider.tool</code></td>
+<td>string</td>
+<td>Tool is the server's tool name. Required. At most 128.</td>
+</tr>
+<tr>
+<td><code>spec.workload</code></td>
+<td>object</td>
+<td>Workload sets replicas and compute resources.</td>
+</tr>
+<tr>
+<td><code>spec.workload.mode</code></td>
+<td>string</td>
+<td>Mode is Deployment (default); OnDemand: scaled to zero by KEDA and its HTTP add-on, which hold a call while the first Pod starts, and queued asynchronous runs start it too (needs KEDA installed); or Job: each asynchronous run gets a Job of its own with the gate and the runner, at most limits.concurrency at a time, deleted an hour after it ended; gates without a runner (replicas) accept the runs and answer synchronous calls 405 SyncNotSupported. One of <code>Deployment</code>, <code>OnDemand</code>, <code>Job</code>.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand</code></td>
+<td>object</td>
+<td>OnDemand settings, for mode OnDemand.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.idleTimeout</code></td>
+<td>string</td>
+<td>IdleTimeout after the last call or run before the agent scales to zero. Default 5m.</td>
+</tr>
+<tr>
+<td><code>spec.workload.onDemand.maxReplicas</code></td>
+<td>integer</td>
+<td>MaxReplicas KEDA may start. Default 10. Maximum 100. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.workload.replicas</code></td>
+<td>integer</td>
+<td>Replicas of the agent. Unset, the agent starts with one replica and the operator leaves the count to a HorizontalPodAutoscaler (or kubectl scale) on its Deployment. In mode Job, the replicas that accept runs. Maximum 100. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources</code></td>
+<td>object</td>
+<td>Resources of the gate and the runner containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate</code></td>
+<td>object</td>
+<td>ResourceRequirements describes the compute resource requirements.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims</code></td>
+<td>list of object</td>
+<td>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container. This field depends on the DynamicResourceAllocation feature gate. This field is immutable. It can only be set for containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims[].name</code></td>
+<td>string</td>
+<td>Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. Required.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.claims[].request</code></td>
+<td>string</td>
+<td>Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.limits</code></td>
+<td>map of integer or string</td>
+<td>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.gate.requests</code></td>
+<td>map of integer or string</td>
+<td>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner</code></td>
+<td>object</td>
+<td>ResourceRequirements describes the compute resource requirements.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims</code></td>
+<td>list of object</td>
+<td>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container. This field depends on the DynamicResourceAllocation feature gate. This field is immutable. It can only be set for containers.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims[].name</code></td>
+<td>string</td>
+<td>Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container. Required.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.claims[].request</code></td>
+<td>string</td>
+<td>Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.limits</code></td>
+<td>map of integer or string</td>
+<td>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.resources.runner.requests</code></td>
+<td>map of integer or string</td>
+<td>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
+</tr>
+<tr>
+<td><code>spec.workload.runtimeClassName</code></td>
+<td>string</td>
+<td>RuntimeClassName runs the agent's Pods, and in mode Job its runs' Pods, under this RuntimeClass, such as a gVisor or Kata Containers sandbox the cluster provides. CrewKube installs none; an Agent naming a RuntimeClass that does not exist is not rolled out (RuntimeClassNotFound). At most 253.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>AgentStatus is the observed state of an Agent.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: ResolvedRefs, WorkloadReady, Ready, Degraded, and PolicyCompliant when a policy covers the Agent.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.configDigest</code></td>
+<td>string</td>
+<td>ConfigDigest identifies the effective configuration the agent runs.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget</code></td>
+<td>object</td>
+<td>EffectiveBudget is the Agent's budget with the policies' ceilings applied.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxAgentInvocations</code></td>
+<td>integer</td>
+<td>MaxAgentInvocations is the most peer agent calls the whole call tree below this agent may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxCost</code></td>
+<td>string</td>
+<td>MaxCost is the most one call may cost across its call tree, in the cluster's currency, such as "0.50". The gate estimates each model answer's cost from the prices on the ModelProvider, or takes the cost a model gateway reports.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxDelegationDepth</code></td>
+<td>integer</td>
+<td>MaxDelegationDepth is how many levels of peer agent calls may follow below this agent; 0 allows none. Maximum 32. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxDuration</code></td>
+<td>string</td>
+<td>MaxDuration is the call's deadline. Default 60s.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxModelCalls</code></td>
+<td>integer</td>
+<td>MaxModelCalls is the most model calls one call may make. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxTokens</code></td>
+<td>integer</td>
+<td>MaxTokens is the most tokens one call may use. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>status.effectiveBudget.maxToolCalls</code></td>
+<td>integer</td>
+<td>MaxToolCalls is the most tool calls one call may make; the gate counts them. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>status.endpoint</code></td>
+<td>string</td>
+<td>Endpoint is the agent's in-cluster address.</td>
+</tr>
+<tr>
+<td><code>status.evaluations</code></td>
+<td>list of object</td>
+<td>Evaluations are the AgentEvaluations of the Agent and the result of each one's last run.</td>
+</tr>
+<tr>
+<td><code>status.evaluations[].name</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.evaluations[].phase</code></td>
+<td>string</td>
+<td>Phase of the run. One of <code>Running</code>, <code>Passed</code>, <code>Failed</code>, <code>Error</code>.</td>
+</tr>
+<tr>
+<td><code>status.evaluations[].revision</code></td>
+<td>integer</td>
+<td>Revision the run evaluated.</td>
+</tr>
+<tr>
+<td><code>status.images</code></td>
+<td>list of object</td>
+<td>Images are the image digests the running Pods of the current revision report, per container, so a tag that moved is visible.</td>
+</tr>
+<tr>
+<td><code>status.images[].container</code></td>
+<td>string</td>
+<td>Container is the container's name. Required.</td>
+</tr>
+<tr>
+<td><code>status.images[].imageID</code></td>
+<td>string</td>
+<td>ImageID is the image with its digest, as the Pod status reports it. Required.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td>ObservedGeneration is the generation the status describes.</td>
+</tr>
+<tr>
+<td><code>status.pendingDigest</code></td>
+<td>string</td>
+<td>PendingDigest identifies a new configuration an AgentPolicy holds back until its evaluations passed on it; the agent keeps running ConfigDigest meanwhile.</td>
+</tr>
+<tr>
+<td><code>status.policies</code></td>
+<td>list of string</td>
+<td>Policies are the AgentPolicies that cover the Agent.</td>
+</tr>
+<tr>
+<td><code>status.revision</code></td>
+<td>integer</td>
+<td>Revision is the number of the agent revision (a ControllerRevision named &lt;agent&gt;-&lt;configDigest&gt;) the agent runs.</td>
+</tr>
+</tbody>
+</table>
 
 
 

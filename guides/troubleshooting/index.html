@@ -3818,7 +3818,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/conditions/" class="md-nav__link">
+      <a href="../../reference/errors/" class="md-nav__link">
         
   
   
@@ -3827,7 +3827,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4311,7 +4311,7 @@
 
 
 <h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
-<p>Start with the resource's status, then the answer's error code, then the logs. Every reason and code named here is listed in <a href="../../reference/conditions/">Status and errors</a> and the <a href="../../reference/http-api/#errors">HTTP API</a>.</p>
+<p>Start with the resource's status, then the answer's error code, then the logs. Every reason and code named here is listed in <a href="../../reference/errors/">Errors and conditions</a>.</p>
 <h2 id="first-checks">First checks<a class="headerlink" href="#first-checks" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents<span class="w">                        </span><span class="c1"># READY and REASON of every agent</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>kubectl<span class="w"> </span>describe<span class="w"> </span>agent<span class="w"> </span>hello<span class="w">              </span><span class="c1"># its conditions and events</span>

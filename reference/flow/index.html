@@ -3524,6 +3524,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="All fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flowrun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FlowRun
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3893,7 +3932,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3902,7 +3941,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4360,6 +4399,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="All fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Flow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flowrun" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FlowRun
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4669,7 +4747,7 @@
 <h2 id="user-context">User context<a class="headerlink" href="#user-context" title="Permanent link">&para;</a></h2>
 <p>A run's <code>spec.user</code> is passed to every step as the <a href="../../concepts/security/">user context</a>, but only to agents whose <code>flow:</code> caller entry has <code>assertsUser: true</code>; services always get it. Over HTTP it comes from a trusted caller's headers. With <code>kubectl</code> it can only be your own Kubernetes user with issuer <code>kubernetes</code>: the webhook refuses any other. Only the flow engine sets another user, after checking the caller itself. A Flow whose target requires a user context needs an <code>allowedCallers</code> entry with <code>assertsUser</code> (<code>UserRequired</code> otherwise).</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<p>The Flow reports <code>Ready</code> (reasons on <a href="../conditions/">Condition reasons</a>), <code>url</code>, and <code>serviceAccount</code>. A FlowRun reports:</p>
+<p>The Flow reports <code>Ready</code> (reasons in <a href="../errors/#condition-reasons">Errors and conditions</a>), <code>url</code>, and <code>serviceAccount</code>. A FlowRun reports:</p>
 <table>
 <thead>
 <tr>
@@ -4727,6 +4805,596 @@
 <tr>
 <td><code>crewkube-flowrun</code></td>
 <td>Starting, reading, and approving FlowRuns. Separate from authoring, because a run's input is user data. Who may approve which step is the webhook's to decide.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<h3 id="flow">Flow<a class="headerlink" href="#flow" title="Permanent link">&para;</a></h3>
+<!-- Generated from the Flow CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>FlowSpec is a fixed set of steps, their order, and who may start a run.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers</code></td>
+<td>list of object</td>
+<td>AllowedCallers may start a run over HTTP, as for an interface. Creating a FlowRun with kubectl needs RBAC instead. At most 64.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agent</code></td>
+<td>string</td>
+<td>Agent of the agent's namespace; it calls with its own ServiceAccount. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector</code></td>
+<td>object</td>
+<td>AgentSelector allows every Agent of the namespace with these labels; empty allows every Agent. One guard agent can so serve all the Agents a policy covers.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector.matchExpressions</code></td>
+<td>list of object</td>
+<td>matchExpressions is a list of label selector requirements. The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector.matchExpressions[].key</code></td>
+<td>string</td>
+<td>key is the label key that the selector applies to. Required.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector.matchExpressions[].operator</code></td>
+<td>string</td>
+<td>operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist. Required.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector.matchExpressions[].values</code></td>
+<td>list of string</td>
+<td>values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].agentSelector.matchLabels</code></td>
+<td>map of string</td>
+<td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].assertsUser</code></td>
+<td>boolean</td>
+<td>AssertsUser trusts the caller to send a user context; from any other caller, a call with one is refused.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].flow</code></td>
+<td>string</td>
+<td>Flow of the agent's namespace; its steps call with the Flow's ServiceAccount, flow-&lt;name&gt;. At most 58.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].issuer</code></td>
+<td>object</td>
+<td>Issuer admits callers outside the cluster with an OAuth bearer token of an issuer the cluster trusts (Helm value userIssuers, by name), issued for the audience crewkube.com/&lt;namespace&gt;/&lt;agent&gt;. The token's user is the caller and a verified user context.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].issuer.groups</code></td>
+<td>list of string</td>
+<td>Groups admits only users in one of these groups (the issuer's groupsClaim). Default: every user. At most 32.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].issuer.name</code></td>
+<td>string</td>
+<td>Name of the issuer in the Helm value userIssuers. Required.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount of the agent's namespace. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.allowedCallers[].trigger</code></td>
+<td>string</td>
+<td>Trigger is an AgentTrigger of the agent's namespace; it calls with its own ServiceAccount. At most 52.</td>
+</tr>
+<tr>
+<td><code>spec.engine</code></td>
+<td>string</td>
+<td>Engine that runs the Flow. Default crewkube. One of <code>crewkube</code>, <code>argo</code>. Default <code>crewkube</code>.</td>
+</tr>
+<tr>
+<td><code>spec.inputSchema</code></td>
+<td>object</td>
+<td>InputSchema is the JSON Schema 2020-12 the flow input must match. Default: any object.</td>
+</tr>
+<tr>
+<td><code>spec.output</code></td>
+<td>any</td>
+<td>Output of a run: literal JSON, or values written exactly "${expr}" in CEL over flow.input and steps. Default: the output of the last step listed.</td>
+</tr>
+<tr>
+<td><code>spec.retention</code></td>
+<td>string</td>
+<td>Retention is how long a finished run and its outputs are kept. Default 168h, at most 168h.</td>
+</tr>
+<tr>
+<td><code>spec.steps</code></td>
+<td>list of object</td>
+<td>Steps of the Flow. Steps without a dependency between them run in parallel. Required. At most 20. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].approval</code></td>
+<td>object</td>
+<td>Approval pauses the run until an approver approves or rejects the step.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].approval.approvers</code></td>
+<td>list of object</td>
+<td>Approvers are Kubernetes users or groups; one of them approves or rejects through the FlowRun. Required. At most 20. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].approval.approvers[].group</code></td>
+<td>string</td>
+<td>At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].approval.approvers[].user</code></td>
+<td>string</td>
+<td>At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].approval.timeout</code></td>
+<td>string</td>
+<td>Timeout fails the step (ApprovalTimeout) when nobody decided in time. Default: the run's retention.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call</code></td>
+<td>object</td>
+<td>Call is one target.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.agent</code></td>
+<td>string</td>
+<td>Agent called; the Flow calls it with its own ServiceAccount (allowedCallers entry flow: &lt;name&gt;). At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.method</code></td>
+<td>string</td>
+<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.path</code></td>
+<td>string</td>
+<td>Path of the operation, such as /v1/incidents. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.port</code></td>
+<td>integer or string</td>
+<td>Port of the Service, by number or name.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.service</code></td>
+<td>string</td>
+<td>Service called: the step input is the JSON body, the JSON response its output. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].call.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].continueOnError</code></td>
+<td>boolean</td>
+<td>ContinueOnError keeps a forEach step going when an item fails: its output is null and its error is in steps.&lt;name&gt;.errors.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].dependsOn</code></td>
+<td>list of string</td>
+<td>DependsOn lists steps that end before this one starts. A skipped step counts as ended. At most 20.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate</code></td>
+<td>object</td>
+<td>Evaluate judges each output and runs the step again with feedback until it is accepted.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.accept</code></td>
+<td>string</td>
+<td>Accept is a CEL expression over evaluation (the evaluator's output, or the step's own without call). Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call</code></td>
+<td>object</td>
+<td>Call is the evaluator; without it, accept is checked over the step's own output.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.agent</code></td>
+<td>string</td>
+<td>Agent called; the Flow calls it with its own ServiceAccount (allowedCallers entry flow: &lt;name&gt;). At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.method</code></td>
+<td>string</td>
+<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.path</code></td>
+<td>string</td>
+<td>Path of the operation, such as /v1/incidents. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.port</code></td>
+<td>integer or string</td>
+<td>Port of the Service, by number or name.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.service</code></td>
+<td>string</td>
+<td>Service called: the step input is the JSON body, the JSON response its output. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.call.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.feedback</code></td>
+<td>string</td>
+<td>Feedback is a CEL expression over evaluation, given to the next attempt as attempt.feedback. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.input</code></td>
+<td>object</td>
+<td>Input of the evaluator, with attempt.output the output judged.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.maxAttempts</code></td>
+<td>integer</td>
+<td>MaxAttempts bounds the loop. Default 3, at most 5. Maximum 5. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].evaluate.onExhausted</code></td>
+<td>string</td>
+<td>OnExhausted: Fail (default) or UseLast. One of <code>Fail</code>, <code>UseLast</code>. Default <code>Fail</code>.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].forEach</code></td>
+<td>string</td>
+<td>ForEach is a CEL expression yielding a list; the step runs once per item, with item and index in its input. steps.&lt;name&gt;.outputs holds the outputs in item order. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].input</code></td>
+<td>object</td>
+<td>Input of the call: literal JSON, or values written exactly "${expr}" in CEL over flow.input, steps, item, index, and attempt. Default {}.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].maxItems</code></td>
+<td>integer</td>
+<td>MaxItems bounds the forEach list; a longer list fails the step (TooManyItems). Default 20, at most 50. Maximum 50. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].maxParallel</code></td>
+<td>integer</td>
+<td>MaxParallel is how many items run at once. Default 5. Maximum 20. Minimum 1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].name</code></td>
+<td>string</td>
+<td>Name of the step; CEL reads its output as steps.&lt;name&gt;.output. Required.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].retries</code></td>
+<td>integer</td>
+<td>Retries of a failed call, each with its own idempotency key. Default 0: a service that does not deduplicate on the key must not be retried. Maximum 5. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route</code></td>
+<td>object</td>
+<td>Route calls one of several targets, chosen by a CEL expression.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.cases</code></td>
+<td>map of object</td>
+<td>Cases by value. Required.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default</code></td>
+<td>object</td>
+<td>Default is called when no case matches; without it, an unmatched value fails the step (NoRoute).</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.agent</code></td>
+<td>string</td>
+<td>Agent called; the Flow calls it with its own ServiceAccount (allowedCallers entry flow: &lt;name&gt;). At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.interface</code></td>
+<td>string</td>
+<td>Interface name. Default ask.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.method</code></td>
+<td>string</td>
+<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.path</code></td>
+<td>string</td>
+<td>Path of the operation, such as /v1/incidents. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.port</code></td>
+<td>integer or string</td>
+<td>Port of the Service, by number or name.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.service</code></td>
+<td>string</td>
+<td>Service called: the step input is the JSON body, the JSON response its output. At most 63.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.default.version</code></td>
+<td>string</td>
+<td>Version of the interface. Default v1.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].route.on</code></td>
+<td>string</td>
+<td>On is a CEL expression whose string value names the case. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].timeout</code></td>
+<td>string</td>
+<td>Timeout of one call. Default 5m.</td>
+</tr>
+<tr>
+<td><code>spec.steps[].when</code></td>
+<td>string</td>
+<td>When is a CEL expression; false skips the step. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>FlowStatus is the observed state of a Flow.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Ready once every step is valid and every target exists and admits the Flow.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.serviceAccount</code></td>
+<td>string</td>
+<td>ServiceAccount the Flow calls with.</td>
+</tr>
+<tr>
+<td><code>status.url</code></td>
+<td>string</td>
+<td>URL starts a run over HTTP: POST the flow input.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flowrun">FlowRun<a class="headerlink" href="#flowrun" title="Permanent link">&para;</a></h3>
+<!-- Generated from the FlowRun CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>FlowRunSpec is one execution of a Flow. Only approvals may change after creation.</td>
+</tr>
+<tr>
+<td><code>spec.approvals</code></td>
+<td>list of object</td>
+<td>Approvals given; entries are only added, each by the approver it names. At most 20.</td>
+</tr>
+<tr>
+<td><code>spec.approvals[].decision</code></td>
+<td>string</td>
+<td>ApprovalDecision approves or rejects a step. Required. One of <code>Approve</code>, <code>Reject</code>.</td>
+</tr>
+<tr>
+<td><code>spec.approvals[].reason</code></td>
+<td>string</td>
+<td>At most 1024.</td>
+</tr>
+<tr>
+<td><code>spec.approvals[].step</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>spec.approvals[].user</code></td>
+<td>string</td>
+<td>User is the approver: the admission webhook refuses any name but the requesting user's. Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.flow</code></td>
+<td>string</td>
+<td>Flow of the run's namespace. Required. At most 58.</td>
+</tr>
+<tr>
+<td><code>spec.input</code></td>
+<td>object</td>
+<td>Input of the run, flow.input in expressions.</td>
+</tr>
+<tr>
+<td><code>spec.user</code></td>
+<td>object</td>
+<td>User is the run's user context, passed to every step. With kubectl it can only be the requesting Kubernetes user, with issuer kubernetes.</td>
+</tr>
+<tr>
+<td><code>spec.user.issuer</code></td>
+<td>string</td>
+<td>At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.user.username</code></td>
+<td>string</td>
+<td>Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>FlowRunStatus is the observed state of a FlowRun. Step outputs are in the Secret named in outputs, readable only by the flow engine.</td>
+</tr>
+<tr>
+<td><code>status.calls</code></td>
+<td>integer</td>
+<td>Calls made so far, retries and attempts included.</td>
+</tr>
+<tr>
+<td><code>status.completionTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.error</code></td>
+<td>string</td>
+<td>Error of a failed run: the failed step and its reason.</td>
+</tr>
+<tr>
+<td><code>status.flowGeneration</code></td>
+<td>integer</td>
+<td>FlowGeneration is the generation of the Flow the run started with. The built-in engine keeps running that version when the Flow changes during the run.</td>
+</tr>
+<tr>
+<td><code>status.outputs</code></td>
+<td>string</td>
+<td>Outputs is the Secret holding step outputs and the run's output.</td>
+</tr>
+<tr>
+<td><code>status.phase</code></td>
+<td>string</td>
+<td>FlowRunPhase is where a run stands. One of <code>Pending</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>.</td>
+</tr>
+<tr>
+<td><code>status.startTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.steps</code></td>
+<td>list of object</td>
+<td>Steps in the Flow's order.</td>
+</tr>
+<tr>
+<td><code>status.steps[].accepted</code></td>
+<td>boolean</td>
+<td>Accepted is false when evaluate ran out of attempts and onExhausted is UseLast.</td>
+</tr>
+<tr>
+<td><code>status.steps[].approvedBy</code></td>
+<td>string</td>
+<td>ApprovedBy is the approver who decided.</td>
+</tr>
+<tr>
+<td><code>status.steps[].attempts</code></td>
+<td>integer</td>
+<td>Attempts of an evaluate step (the last item's).</td>
+</tr>
+<tr>
+<td><code>status.steps[].case</code></td>
+<td>string</td>
+<td>Case a route step took.</td>
+</tr>
+<tr>
+<td><code>status.steps[].completionTime</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.steps[].items</code></td>
+<td>integer</td>
+<td>Items of a forEach step.</td>
+</tr>
+<tr>
+<td><code>status.steps[].message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.steps[].name</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.steps[].phase</code></td>
+<td>string</td>
+<td>StepPhase is where a step stands. Required. One of <code>Pending</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Skipped</code>.</td>
+</tr>
+<tr>
+<td><code>status.steps[].reason</code></td>
+<td>string</td>
+<td>Reason a step failed: NoRoute, TooManyItems, NotAccepted, Rejected, ApprovalTimeout, Timeout, CallFailed, InvalidExpression.</td>
+</tr>
+<tr>
+<td><code>status.steps[].revisions</code></td>
+<td>list of string</td>
+<td>Revisions are the configuration digests of the agent revisions that served the step's calls.</td>
+</tr>
+<tr>
+<td><code>status.steps[].startTime</code></td>
+<td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>

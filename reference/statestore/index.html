@@ -3627,6 +3627,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3838,7 +3849,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../conditions/" class="md-nav__link">
+      <a href="../errors/" class="md-nav__link">
         
   
   
@@ -3847,7 +3858,7 @@
   <span class="md-ellipsis">
     
   
-  Condition reasons
+  Errors and conditions
 
     
   </span>
@@ -4250,6 +4261,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#all-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        All fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4505,6 +4527,126 @@
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">   </span><span class="nt">"Condition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"StringLike"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"s3:prefix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"support/*"</span><span class="p">}}}]}</span>
 </span></code></pre></div>
 <p>The operator deletes the namespace's artifacts 7 days after they were written, at its check every 10 minutes, so the bucket needs no lifecycle rule. The gates hold the access key; runners never see it.</p>
+<h2 id="all-fields">All fields<a class="headerlink" href="#all-fields" title="Permanent link">&para;</a></h2>
+<p>Every field of the API, generated from the CRD and its Go doc comments.</p>
+<!-- Generated from the StateStore CRD (v1beta1) by hack/crdref; do not edit. -->
+
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>object</td>
+<td>StateStoreSpec is one database connection for the namespace's state.</td>
+</tr>
+<tr>
+<td><code>spec.credentialRef</code></td>
+<td>object</td>
+<td>CredentialRef is the password (for s3 the secret access key). The Secret must list statestore/&lt;name&gt; in its crewkube.com/usable-by annotation, and the credential may reach only keys under crewkube:&lt;namespace&gt;: (Redis), the schema crewkube_&lt;namespace&gt; (PostgreSQL), or objects under &lt;namespace&gt;/ in the bucket (s3). Required.</td>
+</tr>
+<tr>
+<td><code>spec.credentialRef.key</code></td>
+<td>string</td>
+<td>Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.credentialRef.name</code></td>
+<td>string</td>
+<td>Required. At most 253.</td>
+</tr>
+<tr>
+<td><code>spec.presignedURLs</code></td>
+<td>boolean</td>
+<td>PresignedURLs lets callers download artifacts straight from the store (s3 only): the gate checks the caller and answers with a redirect to a URL valid for 15 minutes. Only for stores the callers can reach. Default false: downloads go through the gate.</td>
+</tr>
+<tr>
+<td><code>spec.serves</code></td>
+<td>list of string</td>
+<td>Serves lists the state this store holds. Each purpose is served by at most one StateStore in a namespace. Required. At most 4. At least 1.</td>
+</tr>
+<tr>
+<td><code>spec.type</code></td>
+<td>string</td>
+<td>Type of the database. Required. One of <code>redis</code>, <code>postgresql</code>, <code>s3</code>.</td>
+</tr>
+<tr>
+<td><code>spec.url</code></td>
+<td>string</td>
+<td>URL of the server, such as redis://redis.data.svc:6379 (rediss:// for TLS), postgresql://postgres.data.svc:5432/crewkube with the database name and optional parameters such as sslmode=require, or for s3 the endpoint and bucket, such as https://s3.eu-central-1.amazonaws.com/agents (with ?region=&lt;region&gt; when the store needs one; default us-east-1). It holds no user or password. Required. At most 2048.</td>
+</tr>
+<tr>
+<td><code>spec.username</code></td>
+<td>string</td>
+<td>Username is the Redis ACL user (default: the user "default"), the PostgreSQL role (required), or the s3 access key ID (required). At most 253.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>object</td>
+<td>StateStoreStatus is the observed state of a StateStore.</td>
+</tr>
+<tr>
+<td><code>status.conditions</code></td>
+<td>list of object</td>
+<td>Conditions: Ready once the store is reachable, isolated to its namespace, and in conflict with no other.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].lastTransitionTime</code></td>
+<td>string</td>
+<td>lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed. If that is not known, then using the time when the API field changed is acceptable. Required.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].message</code></td>
+<td>string</td>
+<td>message is a human readable message indicating details about the transition. This may be an empty string. Required. At most 32768.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].observedGeneration</code></td>
+<td>integer</td>
+<td>observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance. Minimum 0.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].reason</code></td>
+<td>string</td>
+<td>reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty. Required. At most 1024.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].status</code></td>
+<td>string</td>
+<td>status of the condition, one of True, False, Unknown. Required. One of <code>True</code>, <code>False</code>, <code>Unknown</code>.</td>
+</tr>
+<tr>
+<td><code>status.conditions[].type</code></td>
+<td>string</td>
+<td>type of condition in CamelCase or in foo.example.com/CamelCase. Required. At most 316.</td>
+</tr>
+<tr>
+<td><code>status.lastChecked</code></td>
+<td>string</td>
+<td>LastChecked is when the operator last connected and checked the store.</td>
+</tr>
+<tr>
+<td><code>status.observedGeneration</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status.serves</code></td>
+<td>list of string</td>
+<td>Serves lists the purposes this store holds: those of spec.serves that no older StateStore claims.</td>
+</tr>
+<tr>
+<td><code>status.vectorSearch</code></td>
+<td>boolean</td>
+<td>VectorSearch says whether the store can hold vectors: PostgreSQL with the pgvector extension (vector) installed in the database, in a schema the role may use; Redis with its Query Engine the credential may use.</td>
+</tr>
+</tbody>
+</table>
 
 
 
