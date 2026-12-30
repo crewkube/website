@@ -4478,10 +4478,10 @@
 
 <h1 id="log-monitoring-with-loki-and-grafana">Log monitoring with Loki and Grafana<a class="headerlink" href="#log-monitoring-with-loki-and-grafana" title="Permanent link">&para;</a></h1>
 <p>An alert tells you <em>that</em> something is wrong, rarely <em>why</em>. The on-call engineer opens Grafana, searches the logs in Loki, and pieces together what happened. An agent can do that first pass for every alert: read the logs around it, explain the likely cause, decide how urgent it is, and post a summary to the team channel, before anyone has opened a dashboard.</p>
-<figure id="figure-18-1">
+<figure id="figure-25-1">
   <img alt="Log monitoring: an application writes logs to Loki; Alertmanager fires an alert, and the event system delivers it as a CloudEvent to the log-monitor agent; the agent queries the logs through a tool, rates the severity, and posts a summary through a notifier service; its model is reached through the model gateway; Grafana shows the logs and the agent metrics" src="../../assets/diagrams/blueprint-log-monitoring.svg" />
 <br />
-<figcaption>Figure 18.1 · Alerts start the agent; it reads the logs and reports</figcaption>
+<figcaption>Figure 25.1 · Alerts start the agent; it reads the logs and reports</figcaption>
 </figure>
 <h2 id="what-you-build">What you build<a class="headerlink" href="#what-you-build" title="Permanent link">&para;</a></h2>
 <ul>

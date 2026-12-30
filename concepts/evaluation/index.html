@@ -4309,6 +4309,11 @@
 <h1 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h1>
 <p class="ck-tier">Built in · needs nothing more than the chart.</p>
 <p>A schema guarantees the <em>structure</em> of an answer; an evaluation measures whether the answer is <em>right</em>. An <strong>AgentEvaluation</strong> checks one interface of one agent against a dataset of cases, the way tests check code, and runs again whenever the agent's revision changes, so a model change or a prompt edit shows its regressions before callers see them.</p>
+<figure id="figure-14-1">
+  <img alt="Evaluation: an AgentEvaluation holds cases and thresholds; a Job calls a candidate, the agent's revision rendered a second time that only the evaluation may call, whose tools are mocked and whose answers an optional judge agent rates; the verdict can gate the rollout of the live agent's new revision" src="../../assets/diagrams/evaluation-overview.svg" />
+<br />
+<figcaption>Figure 14.1 · Cases run against a candidate; the verdict can gate the rollout</figcaption>
+</figure>
 <h2 id="what-a-case-checks">What a case checks<a class="headerlink" href="#what-a-case-checks" title="Permanent link">&para;</a></h2>
 <p>Each case is an input and what the answer must satisfy:</p>
 <table>

@@ -4405,6 +4405,11 @@
 
 
 <h1 id="external-workflow-engines">External workflow engines<a class="headerlink" href="#external-workflow-engines" title="Permanent link">&para;</a></h1>
+<figure id="figure-41-1">
+  <img alt="External workflow engines: an Argo Workflows step or a Temporal activity calls the summarizer agent's interface over plain HTTP with a projected ServiceAccount token; the engine does retries and keeps the state" src="../../assets/diagrams/blueprint-external-engines.svg" />
+<br />
+<figcaption>Figure 41.1 · Argo or Temporal call the agent over plain HTTP</figcaption>
+</figure>
 <p><strong>Use case.</strong> Your company already runs Argo Workflows or Temporal. Its workflows call agents like any other service: no CrewKube component in between, no plugin in the engine.</p>
 <p><strong>Shows.</strong></p>
 <ul>

@@ -4389,6 +4389,11 @@
 
 
 <h1 id="invoice-checks-with-approval">Invoice checks with approval<a class="headerlink" href="#invoice-checks-with-approval" title="Permanent link">&para;</a></h1>
+<figure id="figure-35-1">
+  <img alt="Invoice checks with approval: the invoice Flow has the extractor agent read the invoice, looks up its purchase order, waits for accounts payable only when a CEL rule finds an exception, and books it in the ERP with an idempotency key" src="../../assets/diagrams/blueprint-invoice-approval.svg" />
+<br />
+<figcaption>Figure 35.1 · Extract, look up the order, approve exceptions, book</figcaption>
+</figure>
 <p><strong>Use case.</strong> Check incoming invoices against purchase orders. Clean invoices are booked on their own; an invoice without a matching purchase order, or above its amount, waits for accounts payable.</p>
 <p><strong>Shows.</strong></p>
 <ul>

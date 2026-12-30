@@ -4389,6 +4389,11 @@
 
 
 <h1 id="soc-alert-triage">SOC alert triage<a class="headerlink" href="#soc-alert-triage" title="Permanent link">&para;</a></h1>
+<figure id="figure-27-1">
+  <img alt="SOC alert triage: the SIEM sends each alert to the alert-triage agent; secrets in the alert are redacted, the decision interface sorts it with a confidence, and alerts it is unsure about count as suspicious for an analyst" src="../../assets/diagrams/blueprint-soc-alert-triage.svg" />
+<br />
+<figcaption>Figure 27.1 · Each alert gets a decision; unsure ones go to an analyst</figcaption>
+</figure>
 <p><strong>Use case.</strong> Sort security alerts from a SIEM or an intrusion detection system into benign, suspicious, or incident, and send unsure ones to an analyst instead of guessing.</p>
 <p><strong>Shows.</strong></p>
 <ul>

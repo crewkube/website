@@ -4389,6 +4389,11 @@
 
 
 <h1 id="shipment-exception-handling">Shipment exception handling<a class="headerlink" href="#shipment-exception-handling" title="Permanent link">&para;</a></h1>
+<figure id="figure-38-1">
+  <img alt="Shipment exception handling: the carrier integration posts each failed delivery to the shipment-exceptions agent, whose decision interface picks the next step" src="../../assets/diagrams/blueprint-shipment-exceptions.svg" />
+<br />
+<figcaption>Figure 38.1 · Each failed delivery gets a next step</figcaption>
+</figure>
 <p><strong>Use case.</strong> Carriers report thousands of tracking events a day; a few are exceptions: a wrong address, a damaged parcel, a customs hold. Decide the next step for each so the order system reships, asks the customer, waits, or hands it to the logistics team.</p>
 <p><strong>Shows.</strong></p>
 <ul>

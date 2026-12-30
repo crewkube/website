@@ -4389,6 +4389,11 @@
 
 
 <h1 id="carrier-tracking-outside-the-cluster">Carrier tracking outside the cluster<a class="headerlink" href="#carrier-tracking-outside-the-cluster" title="Permanent link">&para;</a></h1>
+<figure id="figure-39-1">
+  <img alt="Carrier tracking: the shipment-exceptions agent reads the parcel's tracking history from the carrier's MCP server on the internet; its calls go through the namespace's egress gateway, which adds the carrier's key, so the agent Pod never holds it" src="../../assets/diagrams/blueprint-carrier-tracking.svg" />
+<br />
+<figcaption>Figure 39.1 · Outside calls go through the egress gateway, which holds the key</figcaption>
+</figure>
 <p><strong>Use case.</strong> The <a href="https://crewkube.com/blueprints/shipment-exceptions/">shipment-exceptions</a> agent decides from the carrier's event alone. Here it first reads the parcel's full tracking history from the carrier's API, an MCP server on the internet, so "delayed" after three earlier delays is escalated instead of waited out.</p>
 <p><strong>Shows.</strong></p>
 <ul>

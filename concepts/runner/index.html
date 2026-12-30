@@ -4442,13 +4442,13 @@
 
 <h1 id="runner">Runner<a class="headerlink" href="#runner" title="Permanent link">&para;</a></h1>
 <p class="ck-tier">Core · the built-in runner needs only the chart. A custom runner needs your runner image.</p>
-<h2 id="what-a-runner-does">What a runner does<a class="headerlink" href="#what-a-runner-does" title="Permanent link">&para;</a></h2>
-<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube gate, and the runtime contract is the boundary between them.</p>
 <figure id="figure-8-1">
   <img alt="Every agent Pod runs the gate, the same for every runner, and a runner made of an adapter and a harness; the runtime contract is the boundary between them" src="../../assets/diagrams/runner-overview.svg" />
 <br />
 <figcaption>Figure 8.1 · The runtime contract separates the CrewKube gate from any runner</figcaption>
 </figure>
+<h2 id="what-a-runner-does">What a runner does<a class="headerlink" href="#what-a-runner-does" title="Permanent link">&para;</a></h2>
+<p>The <strong>runner</strong> is the container that runs an agent: it receives requests, runs the agent loop, calls the model and tools, and returns the result. It always runs next to the CrewKube gate, and the runtime contract is the boundary between them.</p>
 <p>CrewKube sits one level above agent frameworks. Which framework runs an agent is an implementation detail, like choosing Spring Boot or Quarkus for a microservice.</p>
 <figure id="figure-8-2">
   <img alt="CrewKube sits one level above agent frameworks" src="../../assets/diagrams/framework-layers.svg" />

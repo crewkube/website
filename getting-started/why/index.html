@@ -4294,6 +4294,11 @@
 
 <h1 id="why-crewkube">Why CrewKube?<a class="headerlink" href="#why-crewkube" title="Permanent link">&para;</a></h1>
 <p>Most teams that put an agent into production write a small web service around an agent library: a FastAPI app with an endpoint, a prompt, a model key in an environment variable, and a loop that calls tools. It works for one agent. CrewKube is for when it has to work for many agents, run by several teams, next to the services they already operate on Kubernetes.</p>
+<figure>
+  <img alt="A hand-built service keeps the model key in its environment and implements its own auth, schemas, retries, metrics, and audit next to the agent's logic; an Agent in CrewKube runs the gate, which checks callers, schemas, budgets, and writes the audit, next to a runner with only the agent's logic, no keys, and no internet access; only the namespace's model gateway holds the key" src="../../assets/diagrams/why-crewkube.svg" />
+<br />
+<figcaption>The same agent, hand-built and in CrewKube</figcaption>
+</figure>
 <h2 id="compared-with-a-hand-built-service">Compared with a hand-built service<a class="headerlink" href="#compared-with-a-hand-built-service" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

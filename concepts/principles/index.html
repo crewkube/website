@@ -4353,6 +4353,11 @@
 <h1 id="design-principles">Design principles<a class="headerlink" href="#design-principles" title="Permanent link">&para;</a></h1>
 <p><em>Simple by default. Scalable by design. Secure by construction. Extensible by contract. Kubernetes-native by choice.</em></p>
 <p>Every design decision in CrewKube is checked against these principles.</p>
+<figure id="figure-15-1">
+  <img alt="Design principles in four groups: an agent is a service (one agent, one service; contract first; deterministic where you can), trust and safety (nothing open by default; enforced outside the agent; people decide what matters), bounded and reliable (everything has a limit; safe to repeat; fail predictably), and operations (every call is a run; declarative; tested, not assumed)" src="../../assets/diagrams/principles-overview.svg" />
+<br />
+<figcaption>Figure 15.1 · Seventeen principles in four groups</figcaption>
+</figure>
 <h2 id="an-agent-is-a-service">An agent is a service<a class="headerlink" href="#an-agent-is-a-service" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>One agent, one service.</strong> Each agent has its own workload, identity, interfaces, scaling, and lifecycle, and is called like any other service.</li>
@@ -4381,10 +4386,10 @@
 <li><strong>Declarative.</strong> Everything is a Kubernetes resource that GitOps can manage; the operator reconciles it and records revisions.</li>
 <li><strong>Out of the request path.</strong> The operator configures; it never proxies traffic.</li>
 </ol>
-<figure id="figure-15-1">
+<figure id="figure-15-2">
   <img alt="The operator configures through the Kubernetes API; callers and agents talk directly" src="../../assets/diagrams/operator-out-of-path.svg" />
 <br />
-<figcaption>Figure 15.1 · The operator stays out of the request path</figcaption>
+<figcaption>Figure 15.2 · The operator stays out of the request path</figcaption>
 </figure>
 <ol>
 <li><strong>Tested, not assumed.</strong> Runners pass contract tests, agents are evaluated against test cases, and portability across models is tested.</li>

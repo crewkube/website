@@ -4391,6 +4391,11 @@
 
 
 <h1 id="product-catalog-enrichment">Product catalog enrichment<a class="headerlink" href="#product-catalog-enrichment" title="Permanent link">&para;</a></h1>
+<figure id="figure-31-1">
+  <img alt="Product catalog enrichment: the importer submits each product as an asynchronous run keyed by its SKU; the enricher agent writes the listing; when its queue is full the gate answers 429 with Retry-After and the importer waits" src="../../assets/diagrams/blueprint-catalog-enrichment.svg" />
+<br />
+<figcaption>Figure 31.1 · Batches as asynchronous runs, with backpressure</figcaption>
+</figure>
 <p><strong>Use case.</strong> Turn raw supplier data, often terse and inconsistent, into product listings for a web shop: a title, a description for buyers, structured attributes, and search keywords, for thousands of products at a time.</p>
 <p><strong>Shows.</strong></p>
 <ul>

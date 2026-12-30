@@ -4443,13 +4443,13 @@
 <h1 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h1>
 <p class="ck-tier">Core · applies to every agent; needs only the chart. Callers outside the cluster and verified end users need an OIDC issuer.</p>
 <p>CrewKube is secure by default: every agent has its own identity, every call is checked at the destination, every request is isolated, and nothing is open unless declared.</p>
-<h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
-<p>The <strong>CrewKube gate</strong>, a sidecar in every agent Pod, enforces caller authorization and limits on calls it handles. Runner-local limits depend on the runner implementation and its trust tier.</p>
 <figure id="figure-9-1">
   <img alt="Enforcement outside the runner: callers reach only the gate, which holds the credentials; the runner has none" src="../../assets/diagrams/enforcement.svg" />
 <br />
 <figcaption>Figure 9.1 · Enforcement outside the runner</figcaption>
 </figure>
+<h2 id="enforcement-outside-the-agent">Enforcement outside the agent<a class="headerlink" href="#enforcement-outside-the-agent" title="Permanent link">&para;</a></h2>
+<p>The <strong>CrewKube gate</strong>, a sidecar in every agent Pod, enforces caller authorization and limits on calls it handles. Runner-local limits depend on the runner implementation and its trust tier.</p>
 <table>
 <thead>
 <tr>

@@ -4389,6 +4389,11 @@
 
 
 <h1 id="incident-flow">Incident flow<a class="headerlink" href="#incident-flow" title="Permanent link">&para;</a></h1>
+<figure id="figure-28-1">
+  <img alt="Incident flow: the incident Flow asks the log-summary and metrics-check agents in parallel, has the classifier decide, routes to the dba or sre agent, waits for an on-call engineer to approve, then publishes on the status page" src="../../assets/diagrams/blueprint-incident-flow.svg" />
+<br />
+<figcaption>Figure 28.1 · Parallel steps, a route, an approval, then the status page</figcaption>
+</figure>
 <p><strong>Use case.</strong> Investigate an incident in fixed steps: collect what the logs and the metrics say in parallel, classify the incident, ask the matching specialist for next steps, and publish the report on the status page only after an on-call engineer approves.</p>
 <p><strong>Shows.</strong></p>
 <ul>

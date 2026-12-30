@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 134" width="476" height="188" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Translation with a glossary: the CMS, or an MCP client, sends text and a target locale to the translator agent, which keeps the glossary's fixed terms</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="112" y="16.0" width="116" height="54" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="170.0" y="29.0" text-anchor="middle" font-size="8.5" font-weight="bold">translator</text>
+<text x="170.0" y="40.0" text-anchor="middle" font-size="6" fill-opacity=".75">translate/v1 · also an MCP tool</text>
+<rect x="118" y="46.0" width="104" height="11" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="170.0" y="53.8" text-anchor="middle" font-size="5.8">skill: glossary</text>
+<rect x="8" y="5.0" width="70" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="43.0" y="20.5" text-anchor="middle" font-size="7.5" font-weight="bold">CMS</text>
+<text x="43.0" y="29.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">text, locale</text>
+<rect x="8" y="47.0" width="70" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="43.0" y="62.5" text-anchor="middle" font-size="7.5" font-weight="bold">MCP client</text>
+<text x="43.0" y="71.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">an editor's tool</text>
+<rect x="120.0" y="92" width="100" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="170.0" y="105.5" text-anchor="middle" font-size="7.5" font-weight="bold">Model</text>
+<text x="170.0" y="114.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">ModelProvider model</text>
+<path d="M78 22.0 L111 22.0 M78 64.0 L111 64.0 M170.0 70.0 L170.0 91" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M107.6 18.6 L111 22.0 L107.6 25.4 M107.6 60.6 L111 64.0 L107.6 67.4 M166.6 87.6 L170.0 91 L173.4 87.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="95" y="18.0" text-anchor="middle" font-size="6" fill-opacity=".75">text</text>
+</svg>
