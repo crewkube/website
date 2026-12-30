@@ -4354,7 +4354,7 @@
 </tbody>
 </table>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
-<p>In scope: the operator, the CrewKube gate (including the model gateway), the built-in runner, the Helm chart, the kubectl plugin, and the release images and chart published under <code>ghcr.io/crewkube</code>.</p>
+<p>In scope: the operator, the flow engine, the CrewKube gate (including the model gateway and the egress gateway), the built-in runner, the Helm chart, the kubectl plugin, and the release images and chart published under <code>ghcr.io/crewkube</code>.</p>
 <p>Release images are signed with Sigstore cosign (keyless) and come with an SBOM; verify them before you run them in production. A release is built only when govulncheck finds no reachable vulnerability and an image scan finds no known high or critical vulnerability that has a fix.</p>
 <p>Out of scope: vulnerabilities in model providers, in custom runner images, and in workloads that CrewKube does not ship.</p>
 

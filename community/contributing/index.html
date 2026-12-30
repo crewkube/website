@@ -4426,6 +4426,14 @@
 <td>Builds the images, creates its own kind cluster, runs the end-to-end tests, and deletes the cluster. Run it before pushing a change to cluster behavior: CI runs the end-to-end tests only when started by hand (Actions &gt; CI &gt; Run workflow).</td>
 </tr>
 <tr>
+<td><code>make e2e-parallel</code></td>
+<td>The same end-to-end tests split over two kind clusters at once, each with its own kubeconfig: faster, and needs more memory.</td>
+</tr>
+<tr>
+<td><code>make e2e E2E_FOCUS=&lt;name&gt;</code></td>
+<td>Only the end-to-end specs whose name matches <code>&lt;name&gt;</code> (a regular expression), for example one blueprint: <code>make e2e E2E_FOCUS=hello-agent</code>.</td>
+</tr>
+<tr>
 <td><code>go test ./internal/gate -run '^$' -fuzz FuzzPublic -fuzztime 5m</code></td>
 <td>Fuzzes the gate's public routes (also <code>FuzzBudget</code>, <code>FuzzCallChain</code>, <code>FuzzArtifactReference</code>); <code>make check</code> runs their seeds and every failing input kept in <code>internal/gate/testdata/fuzz/</code>. Run it when you change how the gate reads requests.</td>
 </tr>
