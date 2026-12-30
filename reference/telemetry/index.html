@@ -4372,6 +4372,7 @@
 
 
 <h1 id="telemetry">Telemetry<a class="headerlink" href="#telemetry" title="Permanent link">&para;</a></h1>
+<p>Concept: <a href="../../concepts/gate/">Gate</a></p>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
 <p>On port 9090 at <code>/metrics</code>, admitted only from the namespaces in the chart value <code>agents.metricsNamespaces</code> (default <code>monitoring</code>). The chart value <code>agents.podMonitor.enabled</code> adds a PodMonitor that labels them with <code>agent</code>, and one for the generated model and egress gateways, whose requests name the calling agent themselves; <code>dashboards.enabled</code> adds a Grafana dashboard as a ConfigMap for the Grafana sidecar.</p>
 <table>

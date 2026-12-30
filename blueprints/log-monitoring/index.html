@@ -4673,7 +4673,7 @@
 </span></code></pre></div>
 <h2 id="adapt-it">Adapt it<a class="headerlink" href="#adapt-it" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Knative Eventing or Argo Events</strong> in place of the relay: they post CloudEvents with their own ServiceAccount, which you list in <code>allowedCallers</code> (see <a href="https://crewkube.com/concepts/interfaces/#runs">Events</a>).</li>
+<li><strong>Knative Eventing or Argo Events</strong> in place of the relay: they post CloudEvents with their own ServiceAccount, which you list in <code>allowedCallers</code> (see <a href="https://crewkube.com/concepts/runs/#events">Events</a>).</li>
 <li><strong>More urgency levels.</strong> Add an option to <code>decision.options</code>; that is a new interface version, as callers may act on the decision.</li>
 <li><strong>A person decides.</strong> Make the agent a step of a <code>Flow</code> with an approval, as in the incident-flow blueprint, when a page needs a second opinion.</li>
 <li><strong>Limits.</strong> <code>maxToolCalls: 6</code> stops a model that keeps narrowing its query; raise it for harder investigations.</li>

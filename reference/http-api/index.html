@@ -4526,6 +4526,7 @@
 
 
 <h1 id="http-api">HTTP API<a class="headerlink" href="#http-api" title="Permanent link">&para;</a></h1>
+<p>Concept: <a href="../../concepts/interfaces/">Interfaces</a></p>
 <p>Every agent's Service listens on port 80. Every route except <code>/health/*</code> and <code>/.well-known/oauth-protected-resource</code> needs <code>Authorization: Bearer &lt;ServiceAccount token&gt;</code> with the audience <code>crewkube.com/&lt;namespace of the agent&gt;</code>, or, for an <a href="../../concepts/security/#callers-outside-the-cluster">issuer caller</a>, a token of that issuer with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;agent&gt;</code>. The whole API is also an OpenAPI 3.1 document, <a href="../openapi.yaml"><code>openapi.yaml</code></a>, for clients and API tools; each agent serves <code>GET /v1/openapi.json</code> with the schemas of its own interfaces.</p>
 <table>
 <thead>

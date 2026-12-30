@@ -4416,6 +4416,7 @@
 
 
 <h1 id="custom-runners">Custom runners<a class="headerlink" href="#custom-runners" title="Permanent link">&para;</a></h1>
+<p>Concept: <a href="../../concepts/runner/">Runner</a></p>
 <p>A custom runner runs an agent with another agent library: you build an image that implements the runtime contract, and the Agent names it in <code>spec.runner.image</code>. Callers, tools, budgets, and security stay the same, because the <a href="../../concepts/gate/">CrewKube gate</a> in front of the runner handles all of them. Use a custom runner when the built-in runner's single model loop is not enough: planning, sub-agents, local tools, code execution, or a library your team already uses.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">spec</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">runner</span><span class="p">:</span>
