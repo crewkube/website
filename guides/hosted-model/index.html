@@ -4290,7 +4290,10 @@
 
 <h1 id="use-a-hosted-model">Use a hosted model<a class="headerlink" href="#use-a-hosted-model" title="Permanent link">&para;</a></h1>
 <p>A small model in the cluster is enough to try CrewKube. For real work, a larger hosted model gives better answers: it follows longer instructions, calls tools reliably, and decides well when to load a skill. This guide connects the <code>hello</code> agent of <a href="../../getting-started/">Getting started</a> to OpenAI or DeepSeek.</p>
-<p><strong>What you need:</strong> the cluster from Getting started, and an API key for OpenAI or DeepSeek.</p>
+<div class="admonition info">
+<p class="admonition-title">What you need</p>
+<p>The <code>demo</code> namespace and the <code>hello</code> agent from <a href="../../getting-started/">Getting started</a>, and an API key for OpenAI or DeepSeek.</p>
+</div>
 <h2 id="store-the-key">Store the key<a class="headerlink" href="#store-the-key" title="Permanent link">&para;</a></h2>
 <p>CrewKube keeps the key away from your agents. For a provider with a key, it runs a small <strong>model gateway</strong> in the namespace: only the gateway reads the key and reaches the internet. Agent Pods never see the key and never leave the cluster. See <a href="../../concepts/models/">Models</a>.</p>
 <p>Store the key in a Secret. <code>read -rs</code> keeps it out of your shell history and screen:</p>
@@ -4465,7 +4468,7 @@
         
           
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>

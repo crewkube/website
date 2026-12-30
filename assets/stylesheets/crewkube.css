@@ -147,6 +147,33 @@
   display: none;
 }
 
+/* A solid header: page text, code, and diagrams never show through it while scrolling (the theme's is translucent). */
+.md-header {
+  background-color: var(--md-default-bg-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Phones: the wordmark, the menu, and the two buttons fit in 375px; the menu sits on the left edge. */
+@media screen and (max-width: 44.984375em) {
+  .md-header__button.md-logo img { height: 1.25rem; }
+  .md-header__button.md-logo { margin-inline: 0; padding-inline: 0.2rem; }
+  .md-header__title { margin-inline: 0.2rem; }
+  .md-header__button[for="__drawer"] { order: -1; }
+}
+
+/* The tier line under each concept title: Core, Built in, or Integration. */
+.md-typeset .ck-tier {
+  display: inline-block;
+  margin-top: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+  background: color-mix(in srgb, var(--ck-mint) 14%, transparent);
+}
+
 /* ---------- Landing page hero ---------- */
 .ck-hero {
   position: relative; overflow: hidden; color: #fff;
