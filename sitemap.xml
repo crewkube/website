@@ -7,22 +7,94 @@
         <loc>https://crewkube.com/blueprints/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/blueprints/carrier-tracking/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/catalog-enrichment/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/blueprints/chat-assistant/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/claim-intake/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/content-moderation/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/contract-review/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/customer-support/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/document-extraction/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/external-engines/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/hello-agent/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/hr-assistant/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/incident-flow/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/invoice-approval/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/k8s-troubleshooting/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/lead-qualification/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/blueprints/log-monitoring/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/blueprints/meeting-notes/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/blueprints/pr-review/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/refund-approval/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/review-analysis/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/rubric-grading/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/shipment-exceptions/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/soc-alert-triage/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/blueprints/supervisor/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/blueprints/ticket-triage/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/blueprints/translation/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/community/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/community/contributing/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/community/roadmap/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/community/security/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/concepts/</loc>
