@@ -4162,6 +4162,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#planned-v08-web-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned: v0.8, web applications
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-crewkubecomv1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4245,6 +4256,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Now: v0.6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-v08-web-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned: v0.8, web applications
       </span>
     </span>
   </a>
@@ -4363,6 +4385,8 @@
 <h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Permanent link">&para;</a></h1>
 <h2 id="now-v06">Now: v0.6<a class="headerlink" href="#now-v06" title="Permanent link">&para;</a></h2>
 <p>The API is <code>crewkube.com/v1beta1</code>: within it, releases only add fields and kinds (<a href="../../reference/versioning/">API versioning</a>). Everything in these docs works in the current release, with the <a href="../../concepts/#core-and-optional">integrations</a> a feature names.</p>
+<h2 id="planned-v08-web-applications">Planned: v0.8, web applications<a class="headerlink" href="#planned-v08-web-applications" title="Permanent link">&para;</a></h2>
+<p>A new, optional kind, <code>WebGateway</code>, for web applications built on agents, such as a UI for incident management. It signs users in with OIDC, keeps their session in a cookie and a <a href="../../reference/statestore/">state store</a>, checks roles per route, and routes the browser's calls to agents and to the application's own services. The browser never holds a token for an agent: agents see the gateway as a trusted caller and the signed-in user as the user context. It stays optional: a cluster without a <code>WebGateway</code> runs nothing new. TLS, domains, and the identity provider stay with the tools you use today.</p>
 <h2 id="next-crewkubecomv1">Next: <code>crewkube.com/v1</code><a class="headerlink" href="#next-crewkubecomv1" title="Permanent link">&para;</a></h2>
 <p>The API becomes <code>v1</code> once teams outside the project have installed and run it, and their feedback shows it can stay as it is. Until then, releases keep <code>v1beta1</code> and add what that feedback asks for. <a href="../">Tell us</a> how you use it.</p>
 <h2 id="candidates">Candidates<a class="headerlink" href="#candidates" title="Permanent link">&para;</a></h2>
