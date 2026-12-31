@@ -4732,6 +4732,7 @@
 </span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">        </span><span class="nt">report</span><span class="p">:</span><span class="w"> </span><span class="s">"${steps.classify.output}"</span>
 </span></code></pre></div>
 <p>Every target admits the Flow by name: the agent's interface lists <code>flow: incident</code> in its <code>allowedCallers</code> (<code>callers</code> for the default interface). The Flow calls with its own ServiceAccount, <code>flow-incident</code>, which the operator creates.</p>
+<p>A service step gets a token of that ServiceAccount in <code>Authorization: Bearer</code>, with the audience <code>crewkube.com/&lt;namespace&gt;/&lt;service&gt;</code>, so a token meant for one service is refused by every other. The service verifies it as a gate does: with a <a href="https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-review-v1/">TokenReview</a> that names that audience, or against the cluster's token issuer keys, and then checks that the subject is <code>system:serviceaccount:&lt;namespace&gt;:flow-&lt;flow&gt;</code>. The run's user comes in <code>Crewkube-User</code> and <code>Crewkube-User-Issuer</code>, and, except with <code>GET</code>, the call's idempotency key in <code>Idempotency-Key</code>.</p>
 <h2 id="flow-fields">Flow fields<a class="headerlink" href="#flow-fields" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4847,8 +4848,12 @@
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># 202 {"runId":"incident-3f9a0c1e2b","status":"Pending"}</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>curl<span class="w"> </span><span class="s2">"</span><span class="nv">$URL</span><span class="s2">/runs/incident-3f9a0c1e2b"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c1"># 200 {"runId":"…","status":"Succeeded","steps":[…],"output":{…}}</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>curl<span class="w"> </span><span class="s2">"</span><span class="nv">$URL</span><span class="s2">/runs/incident-3f9a0c1e2b/steps/classify/events"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># the timeline of the step's agent run, as server-sent events</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>curl<span class="w"> </span>-OJ<span class="w"> </span><span class="s2">"</span><span class="nv">$URL</span><span class="s2">/runs/incident-3f9a0c1e2b/steps/report/artifacts/report.pdf"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span>
 </span></code></pre></div>
-<p><code>$URL</code> is the Flow's <code>status.url</code>, <code>http://crewkube-flows.&lt;release namespace&gt;.svc/v1/namespaces/&lt;namespace&gt;/flows/&lt;name&gt;</code>. A repeated <code>Idempotency-Key</code> from the same caller returns the same run. Only the caller that started a run reads it. A caller with <code>assertsUser</code> passes a user in <code>Crewkube-User</code> and <code>Crewkube-User-Issuer</code>; from any other caller a user is refused (403). A namespace has at most 100 unfinished runs started over HTTP (429 beyond). The answer's <code>output</code> appears once the run has succeeded.</p>
+<p><code>$URL</code> is the Flow's <code>status.url</code>, <code>http://crewkube-flows.&lt;release namespace&gt;.svc/v1/namespaces/&lt;namespace&gt;/flows/&lt;name&gt;</code>. A repeated <code>Idempotency-Key</code> from the same caller returns the same run. Only the caller that started a run reads it. A caller with <code>assertsUser</code> passes a user in <code>Crewkube-User</code> and <code>Crewkube-User-Issuer</code>; from any other caller a user is refused (403). A namespace has at most 100 unfinished runs started over HTTP (429 beyond). Each step in the answer has the <code>output</code> (<code>outputs</code> and <code>errors</code> for <code>forEach</code>) once it has succeeded, also while the run still goes on, so a proposal is visible while its approval waits; the run's <code>output</code> appears once the run has succeeded.</p>
+<p>The agent runs a step started are read through the Flow, which started them: <code>…/runs/&lt;run&gt;/steps/&lt;step&gt;/events</code> relays the <a href="../http-api/">run's timeline</a> and <code>…/steps/&lt;step&gt;/artifacts/&lt;name&gt;</code> an artifact the run wrote (a redirect to a signed URL is passed on). Both read the step's last run, or the one <code>?run=&lt;id&gt;</code> names from the step's <code>runs</code>; <code>Last-Event-ID</code> is passed on. The engine calls the agent with the Flow's token and the run's user, so the agent's own checks apply.</p>
 <h2 id="approve-a-step">Approve a step<a class="headerlink" href="#approve-a-step" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span>flow<span class="w"> </span>approve<span class="w"> </span>incident-3f9a0c1e2b<span class="w"> </span>approve<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"checked with the customer"</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>kubectl<span class="w"> </span>crewkube<span class="w"> </span>flow<span class="w"> </span>approve<span class="w"> </span>incident-3f9a0c1e2b<span class="w"> </span>approve<span class="w"> </span>--reject<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"not during the sale"</span>
@@ -4872,7 +4877,7 @@
 </tr>
 <tr>
 <td><code>steps[]</code></td>
-<td>Per step: <code>phase</code> (<code>Pending</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Skipped</code>), start and completion time, <code>case</code> of a route, <code>items</code>, <code>attempts</code>, <code>accepted</code>, <code>revisions</code> of the agents that served it, <code>approvedBy</code>, and <code>reason</code> with <code>message</code> when it failed (<code>NoRoute</code>, <code>TooManyItems</code>, <code>NotAccepted</code>, <code>Rejected</code>, <code>ApprovalTimeout</code>, <code>CallFailed</code>, <code>InvalidExpression</code>).</td>
+<td>Per step: <code>phase</code> (<code>Pending</code>, <code>Running</code>, <code>AwaitingApproval</code>, <code>Succeeded</code>, <code>Failed</code>, <code>Skipped</code>), start and completion time, <code>case</code> of a route, <code>items</code>, <code>attempts</code>, <code>accepted</code>, <code>revisions</code> of the agents that served it, <code>runs</code> (each agent run its calls started: <code>agent</code>, <code>interface</code>, <code>version</code>, <code>id</code>, oldest first; on Argo once the step has ended), <code>approvedBy</code>, and <code>reason</code> with <code>message</code> when it failed (<code>NoRoute</code>, <code>TooManyItems</code>, <code>NotAccepted</code>, <code>Rejected</code>, <code>ApprovalTimeout</code>, <code>CallFailed</code>, <code>InvalidExpression</code>).</td>
 </tr>
 <tr>
 <td><code>calls</code></td>
@@ -4884,7 +4889,7 @@
 </tr>
 <tr>
 <td><code>outputs</code></td>
-<td>The Secret with every call's result and the run's output, owned by the run and readable only by the flow engine.</td>
+<td>The Secret with every call's result, each succeeded step's output, and the run's output, owned by the run and readable only by the flow engine.</td>
 </tr>
 <tr>
 <td><code>error</code></td>
@@ -5500,6 +5505,31 @@
 <td><code>status.steps[].revisions</code></td>
 <td>list of string</td>
 <td>Revisions are the configuration digests of the agent revisions that served the step's calls.</td>
+</tr>
+<tr>
+<td><code>status.steps[].runs</code></td>
+<td>list of object</td>
+<td>Runs are the agent runs the step's calls started, oldest first; on the argo engine they appear once the step has ended. Their timelines and artifacts are read through the Flow's endpoint.</td>
+</tr>
+<tr>
+<td><code>status.steps[].runs[].agent</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.steps[].runs[].id</code></td>
+<td>string</td>
+<td>ID is the run's ID at the agent. Required.</td>
+</tr>
+<tr>
+<td><code>status.steps[].runs[].interface</code></td>
+<td>string</td>
+<td>Required.</td>
+</tr>
+<tr>
+<td><code>status.steps[].runs[].version</code></td>
+<td>string</td>
+<td>Required.</td>
 </tr>
 <tr>
 <td><code>status.steps[].startTime</code></td>
