@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" width="476" height="168" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Refund approval: the support desk submits a refund as an asynchronous run; the refunds agent calls the payments service only after a team lead approves the tool call; a rejection becomes the tool's result</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="112" y="16.0" width="116" height="40" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="170.0" y="29.0" text-anchor="middle" font-size="8.5" font-weight="bold">refunds</text>
+<text x="170.0" y="40.0" text-anchor="middle" font-size="6" fill-opacity=".75">refund/v1 · asynchronous</text>
+<rect x="8" y="19.0" width="70" height="34" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="43.0" y="34.5" text-anchor="middle" font-size="7.5" font-weight="bold">Support desk</text>
+<text x="43.0" y="43.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">submits refunds</text>
+<rect x="252" y="21.0" width="76" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="290.0" y="34.5" text-anchor="middle" font-size="7.5" font-weight="bold">Payments API</text>
+<text x="290.0" y="43.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">issueRefund · approval</text>
+<rect x="89.0" y="78" width="76" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="127.0" y="91.5" text-anchor="middle" font-size="7.5" font-weight="bold">Model</text>
+<text x="127.0" y="100.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">ModelProvider model</text>
+<rect x="175.0" y="78" width="76" height="30" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"/>
+<text x="213.0" y="91.5" text-anchor="middle" font-size="7.5" font-weight="bold">Team lead</text>
+<text x="213.0" y="100.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">approves each call</text>
+<path d="M78 36.0 L111 36.0 M228 36.0 L251 36.0 M127.0 56.0 L127.0 77 M213.0 56.0 L213.0 77" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M107.6 32.6 L111 36.0 L107.6 39.4 M247.6 32.6 L251 36.0 L247.6 39.4 M123.6 73.6 L127.0 77 L130.4 73.6 M209.6 73.6 L213.0 77 L216.4 73.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="95" y="32.0" text-anchor="middle" font-size="6" fill-opacity=".75">request</text>
+</svg>

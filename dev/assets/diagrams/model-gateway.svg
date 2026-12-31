@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 340 138" width="476" height="193" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Model gateway: each agent's gate calls the namespace's model gateway, which checks the agent, adds the provider key, and is the only workload that leaves the cluster</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="8" y="18" width="92" height="28" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="54" y="30" text-anchor="middle" font-size="9" font-weight="bold">support</text>
+<text x="54" y="40" text-anchor="middle" font-size="7">runner → gate</text>
+<rect x="8" y="54" width="92" height="28" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="54" y="66" text-anchor="middle" font-size="9" font-weight="bold">triage</text>
+<text x="54" y="76" text-anchor="middle" font-size="7">runner → gate</text>
+<rect x="8" y="90" width="92" height="28" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="54" y="102" text-anchor="middle" font-size="9" font-weight="bold">billing</text>
+<text x="54" y="112" text-anchor="middle" font-size="7">runner → gate</text>
+<path d="M100 32 L130 54 M125.2 53.0 L130 54 L127.8 49.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M100 68 L130 68 M125.6 70.4 L130 68 L125.6 65.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M100 104 L130 82 M127.8 86.4 L130 82 L125.2 83.0" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="132" y="40" width="94" height="56" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="179" y="55" text-anchor="middle" font-size="9" font-weight="bold">Model gateway</text>
+<text x="179" y="67" text-anchor="middle" font-size="7">checks the agent</text>
+<text x="179" y="77" text-anchor="middle" font-size="7">adds the provider key</text>
+<text x="179" y="87" text-anchor="middle" font-size="7">forwards unchanged</text>
+<path d="M226 56 L254 38 M251.9 42.4 L254 38 L249.3 38.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M226 80 L254 98 M249.3 97.6 L254 98 L251.9 93.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<rect x="256" y="18" width="76" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="294" y="31" text-anchor="middle" font-size="9" font-weight="bold">Hosted models</text>
+<text x="294" y="41" text-anchor="middle" font-size="7">outside the cluster</text>
+<rect x="256" y="86" width="76" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="294" y="99" text-anchor="middle" font-size="9" font-weight="bold">In the cluster</text>
+<text x="294" y="109" text-anchor="middle" font-size="7">with a key</text>
+<text x="170" y="138" text-anchor="middle" font-size="7.5">Agent Pods never reach the internet; the gateway holds the keys and is the only way out</text>
+</svg>

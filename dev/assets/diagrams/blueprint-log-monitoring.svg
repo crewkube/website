@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 236" width="560" height="389" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Log monitoring: an application writes logs to Loki; Alertmanager fires an alert, and the event system delivers it as a CloudEvent to the log-monitor agent; the agent queries Loki through a tool, rates the severity, and posts a summary to the team channel through a notifier service; its model is reached through the model gateway; Grafana shows the logs and the agent metrics</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="8" y="8" width="324" height="190" rx="8" stroke="#64748b" fill="#64748b" fill-opacity=".03"/>
+<text x="16" y="192" text-anchor="start" font-size="7" font-weight="bold" fill="#64748b">KUBERNETES CLUSTER</text>
+<rect x="20" y="20" width="80" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="33.5" text-anchor="middle" font-size="7.5" font-weight="bold">Your app</text>
+<text x="60.0" y="42.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">writes logs</text>
+<rect x="20" y="76" width="80" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="89.5" text-anchor="middle" font-size="7.5" font-weight="bold">Loki</text>
+<text x="60.0" y="98.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">behind a log-query service</text>
+<rect x="130" y="20" width="80" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="170.0" y="33.5" text-anchor="middle" font-size="7.5" font-weight="bold">Alertmanager</text>
+<text x="170.0" y="42.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">alert fires</text>
+<rect x="240" y="20" width="82" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="281.0" y="33.5" text-anchor="middle" font-size="7.5" font-weight="bold">Event system</text>
+<text x="281.0" y="42.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">Argo Events, Knative</text>
+<rect x="130" y="76" width="192" height="62" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="226" y="89" text-anchor="middle" font-size="8.5" font-weight="bold">log-monitor</text>
+<rect x="138" y="96" width="84" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="180.0" y="103.8" text-anchor="middle" font-size="5.8">investigate · async</text>
+<rect x="230" y="96" width="84" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="272.0" y="103.8" text-anchor="middle" font-size="5.8">summary · severity</text>
+<rect x="138" y="112" width="84" height="11" rx="3" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".15"/>
+<text x="180.0" y="119.8" text-anchor="middle" font-size="5.8">tool: queryLogs</text>
+<rect x="230" y="112" width="84" height="11" rx="3" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".15"/>
+<text x="272.0" y="119.8" text-anchor="middle" font-size="5.8">tool: postSummary</text>
+<text x="226" y="133" text-anchor="middle" font-size="6" fill-opacity=".75">gate · runner</text>
+<rect x="20" y="150" width="80" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="60.0" y="163.5" text-anchor="middle" font-size="7.5" font-weight="bold">Grafana</text>
+<text x="60.0" y="172.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">logs, agent metrics</text>
+<rect x="130" y="150" width="80" height="30" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="170.0" y="163.5" text-anchor="middle" font-size="7.5" font-weight="bold">Model gateway</text>
+<text x="170.0" y="172.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">holds the key</text>
+<rect x="240" y="150" width="82" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="281.0" y="163.5" text-anchor="middle" font-size="7.5" font-weight="bold">Notifier</text>
+<text x="281.0" y="172.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">posts to the team chat</text>
+<rect x="130" y="206" width="80" height="22" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="170.0" y="219.6" text-anchor="middle" font-size="7.5" font-weight="bold">Model provider</text>
+<path d="M60 50 L60 75 M210 35 L239 35 M281 50 L281 75 M137 117.5 L115 117.5 L115 91 L101 91 M170 138 L170 149 M281 138 L281 149 M170 180 L170 205 M60 106 L60 149" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M56.6 71.6 L60 75 L63.4 71.6 M235.6 31.6 L239 35 L235.6 38.4 M277.6 71.6 L281 75 L284.4 71.6 M104.4 87.6 L101 91 L104.4 94.4 M166.6 145.6 L170 149 L173.4 145.6 M277.6 145.6 L281 149 L284.4 145.6 M166.6 201.6 L170 205 L173.4 201.6 M56.6 145.6 L60 149 L63.4 145.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="64" y="65" text-anchor="start" font-size="6" fill-opacity=".75">logs</text>
+<text x="224" y="31" text-anchor="middle" font-size="6" fill-opacity=".75">alert</text>
+<text x="285" y="65" text-anchor="start" font-size="6" fill-opacity=".75">CloudEvent</text>
+<text x="115" y="132" text-anchor="middle" font-size="6" fill-opacity=".75">LogQL</text>
+<text x="174" y="193" text-anchor="start" font-size="6" fill-opacity=".75">HTTPS</text>
+<text x="64" y="130" text-anchor="start" font-size="6" fill-opacity=".75">reads</text>
+</svg>
