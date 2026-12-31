@@ -286,6 +286,8 @@
       
         
       
+        
+      
     
     
     
@@ -868,6 +870,8 @@
       
         
       
+        
+      
     
     
     
@@ -989,6 +993,35 @@
     
   
   Production checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Test your agents
 
     
   </span>
@@ -4932,7 +4965,7 @@
 </tr>
 <tr>
 <td><code>service</code></td>
-<td><code>serviceRef {name, port}</code> (port by number or name), <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code>, or <code>contract {name, version}</code> instead of the schemas</td>
+<td><code>serviceRef {name, port}</code> (port by number or name), <code>method</code> (<code>POST</code> default, <code>PUT</code>, <code>PATCH</code>, or <code>GET</code>: the arguments become the query string, one parameter per property, which must be a string, number, integer, boolean, or an array of those, else <code>InvalidSchema</code>), <code>path</code>, <code>inputSchema</code>, <code>outputSchema</code>, or <code>contract {name, version}</code> instead of the schemas</td>
 <td>One HTTP operation of a Service of the namespace; the arguments are its JSON body. A response that does not match <code>outputSchema</code> is a failed call. With <code>contract</code>, an <a href="../interfacecontract/">InterfaceContract</a> version gives both schemas.</td>
 </tr>
 <tr>
@@ -5734,7 +5767,7 @@
 <tr>
 <td><code>spec.tools[].target.service.method</code></td>
 <td>string</td>
-<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+<td>Method of the operation. Default POST. With GET the arguments are the query string, one parameter per property (strings, numbers, booleans, or arrays of those), and there is no body. One of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
 </tr>
 <tr>
 <td><code>spec.tools[].target.service.outputSchema</code></td>

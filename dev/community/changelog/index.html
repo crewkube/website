@@ -286,6 +286,8 @@
       
         
       
+        
+      
     
     
     
@@ -868,6 +870,8 @@
       
         
       
+        
+      
     
     
     
@@ -989,6 +993,35 @@
     
   
   Production checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Test your agents
 
     
   </span>
@@ -4361,6 +4394,7 @@
 <li>Kinds: Agent, ModelProvider, Skill, ToolProvider, InterfaceContract, AgentPolicy, AgentProfile, AgentRun, AgentTrigger, Flow and FlowRun, AgentEvaluation, Application, StateStore, AgentMemory, AgentKnowledge.</li>
 <li>The CrewKube gate in every agent Pod: caller authorization, input and output schemas, guardrails, budgets across call chains, sessions, runs, MCP and A2A adapters; a model gateway and an egress gateway per namespace.</li>
 <li>The built-in runner nano (image <code>runner-nano</code>), and the runtime contract for custom runners, with two example runner images, <code>runner-pydantic-ai</code> and <code>runner-codex</code> (examples, not covered by the security policy's fix promise).</li>
+<li>The test fakes as images, <code>fakemodel</code> (a scripted model server) and <code>fakemcp</code> (an MCP server), to test agents against a released CrewKube without a real model (<a href="https://crewkube.com/guides/testing/">Test your agents</a>).</li>
 <li>The <code>kubectl crewkube</code> plugin with a local dashboard; the Helm chart; signed images with SBOMs.</li>
 <li>26 blueprints, each with an end-to-end test.</li>
 </ul>

@@ -286,6 +286,8 @@
       
         
       
+        
+      
     
     
     
@@ -868,6 +870,8 @@
       
         
       
+        
+      
     
     
     
@@ -989,6 +993,35 @@
     
   
   Production checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Test your agents
 
     
   </span>
@@ -4502,7 +4535,7 @@
 </tr>
 <tr>
 <td><code>service</code></td>
-<td>One HTTP operation of an ordinary Kubernetes Service: <code>serviceRef</code> (name, port), <code>method</code>, <code>path</code>, an <code>inputSchema</code> for the arguments (sent as the JSON body), and an optional <code>outputSchema</code>.</td>
+<td>One HTTP operation of an ordinary Kubernetes Service: <code>serviceRef</code> (name, port), <code>method</code>, <code>path</code>, an <code>inputSchema</code> for the arguments (sent as the JSON body, or as query parameters for <code>method: GET</code>, so query APIs such as Prometheus's and Loki's need no adapter), and an optional <code>outputSchema</code>.</td>
 </tr>
 <tr>
 <td><code>toolProvider</code></td>
@@ -4544,7 +4577,7 @@
 <ul>
 <li><strong>One place to change.</strong> Moving the server or changing its key touches no agent; changing the ToolProvider rolls out exactly the agents that use it.</li>
 <li><strong>Who may use it.</strong> <code>access</code> limits which agents may name it. The server still decides what each agent may do.</li>
-<li><strong>How the server knows the agent.</strong> By default it receives a token of the calling agent, issued for this ToolProvider, which it can verify. A server that cannot verify Kubernetes tokens gets a credential instead, from a Secret named in <code>credentialRef</code> whose annotation <code>crewkube.com/usable-by</code> names the ToolProvider.</li>
+<li><strong>How the server knows the agent.</strong> By default it receives a token of the calling agent, issued for this ToolProvider, which it can verify. A server that cannot verify Kubernetes tokens gets a credential instead, from a Secret named in <code>credentialRef</code> whose annotation <code>crewkube.com/usable-by</code> names the ToolProvider. A server that passes the <code>Authorization</code> header on to another system gets the token in another header, or none, with <code>agentToken</code>.</li>
 <li><strong>Status.</strong> <code>kubectl get toolproviders</code> shows each server's agents, and whether any of them reports it unreachable or missing a tool.</li>
 <li><strong>Servers outside the cluster</strong> are reached only through the namespace's <a href="../../reference/toolprovider/#servers-outside-the-cluster">egress gateway</a>, which CrewKube generates. It sends each call only to the ToolProvider's own HTTPS address, holds the credential, and never connects into the cluster or a private network.</li>
 </ul>

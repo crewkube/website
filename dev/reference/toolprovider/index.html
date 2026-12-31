@@ -286,6 +286,8 @@
       
         
       
+        
+      
     
     
     
@@ -868,6 +870,8 @@
       
         
       
+        
+      
     
     
     
@@ -989,6 +993,35 @@
     
   
   Production checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Test your agents
 
     
   </span>
@@ -4461,6 +4494,11 @@
 <td>A credential sent instead of the agent's token, for servers that cannot verify Kubernetes tokens: by the gate, or for a server outside the cluster by the egress gateway, so it never enters an agent Pod. Sent in <code>header</code> unchanged, default <code>Authorization: Bearer &lt;credential&gt;</code>. The Secret must list <code>toolprovider/&lt;name&gt;</code> in its <code>crewkube.com/usable-by</code> annotation; the admission webhook refuses a reference by a user who cannot read the Secret.</td>
 </tr>
 <tr>
+<td><code>spec.agentToken</code></td>
+<td><code>{header}</code> or <code>{omit: true}</code></td>
+<td>Without <code>credentialRef</code>: the agent's token in another header, unchanged, or no token at all. For servers that pass the <code>Authorization</code> header on, such as a Kubernetes MCP server that sends it to the API server as its own credential. With <code>omit</code> the server cannot tell which agent calls; <code>access</code> and NetworkPolicies still limit who reaches it. Not with <code>credentialRef</code>, and not for a server outside the cluster (<code>InvalidURL</code>).</td>
+</tr>
+<tr>
 <td><code>spec.access[].agentSelector</code></td>
 <td>LabelSelector</td>
 <td>Which Agents of the namespace may use the server. Default: every Agent.</td>
@@ -4574,6 +4612,21 @@
 <td><code>spec.access[].agentSelector.matchLabels</code></td>
 <td>map of string</td>
 <td>matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is "key", the operator is "In", and the values array contains only "value". The requirements are ANDed.</td>
+</tr>
+<tr>
+<td><code>spec.agentToken</code></td>
+<td>object</td>
+<td>AgentToken changes how the gate sends the agent's token without credentialRef: in another header, or not at all, for servers that pass the Authorization header on, such as an MCP server that uses it for the Kubernetes API. Default: in Authorization, as "Bearer &lt;token&gt;". Not for a server outside the cluster, which the egress gateway calls with its own credential.</td>
+</tr>
+<tr>
+<td><code>spec.agentToken.header</code></td>
+<td>string</td>
+<td>Header carries the token unchanged instead of Authorization; the server can still verify it there.</td>
+</tr>
+<tr>
+<td><code>spec.agentToken.omit</code></td>
+<td>boolean</td>
+<td>Omit sends no token: the server cannot tell which agent calls it, so only the ToolProvider's access and the namespace's NetworkPolicies limit who reaches it.</td>
 </tr>
 <tr>
 <td><code>spec.credentialRef</code></td>

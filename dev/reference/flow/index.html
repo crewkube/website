@@ -286,6 +286,8 @@
       
         
       
+        
+      
     
     
     
@@ -868,6 +870,8 @@
       
         
       
+        
+      
     
     
     
@@ -989,6 +993,35 @@
     
   
   Production checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2M6.453 15h11.094M8.5 2h7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Test your agents
 
     
   </span>
@@ -4757,7 +4790,7 @@
 </tr>
 <tr>
 <td><code>call</code></td>
-<td>One target: <code>agent</code> (with <code>interface</code>, default <code>ask</code>, and <code>version</code>, default <code>v1</code>), or <code>service</code> with <code>port</code> (number or name), <code>path</code>, and <code>method</code> (default <code>POST</code>).</td>
+<td>One target: <code>agent</code> (with <code>interface</code>, default <code>ask</code>, and <code>version</code>, default <code>v1</code>), or <code>service</code> with <code>port</code> (number or name), <code>path</code>, and <code>method</code> (default <code>POST</code>; <code>PUT</code>, <code>PATCH</code>, or <code>GET</code>, which sends the input's properties as query parameters and no body, a step input with an object property fails <code>InvalidInput</code>).</td>
 </tr>
 <tr>
 <td><code>route</code></td>
@@ -5047,7 +5080,7 @@
 <tr>
 <td><code>spec.steps[].call.method</code></td>
 <td>string</td>
-<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+<td>Method of the operation. Default POST. With GET the arguments are the query string, one parameter per property (strings, numbers, booleans, or arrays of those), and there is no body. One of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
 </tr>
 <tr>
 <td><code>spec.steps[].call.path</code></td>
@@ -5107,7 +5140,7 @@
 <tr>
 <td><code>spec.steps[].evaluate.call.method</code></td>
 <td>string</td>
-<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+<td>Method of the operation. Default POST. With GET the arguments are the query string, one parameter per property (strings, numbers, booleans, or arrays of those), and there is no body. One of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
 </tr>
 <tr>
 <td><code>spec.steps[].evaluate.call.path</code></td>
@@ -5207,7 +5240,7 @@
 <tr>
 <td><code>spec.steps[].route.default.method</code></td>
 <td>string</td>
-<td>Method of the operation. Default POST. One of <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
+<td>Method of the operation. Default POST. With GET the arguments are the query string, one parameter per property (strings, numbers, booleans, or arrays of those), and there is no body. One of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>.</td>
 </tr>
 <tr>
 <td><code>spec.steps[].route.default.path</code></td>
