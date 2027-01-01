@@ -4554,7 +4554,7 @@
 <h2 id="1-check-where-you-are">1. Check where you are<a class="headerlink" href="#1-check-where-you-are" title="Permanent link">&para;</a></h2>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>helm<span class="w"> </span>list<span class="w"> </span>--namespace<span class="w"> </span>crewkube-system
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># NAME      NAMESPACE        REVISION  STATUS    CHART           APP VERSION</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># crewkube  crewkube-system  1         deployed  crewkube-0.6.0  0.6.0</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># crewkube  crewkube-system  1         deployed  crewkube-0.7.0  0.7.0</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents<span class="w"> </span>--all-namespaces
 </span></code></pre></div>
 <p>Every Agent should be <code>Ready</code> before you start, so that a problem after the upgrade is clearly the upgrade's.</p>
@@ -4570,7 +4570,7 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--reset-then-reuse-values<span class="w"> </span>--wait
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>crewkube-system<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/crewkube-controller-manager
 </span></code></pre></div>
-<p>The new operator then rolls out every agent, one Pod at a time, onto the gate and runner images of its version: gate and runner must speak the same runtime contract. From 0.7 the built-in runner's image is <code>ghcr.io/crewkube/runner-nano</code> (up to 0.6 <code>ghcr.io/crewkube/runner</code>): if you mirror the images, mirror the new name before you upgrade. Calls in flight finish during each Pod's drain. Watch it:</p>
+<p>The new operator then rolls out every agent, one Pod at a time, onto the gate and runner images of its version: gate and runner must speak the same runtime contract. Calls in flight finish during each Pod's drain. Watch it:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>kubectl<span class="w"> </span>get<span class="w"> </span>agents<span class="w"> </span>--all-namespaces<span class="w"> </span>--watch
 </span></code></pre></div>
 <p>A gate also runs runners of the previous minor contract version, so an agent with a custom <code>spec.runner.image</code> keeps working across one upgrade; move it to the new contract version before the next one. A runner older than that does not become ready on the new Pods, and the old ones keep serving.</p>
