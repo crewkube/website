@@ -288,6 +288,8 @@
       
         
       
+        
+      
     
     
     
@@ -872,6 +874,8 @@
       
         
       
+        
+      
     
     
     
@@ -1022,6 +1026,35 @@
     
   
   Test your agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/regression-test/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regression-test your agent
 
     
   </span>
@@ -3684,6 +3717,8 @@
       
         
       
+        
+      
     
     
     
@@ -3890,6 +3925,35 @@
     
   
   API versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
 
     
   </span>
@@ -4396,6 +4460,7 @@
 <li>The built-in runner nano (image <code>runner-nano</code>), and the runtime contract for custom runners, with two example runner images, <code>runner-pydantic-ai</code> and <code>runner-codex</code> (examples, not covered by the security policy's fix promise).</li>
 <li>The test fakes as images, <code>fakemodel</code> (a scripted model server) and <code>fakemcp</code> (an MCP server), to test agents against a released CrewKube without a real model (<a href="https://crewkube.com/guides/testing/">Test your agents</a>).</li>
 <li>FlowRun steps name the agent runs they started (<code>status.steps[].runs</code>), the Flow endpoint relays their timelines and artifacts (<code>…/runs/&lt;run&gt;/steps/&lt;step&gt;/events</code> and <code>…/artifacts/&lt;name&gt;</code>), and a run's answer carries each succeeded step's output while the run goes on.</li>
+<li>Each release's notes carry its evaluation results on a hosted and a local model; <a href="https://crewkube.com/reference/benchmarks/">Benchmarks</a> shows what the gate and runner add, measured with <code>make bench</code>.</li>
 <li>The <code>kubectl crewkube</code> plugin with a local dashboard; the Helm chart; signed images with SBOMs.</li>
 <li>26 blueprints, each with an end-to-end test.</li>
 </ul>

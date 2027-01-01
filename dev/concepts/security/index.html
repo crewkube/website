@@ -288,6 +288,8 @@
       
         
       
+        
+      
     
     
     
@@ -872,6 +874,8 @@
       
         
       
+        
+      
     
     
     
@@ -1022,6 +1026,35 @@
     
   
   Test your agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/regression-test/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regression-test your agent
 
     
   </span>
@@ -1547,6 +1580,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Controls
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-is-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How it is tested
       </span>
     </span>
   </a>
@@ -3838,6 +3882,8 @@
       
         
       
+        
+      
     
     
     
@@ -4044,6 +4090,35 @@
     
   
   API versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
 
     
   </span>
@@ -4365,6 +4440,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-it-is-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How it is tested
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#runner-trust" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4668,6 +4754,90 @@
 </tr>
 </tbody>
 </table>
+<h2 id="how-it-is-tested">How it is tested<a class="headerlink" href="#how-it-is-tested" title="Permanent link">&para;</a></h2>
+<p>Each guarantee has an end-to-end test that runs on a real cluster (<a href="https://kind.sigs.k8s.io/">kind</a>) before every release, with an attacker's request where there is one: a caller not on the list, a runner calling the model around the gate, a forged user token. The network specs run on two NetworkPolicy engines, kindnet and <a href="https://docs.tigera.io/calico/latest/about/">Calico</a> (<code>make e2e-calico</code>), so the result does not depend on one implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Guarantee</th>
+<th>Enforced by</th>
+<th>Proved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Callers reach only the gate</td>
+<td>The gate owns the Service port; the runner and the gate's internal port listen on loopback; an ingress NetworkPolicy</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/agent_test.go">Internal demo: keeps the runner and the gate's internal port inside the Pod</a></td>
+</tr>
+<tr>
+<td>Only listed callers get in</td>
+<td>The gate checks the token's audience and the interface's <code>allowedCallers</code></td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/agent_test.go">Internal demo: refuses callers that are not allowed</a></td>
+</tr>
+<tr>
+<td>Removing a caller revokes its access</td>
+<td>The operator rolls out the new configuration; the old replicas stop</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/acceptance_test.go">Lifecycle: Authorization: removing a caller revokes its access, with no change to the caller</a></td>
+</tr>
+<tr>
+<td>A runner holds no model key</td>
+<td>The key is only in the model gateway, which admits only gate tokens of Agents its provider allows</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/gateway_test.go">Model gateway: refuses a call without a gate token of an Agent its provider admits</a></td>
+</tr>
+<tr>
+<td>A Secret is used only where its owner allows</td>
+<td>The <code>crewkube.com/usable-by</code> annotation; the admission webhook checks that the author can read the Secret</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/gateway_test.go">Model gateway: uses a Secret only if its usable-by annotation allows the provider; refuses a direct apply by a user who cannot read the referenced Secret</a></td>
+</tr>
+<tr>
+<td>Agent Pods reach only their declared destinations</td>
+<td>Default-deny egress NetworkPolicies, generated per Agent</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/networkpolicy_test.go">Test cluster: enforces NetworkPolicies</a></td>
+</tr>
+<tr>
+<td>Outside the cluster only through the egress gateway</td>
+<td>The egress gateway, the only workload with HTTPS to the internet besides the model gateway; it holds the tool's credential</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/egress_test.go">Egress: reaches a tool server outside the cluster only through the egress gateway, with a credential the agent Pod never holds</a></td>
+</tr>
+<tr>
+<td>Provider-run tools only when the Agent lists them</td>
+<td>The gate refuses model requests that carry a tool the Agent did not list in <code>model.serverTools</code></td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/servertools_test.go">Provider-run tools</a></td>
+</tr>
+<tr>
+<td>Only trusted callers assert a user</td>
+<td>The gate takes <code>Crewkube-User</code> only from callers with <code>assertsUser</code>, and passes it on unchanged</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/toolprovider_test.go">ToolProvider: User context: only trusted callers assert a user, a required one is enforced, and it reaches peers and MCP tools</a></td>
+</tr>
+<tr>
+<td>A verified user cannot be forged</td>
+<td>The gate verifies the user's OIDC token against the issuer's keys</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/verified_test.go">Verified user: the gate takes the user from a token it verified; forged, expired, or missing tokens are refused</a></td>
+</tr>
+<tr>
+<td>Callers outside the cluster need the right audience and group</td>
+<td>The gate verifies the issuer's token, its audience, and the caller's group</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/mcpadapter_test.go">MCP adapter: Outside callers: a token of another audience is refused, another group sees no tools</a></td>
+</tr>
+<tr>
+<td>A namespace's store reaches no other namespace</td>
+<td>Store credentials limited to the namespace's key prefix; the operator checks it</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/statestore_test.go">StateStore: Store partitioning: the namespace's store credential reaches no other namespace's sessions</a></td>
+</tr>
+<tr>
+<td>Guardrails apply whatever the runner does</td>
+<td>The gate checks input before and output after the runner</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/guardrails_test.go">Guardrails: the gate redacts and blocks input, and blocks output, for any runner</a></td>
+</tr>
+<tr>
+<td>Every workload runs under the <code>restricted</code> Pod Security level</td>
+<td>Pod hardening in every generated Pod template</td>
+<td><a href="https://github.com/crewkube/crewkube/blob/main/test/e2e/podsecurity_test.go">After every spec, each Pod template CrewKube generated is dry-run created in a namespace that enforces <code>restricted</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Run them yourself with <code>make e2e</code> (<a href="../../community/contributing/">Contributing</a>); <code>make e2e E2E_FOCUS='Internal demo|Test cluster'</code> runs one group.</p>
 <h2 id="runner-trust">Runner trust<a class="headerlink" href="#runner-trust" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

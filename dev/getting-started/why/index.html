@@ -290,6 +290,8 @@
       
         
       
+        
+      
     
     
     
@@ -731,6 +733,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#compared-with-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compared with other tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-not-to-use-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -959,6 +972,8 @@
       
         
       
+        
+      
     
     
     
@@ -1109,6 +1124,35 @@
     
   
   Test your agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/regression-test/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regression-test your agent
 
     
   </span>
@@ -3771,6 +3815,8 @@
       
         
       
+        
+      
     
     
     
@@ -3977,6 +4023,35 @@
     
   
   API versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
 
     
   </span>
@@ -4298,6 +4373,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#compared-with-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compared with other tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#when-not-to-use-it" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4462,6 +4548,44 @@
 <li><strong>Without a framework.</strong> The built-in runner covers the common case: instructions, structured output, tools, decisions, skills, sessions. Most agents need nothing more.</li>
 <li><strong>With a framework.</strong> Package your agent as a runner image that implements the <a href="../../concepts/runner/#runtime-contract">runtime contract</a>, and callers see the same interfaces, limits, and security as with the built-in runner. The repository has runners on Pydantic AI and on a coding agent CLI.</li>
 </ul>
+<h2 id="compared-with-other-tools">Compared with other tools<a class="headerlink" href="#compared-with-other-tools" title="Permanent link">&para;</a></h2>
+<p>CrewKube works beside the tools below, and with some of them. Each description is from the project's own documentation at the version named, checked on 2027-01-01.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it is, in its own words</th>
+<th>How CrewKube relates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kagent-dev/kagent">kagent</a> 1.1.1</td>
+<td>"a Kubernetes native framework for building AI agents"; a CNCF project. Agents are <code>api.kagent.dev/v1alpha3</code> resources, run by a harness (<code>kagent</code>, <code>codex</code>, <code>claude</code>, or <code>byo</code>, an image with kagent's A2A contract), and called over A2A through its A2A gateway, or its gRPC and MCP APIs (<a href="https://kagent.dev/docs/kagent/latest/overview/core-concepts/">core concepts</a>).</td>
+<td>Another way to run agents on Kubernetes. A CrewKube agent is a Deployment behind versioned interfaces: plain HTTP with JSON Schemas for input and output, with MCP and A2A as adapters, and a runner image that implements the <a href="../../concepts/runner/#runtime-contract">runtime contract</a>.</td>
+</tr>
+<tr>
+<td><a href="https://argo-workflows.readthedocs.io/">Argo Workflows</a> 4.1.8</td>
+<td>"an open source container-native workflow engine for orchestrating parallel jobs on Kubernetes", implemented as a Kubernetes CRD.</td>
+<td>A <a href="../../concepts/flows/">Flow</a> can run on Argo Workflows (<code>engine: argo</code>), and any Argo step can call an agent's interface over HTTP.</td>
+</tr>
+<tr>
+<td><a href="https://docs.temporal.io/">Temporal</a> 1.33.0</td>
+<td>"an open-source platform for building reliable applications"; workflows are code that your own Worker processes execute.</td>
+<td>An activity calls an agent like any HTTP service, with an <code>Idempotency-Key</code> for asynchronous runs (<a href="../../blueprints/external-engines/">external engines</a>).</td>
+</tr>
+<tr>
+<td><a href="https://docs.litellm.ai/">LiteLLM</a> 1.116.0</td>
+<td>"an open-source (MIT) AI Gateway" that gives many LLM providers one OpenAI-compatible API; "each app or person gets a virtual key with a budget and a rate limit".</td>
+<td>A ModelProvider of type <code>openai-compatible</code> can point at it; CrewKube's own <a href="../../concepts/models/#the-model-gateway">model gateway</a> holds the provider key so agent Pods never see it.</td>
+</tr>
+<tr>
+<td><a href="https://docs.crewai.com/">CrewAI</a> 1.15.56</td>
+<td>"the leading open-source framework for orchestrating autonomous AI agents".</td>
+<td>Not related: the names are alike. A framework such as CrewAI could run inside a CrewKube agent as a <a href="../../reference/custom-runners/">custom runner</a>.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="when-not-to-use-it">When not to use it<a class="headerlink" href="#when-not-to-use-it" title="Permanent link">&para;</a></h2>
 <ul>
 <li>You have no Kubernetes cluster, or one agent that a single service serves well.</li>

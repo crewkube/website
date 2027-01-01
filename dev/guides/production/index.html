@@ -290,6 +290,8 @@
       
         
       
+        
+      
     
     
     
@@ -874,6 +876,8 @@
       
         
       
+        
+      
     
     
     
@@ -1131,6 +1135,35 @@
     
   
   Test your agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../regression-test/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regression-test your agent
 
     
   </span>
@@ -3793,6 +3826,8 @@
       
         
       
+        
+      
     
     
     
@@ -3999,6 +4034,35 @@
     
   
   API versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
 
     
   </span>
@@ -4412,6 +4476,8 @@
       
         
       
+        
+      
     
     
     
@@ -4456,7 +4522,7 @@
 </ul>
 <p>The operator and the flow engine run two replicas each, so one can stop, for example in a node drain, without a gap: one replica leads (leader election) and takes over at once, and both serve the admission webhook and the Flow endpoint. A PodDisruptionBudget lets a drain take one at a time.</p>
 <h2 id="sizing">Sizing<a class="headerlink" href="#sizing" title="Permanent link">&para;</a></h2>
-<p>Measured on one kind node with the benchmark in <code>test/bench/</code> (<code>make bench</code>), with a fake model so only CrewKube's own cost shows:</p>
+<p>Measured with the benchmark in <code>test/bench/</code> (<code>make bench</code>) on one kind node, with a fake model so only CrewKube's own cost shows; the <a href="../../reference/benchmarks/">Benchmarks</a> page has the method, the machine, and all results:</p>
 <table>
 <thead>
 <tr>
@@ -4467,27 +4533,27 @@
 <tbody>
 <tr>
 <td>Latency a call adds over calling the model directly</td>
-<td>3–4 ms at p50 with 10 agents (one call at a time), 4 ms with 100 agents</td>
+<td>about 2.5 ms at p50 with 10 agents (one call at a time), about 4 ms with 100 agents</td>
 </tr>
 <tr>
 <td>Gate per agent Pod</td>
-<td>8 MiB memory, about 1m CPU idle</td>
+<td>8–10 MiB memory, about 1m CPU idle</td>
 </tr>
 <tr>
 <td>Built-in runner per agent Pod</td>
-<td>4 MiB memory, about 1m CPU idle</td>
+<td>4–6 MiB memory, about 1m CPU idle</td>
 </tr>
 <tr>
 <td>Time to Ready</td>
-<td>10 agents in 13 s, 100 agents in 52 s, 1,000 agents in about 6 minutes</td>
+<td>10 agents in 7 s, 100 agents in 52 s, 1,000 agents in about 6 minutes</td>
 </tr>
 <tr>
 <td>Operator with 1,000 agents in one namespace</td>
-<td>180 MiB memory at its peak (the chart's limit is 512Mi), 9,000 generated objects</td>
+<td>171 MiB memory at its peak (the chart's limit is 512Mi), 9,000 generated objects</td>
 </tr>
 </tbody>
 </table>
-<p>Raise <code>operator.resources.limits.memory</code> for a cluster with a few thousand agents. The operator reconciles one Agent at a time: with 1,000 Agents, a change to one of them took about a minute to apply while the operator was still catching up.</p>
+<p>Raise <code>operator.resources.limits.memory</code> for a cluster with a few thousand agents. The operator reconciles one Agent at a time: with 1,000 Agents, a change to one of them took 37 s to apply while the operator was still catching up.</p>
 <h2 id="limits-and-scaling">Limits and scaling<a class="headerlink" href="#limits-and-scaling" title="Permanent link">&para;</a></h2>
 <p>Defaults: 60 seconds per call, 4 calls at once per replica, one replica. A call beyond the concurrency limit gets a fast <code>503 Overloaded</code> with <code>Retry-After</code>, never a timeout. Set your own:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">spec</span><span class="p">:</span>

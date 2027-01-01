@@ -181,6 +181,9 @@
         <loc>https://crewkube.com/dev/guides/production/</loc>
       </url>
       <url>
+        <loc>https://crewkube.com/dev/guides/regression-test/</loc>
+      </url>
+      <url>
         <loc>https://crewkube.com/dev/guides/skills/</loc>
       </url>
       <url>
@@ -230,6 +233,9 @@
       </url>
       <url>
         <loc>https://crewkube.com/dev/reference/assistants/</loc>
+      </url>
+      <url>
+        <loc>https://crewkube.com/dev/reference/benchmarks/</loc>
       </url>
       <url>
         <loc>https://crewkube.com/dev/reference/custom-runners/</loc>

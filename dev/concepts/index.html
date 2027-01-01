@@ -288,6 +288,8 @@
       
         
       
+        
+      
     
     
     
@@ -872,6 +874,8 @@
       
         
       
+        
+      
     
     
     
@@ -1022,6 +1026,35 @@
     
   
   Test your agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/regression-test/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regression-test your agent
 
     
   </span>
@@ -3689,6 +3722,8 @@
       
         
       
+        
+      
     
     
     
@@ -3895,6 +3930,35 @@
     
   
   API versioning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Benchmarks
 
     
   </span>
@@ -4530,12 +4594,14 @@
 <br />
 <figcaption>Figure 1.4 · Resource model</figcaption>
 </figure>
+<p>The only kind every application needs is the Agent, and almost every Agent names a ModelProvider. Each other kind comes with one feature: create it when you use that feature, and not before.</p>
 <table>
 <thead>
 <tr>
 <th>Kind</th>
 <th>Tier</th>
 <th>What it is</th>
+<th>You need it when</th>
 </tr>
 </thead>
 <tbody>
@@ -4543,76 +4609,91 @@
 <td><a href="agent/">Agent</a></td>
 <td>Core</td>
 <td>One deployable agent: instructions, model, interfaces, tools, limits, workload.</td>
+<td>Always: it is the agent.</td>
 </tr>
 <tr>
 <td><a href="models/#model-providers">ModelProvider</a></td>
 <td>Core</td>
 <td>One connection to a model service: its type, URL, and key. Agents name it; a generated model gateway holds the key.</td>
+<td>Almost always: an Agent names one for its model.</td>
 </tr>
 <tr>
 <td><a href="skills/">Skill</a></td>
 <td>Built in</td>
 <td>Reusable know-how: a description, instructions, and files that agents load on demand.</td>
+<td>Several agents share know-how, or it is too long for the instructions.</td>
 </tr>
 <tr>
 <td><a href="tools/#tool-providers">ToolProvider</a></td>
 <td>Built in</td>
 <td>One connection to an MCP server or A2A agent, and which agents may use it.</td>
+<td>An agent uses an MCP server or a remote A2A agent.</td>
 </tr>
 <tr>
 <td><a href="interfaces/#define-an-interface">InterfaceContract</a></td>
 <td>Built in</td>
 <td>An interface's schemas, shared by every agent or service that implements it.</td>
+<td>Several agents or services implement the same interface.</td>
 </tr>
 <tr>
 <td><a href="policies/">AgentPolicy</a></td>
 <td>Built in</td>
 <td>Rules a namespace admin sets for its agents: allowed models, limit ceilings, required guardrails.</td>
+<td>A namespace admin sets rules for the agents of others.</td>
 </tr>
 <tr>
 <td><a href="policies/#profiles">AgentProfile</a></td>
 <td>Built in</td>
 <td>Shared defaults for agents: model, runner, limits, resources.</td>
+<td>Many agents share the same model, runner, or limits.</td>
 </tr>
 <tr>
 <td><a href="runs/#schedules">AgentTrigger</a></td>
 <td>Built in</td>
 <td>Calls an agent interface on a schedule.</td>
+<td>An agent runs on a schedule.</td>
 </tr>
 <tr>
 <td><a href="evaluation/">AgentEvaluation</a></td>
 <td>Built in</td>
 <td>Checks an interface against a dataset of cases with mocked tools, and again on every new revision.</td>
+<td>An interface is checked before each new revision rolls out.</td>
 </tr>
 <tr>
 <td><a href="flows/">Flow and FlowRun</a></td>
 <td>Built in</td>
 <td>Steps that call agents and services in order, in parallel, or after approval.</td>
+<td>Fixed steps call agents and services, or a person approves.</td>
 </tr>
 <tr>
 <td>Application</td>
 <td>Built in</td>
 <td>An optional grouping of agents with aggregate status.</td>
+<td>You want one status for a group of agents.</td>
 </tr>
 <tr>
 <td>AgentRun</td>
 <td>Built in</td>
 <td>A stored asynchronous run.</td>
+<td>Never written by you: the gate keeps asynchronous runs in it.</td>
 </tr>
 <tr>
 <td><a href="memory/#state-stores">StateStore</a></td>
 <td>Integration</td>
 <td>The Redis, PostgreSQL, or S3 storage a namespace uses for sessions, memory, knowledge, runs, and artifacts.</td>
+<td>Sessions, long-term memory, knowledge, a durable run store, or artifacts.</td>
 </tr>
 <tr>
 <td><a href="memory/#long-term-memory">AgentMemory</a></td>
 <td>Integration</td>
 <td>Long-term memory, kept per user or per calling service, scoped by the gate.</td>
+<td>An agent remembers a user or caller across conversations.</td>
 </tr>
 <tr>
 <td><a href="memory/#knowledge">AgentKnowledge</a></td>
 <td>Integration</td>
 <td>Curated facts that are the same for every user, read-only for agents.</td>
+<td>Agents search facts that editors keep.</td>
 </tr>
 </tbody>
 </table>
