@@ -1,0 +1,4 @@
+/* After crewkube.css: in dark mode the header shows the CrewKubeOps logo, not CrewKube's. */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../logo/crewkubeops-logo-dark.svg");
+}

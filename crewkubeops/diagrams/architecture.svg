@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 252" width="476" height="353" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">CrewKubeOps architecture: Alertmanager posts to the Incident API, which keeps incidents in PostgreSQL, holds the GitHub and chat credentials, serves the UI behind an OIDC proxy, starts the Flows, and approves as itself; the investigate-incident Flow runs the log agent on Loki, the metrics agent on Prometheus, and the cluster agent on a read-only Kubernetes MCP server in parallel, then the classifier routes to the sre or database specialist, or to an operator when unsure; service steps post the findings and the proposal to the Incident API; after the approval it opens a pull request in the GitOps repository, Argo CD syncs it into the cluster, and once it is synced and healthy the Incident API starts verify-incident</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="8" y="10" width="62" height="36" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="39.0" y="26.0" text-anchor="middle" font-size="7.5" font-weight="bold">Alertmanager</text>
+<text x="39.0" y="35.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">alerts</text>
+<rect x="96" y="10" width="106" height="36" rx="5" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".1"/>
+<text x="149.0" y="21.5" text-anchor="middle" font-size="7.5" font-weight="bold">Incident API</text>
+<text x="149.0" y="30.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">incidents, transitions, approvals</text>
+<text x="149.0" y="39.5" text-anchor="middle" font-size="5.8" fill-opacity=".75">PostgreSQL · GitHub and chat keys</text>
+<rect x="226" y="10" width="106" height="36" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"/>
+<text x="279.0" y="26.0" text-anchor="middle" font-size="7.5" font-weight="bold">Operator</text>
+<text x="279.0" y="35.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">UI behind an OIDC proxy</text>
+<text x="83" y="24" text-anchor="middle" font-size="5.5" fill-opacity=".75">webhook</text>
+<text x="214.5" y="24" text-anchor="middle" font-size="5.5" fill-opacity=".75">REST</text>
+<rect x="226" y="54" width="106" height="22" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="279.0" y="63.0" text-anchor="middle" font-size="7.5" font-weight="bold">Chat</text>
+<text x="279.0" y="72.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">notifications</text>
+<text x="146" y="63" text-anchor="end" font-size="6" fill-opacity=".75">starts runs,</text>
+<text x="146" y="71" text-anchor="end" font-size="6" fill-opacity=".75">approves as itself</text>
+<rect x="8" y="88" width="324" height="92" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="170.0" y="136.5" text-anchor="middle" font-size="7.5" font-weight="bold"></text>
+<text x="170" y="100" text-anchor="middle" font-size="8.5" font-weight="bold">investigate-incident</text>
+<text x="170" y="109" text-anchor="middle" font-size="6" fill-opacity=".75">Flow · parallel, route, approval, service steps</text>
+<rect x="16" y="118" width="92" height="10" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="62.0" y="125.1" text-anchor="middle" font-size="5.8">log-agent · Loki</text>
+<rect x="16" y="130" width="92" height="10" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="62.0" y="137.1" text-anchor="middle" font-size="5.8">metrics-agent · Prometheus</text>
+<rect x="16" y="142" width="92" height="10" rx="3" stroke="#397ac6" fill="#397ac6" fill-opacity=".15"/>
+<text x="62.0" y="149.1" text-anchor="middle" font-size="5.8">cluster-agent · Kubernetes</text>
+<rect x="118" y="134.5" width="42" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="139.0" y="142.1" text-anchor="middle" font-size="5.8">classify</text>
+<rect x="168" y="134.5" width="58" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="197.0" y="142.1" text-anchor="middle" font-size="5.8">sre | database</text>
+<rect x="234" y="134.5" width="40" height="11" rx="3" stroke="#d97706" fill="#d97706" fill-opacity=".15"/>
+<text x="254.0" y="142.1" text-anchor="middle" font-size="5.8">approve</text>
+<rect x="282" y="134.5" width="44" height="11" rx="3" stroke="#8b5cf6" fill="#8b5cf6" fill-opacity=".15"/>
+<text x="304.0" y="142.1" text-anchor="middle" font-size="5.8">pull request</text>
+<text x="139" y="154" text-anchor="middle" font-size="5.5" fill-opacity=".75">unsure: operator</text>
+<text x="170" y="170" text-anchor="middle" font-size="5.8" fill-opacity=".75">Service steps post the findings and the proposal to the Incident API</text>
+<rect x="8" y="198" width="84" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="50.0" y="211.0" text-anchor="middle" font-size="7.5" font-weight="bold">Cluster</text>
+<text x="50.0" y="220.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">workloads</text>
+<rect x="124" y="198" width="92" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="170.0" y="211.0" text-anchor="middle" font-size="7.5" font-weight="bold">Argo CD</text>
+<text x="170.0" y="220.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">syncs the change</text>
+<rect x="240" y="198" width="92" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="286.0" y="211.0" text-anchor="middle" font-size="7.5" font-weight="bold">GitOps repository</text>
+<text x="286.0" y="220.0" text-anchor="middle" font-size="5.8" fill-opacity=".75">pull request, review</text>
+<text x="55" y="191" text-anchor="start" font-size="6" fill-opacity=".75">read only</text>
+<text x="170" y="244" text-anchor="middle" font-size="7.5">Once synced and healthy, the Incident API starts verify-incident</text>
+<path d="M70 28 L95 28 M226 28 L203 28 M202 40 L214 40 L214 65 L225 65 M150 46 L150 87 M108 123 L113 123 L113 140 L117 140 M108 147 L113 147 L113 140 L117 140 M108 135 L113 135 M160 140 L167 140 M226 140 L233 140 M274 140 L281 140 M304 180 L304 197 M240 213 L217 213 M124 213 L93 213 M50 198 L50 161" stroke="#8993a3" stroke-width="1.2" fill="none"/><path d="M91.6 24.6 L95 28 L91.6 31.4 M206.4 24.6 L203 28 L206.4 31.4 M221.6 61.6 L225 65 L221.6 68.4 M146.6 83.6 L150 87 L153.4 83.6 M113.6 136.6 L117 140 L113.6 143.4 M113.6 136.6 L117 140 L113.6 143.4 M163.6 136.6 L167 140 L163.6 143.4 M229.6 136.6 L233 140 L229.6 143.4 M277.6 136.6 L281 140 L277.6 143.4 M300.6 193.6 L304 197 L307.4 193.6 M220.4 209.6 L217 213 L220.4 216.4 M96.4 209.6 L93 213 L96.4 216.4 M46.6 164.4 L50 161 L53.4 164.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+</svg>
