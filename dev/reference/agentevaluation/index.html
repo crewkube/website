@@ -4684,7 +4684,7 @@
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="nt">target</span><span class="p">:</span>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">triage</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">interface</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classify</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nt">tools</span><span class="p">:</span><span class="w">                       </span><span class="c1"># mocked answers; any other tool call fails the case</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="nt">tools</span><span class="p">:</span><span class="w">                       </span><span class="c1"># mocked answers; any other tool call fails the case (knowledge and memory answer empty)</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lookup_customer</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="s">"plan"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"enterprise"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"openTickets"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">}</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="nt">cases</span><span class="p">:</span>
@@ -4711,7 +4711,7 @@
 </span></code></pre></div>
 <h2 id="how-a-run-works">How a run works<a class="headerlink" href="#how-a-run-works" title="Permanent link">&para;</a></h2>
 <ol>
-<li>The operator renders the Agent's current revision a second time as a <strong>candidate</strong>: an Agent <code>&lt;name&gt;-candidate</code> with one replica, the same model, instructions, skills, guardrails, limits, and labels. Its only caller is the evaluation's ServiceAccount <code>&lt;name&gt;-eval</code>. Every tool, peer agents included, points at the run's Job, so a case never reaches a real system. Sessions are off; the candidate serves synchronous calls.</li>
+<li>The operator renders the Agent's current revision a second time as a <strong>candidate</strong>: an Agent <code>&lt;name&gt;-candidate</code> with one replica, the same model, instructions, skills, guardrails, limits, and labels. Its only caller is the evaluation's ServiceAccount <code>&lt;name&gt;-eval</code>. Every tool, peer agents included, points at the run's Job, so a case never reaches a real system. The candidate's knowledge and memory become mocked tools too, with the names and descriptions the model sees (<code>&lt;name&gt;_search</code>, and <code>_save</code> and <code>_forget</code> for a memory it may write): a tool without a mock answers as an empty store, where searches find nothing and saves and deletes are dropped. So a case never reads or writes live records. Sessions are off; the candidate serves synchronous calls.</li>
 <li>A Job runs the gate image in evaluate mode. It serves the mocked tools, waits for the candidate (at most 5 minutes), and calls it once per case and repetition, <code>parallelism</code> calls at a time.</li>
 <li>When the Job ends, the operator writes the counts and metrics into the status, checks the thresholds, and deletes the candidate. The Job's log keeps one JSON line per case with its input, output, and verdict; the status never holds payloads, because outputs may hold user data.</li>
 </ol>
@@ -4745,7 +4745,7 @@
 <tr>
 <td><code>spec.casesFrom.configMapRef.name</code></td>
 <td>string</td>
-<td>More cases from the key <code>cases.yaml</code> of a ConfigMap of the namespace, a YAML list of cases.</td>
+<td>More cases from the key <code>cases.yaml</code> of a ConfigMap of the namespace, a YAML list of cases. The operator reads it at each run; a change to it starts no run, so new cases count from the next one (the Agent's next revision, or <code>kubectl crewkube eval run</code>).</td>
 </tr>
 <tr>
 <td><code>spec.casesFrom.oci.reference</code></td>
