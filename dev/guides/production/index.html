@@ -4520,7 +4520,7 @@
 <li><strong>NetworkPolicy enforcement.</strong> Agent Pods reach only what their NetworkPolicies allow; without a network plugin that enforces them (Calico, Cilium, kindnet), that boundary does not exist.</li>
 <li><strong>High availability.</strong> Install the chart without <code>--set operator.replicas=1 --set flowEngine.replicas=1</code>.</li>
 </ul>
-<p>The operator and the flow engine run two replicas each, so one can stop, for example in a node drain, without a gap: one replica leads (leader election) and takes over at once, and both serve the admission webhook and the Flow endpoint. A PodDisruptionBudget lets a drain take one at a time.</p>
+<p>The operator and the flow engine run two replicas each, so one can stop, for example in a node drain, without a gap: one replica leads (leader election) and takes over at once, and both serve the admission webhook and the Flow endpoint. A PodDisruptionBudget lets a drain take one at a time. Their replicas, and those of every agent and generated gateway, are spread over the nodes (a soft <code>topologySpreadConstraints</code> on <code>kubernetes.io/hostname</code>), so one node going away leaves the others serving; on a single node they still all run.</p>
 <h2 id="sizing">Sizing<a class="headerlink" href="#sizing" title="Permanent link">&para;</a></h2>
 <p>Measured with the benchmark in <code>test/bench/</code> (<code>make bench</code>) on one kind node, with a fake model so only CrewKube's own cost shows; the <a href="../../reference/benchmarks/">Benchmarks</a> page has the method, the machine, and all results:</p>
 <table>
