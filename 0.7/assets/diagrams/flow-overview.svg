@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 340 128" width="476" height="179" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Flow: the run input feeds two agent steps, logs and metrics, in parallel; a classify step depends on both; an approval step runs only if the classification is critical and waits for a person; a publish step calls a service</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="10" y="36" width="50" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="35" y="48" text-anchor="middle" font-size="8.5" font-weight="bold">Input</text>
+<text x="35" y="57.5" text-anchor="middle" font-size="6.5">FlowRun</text>
+<rect x="78" y="12" width="60" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="108" y="24" text-anchor="middle" font-size="8.5" font-weight="bold">logs</text>
+<text x="108" y="33.5" text-anchor="middle" font-size="6.5">agent</text>
+<rect x="78" y="60" width="60" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="108" y="72" text-anchor="middle" font-size="8.5" font-weight="bold">metrics</text>
+<text x="108" y="81.5" text-anchor="middle" font-size="6.5">agent</text>
+<rect x="156" y="36" width="56" height="30" rx="5" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="184" y="48" text-anchor="middle" font-size="8.5" font-weight="bold">classify</text>
+<text x="184" y="57.5" text-anchor="middle" font-size="6.5">agent</text>
+<rect x="230" y="36" width="46" height="30" rx="5" stroke="#d97706" fill="#d97706" fill-opacity=".1"/>
+<text x="253" y="48" text-anchor="middle" font-size="8.5" font-weight="bold">approve</text>
+<text x="253" y="57.5" text-anchor="middle" font-size="6.5">if critical</text>
+<rect x="292" y="36" width="38" height="30" rx="5" stroke="#64748b" fill="#64748b" fill-opacity=".1"/>
+<text x="311" y="47.75" text-anchor="middle" font-size="8" font-weight="bold">publish</text>
+<text x="311" y="57.25" text-anchor="middle" font-size="6.5">service</text>
+<path d="M60 46 L76 30 M74.6 34.8 L76 30 L71.2 31.4" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M60 56 L76 72 M71.2 70.6 L76 72 L74.6 67.2" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M138 27 L154 46 M149.3 44.2 L154 46 L153.0 41.1" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M138 75 L154 56 M153.0 60.9 L154 56 L149.3 57.8" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M212 51 L228 51 M223.6 53.4 L228 51 L223.6 48.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="M276 51 L290 51 M285.6 53.4 L290 51 L285.6 48.6" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<text x="108" y="104" text-anchor="middle" font-size="7.5">parallel</text>
+<text x="253" y="80" text-anchor="middle" font-size="7">waits for a person</text>
+<text x="170" y="122" text-anchor="middle" font-size="8">Steps run when their dependencies are done; the flow, not the agent, sets the order</text>
+</svg>

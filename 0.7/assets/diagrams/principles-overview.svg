@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 158" width="476" height="221" role="img" aria-labelledby="t" font-family="ui-sans-serif, -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" fill="currentColor"><title id="t">Design principles in four groups: an agent is a service (one agent, one service; contract first; deterministic where you can), trust and safety (nothing open by default; enforced outside the agent; people decide what matters), bounded and reliable (everything has a limit; safe to repeat; fail predictably), and operations (every call is a run; declarative; tested, not assumed)</title><style>svg{color:#0d0d0d}@media (prefers-color-scheme:dark){svg{color:#e6e9f0}}</style>
+<rect x="8" y="10" width="158" height="66" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="87.0" y="23.0" text-anchor="middle" font-size="7.5" font-weight="bold">An agent is a service</text>
+<rect x="16" y="30" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="37.8" text-anchor="middle" font-size="5.8">one agent, one service</text>
+<rect x="16" y="44" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="51.8" text-anchor="middle" font-size="5.8">contract first</text>
+<rect x="16" y="58" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="65.8" text-anchor="middle" font-size="5.8">deterministic where you can</text>
+<rect x="174" y="10" width="158" height="66" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="253.0" y="23.0" text-anchor="middle" font-size="7.5" font-weight="bold">Trust and safety</text>
+<rect x="182" y="30" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="37.8" text-anchor="middle" font-size="5.8">nothing open by default</text>
+<rect x="182" y="44" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="51.8" text-anchor="middle" font-size="5.8">enforced outside the agent</text>
+<rect x="182" y="58" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="65.8" text-anchor="middle" font-size="5.8">people decide what matters</text>
+<rect x="8" y="84" width="158" height="66" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="87.0" y="97.0" text-anchor="middle" font-size="7.5" font-weight="bold">Bounded and reliable</text>
+<rect x="16" y="104" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="111.8" text-anchor="middle" font-size="5.8">everything has a limit</text>
+<rect x="16" y="118" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="125.8" text-anchor="middle" font-size="5.8">safe to repeat</text>
+<rect x="16" y="132" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="87.0" y="139.8" text-anchor="middle" font-size="5.8">fail predictably</text>
+<rect x="174" y="84" width="158" height="66" rx="6" stroke="#397ac6" fill="#397ac6" fill-opacity=".1"/>
+<text x="253.0" y="97.0" text-anchor="middle" font-size="7.5" font-weight="bold">Operations</text>
+<rect x="182" y="104" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="111.8" text-anchor="middle" font-size="5.8">every call is a run</text>
+<rect x="182" y="118" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="125.8" text-anchor="middle" font-size="5.8">declarative</text>
+<rect x="182" y="132" width="142" height="11" rx="3" stroke="#0d9488" fill="#0d9488" fill-opacity=".15"/>
+<text x="253.0" y="139.8" text-anchor="middle" font-size="5.8">tested, not assumed</text>
+<path d="" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+<path d="" stroke="#8993a3" stroke-width="1.2" fill="none"/>
+</svg>
