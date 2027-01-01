@@ -4654,7 +4654,7 @@
 <p>Every commit carries a <code>Signed-off-by</code> line, which certifies the <a href="https://developercertificate.org/">Developer Certificate of Origin</a>: you wrote the change, or have the right to submit it under the project's license. Git adds the line for you:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-s<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Gate: refuse trailing JSON"</span>
 </span></code></pre></div>
-<p>No separate contributor license agreement is needed.</p>
+<p>A check on every pull request lists the commits without their author's sign-off; <code>git rebase --signoff main</code> adds it to all of them. No separate contributor license agreement is needed.</p>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
 <p>By contributing, you agree that your contributions are licensed under the <a href="https://github.com/crewkube/crewkube/blob/main/LICENSE">Apache License 2.0</a>. The <a href="https://github.com/crewkube/crewkube/blob/main/NOTICE">NOTICE</a> file names the copyright holder; keep it with every copy you distribute. CrewKube and the CrewKube logo are trademarks of Expava GmbH: you may name the project to describe your use of it, but not use the name or logo for your own product.</p>
 
