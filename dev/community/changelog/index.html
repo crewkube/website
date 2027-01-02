@@ -4221,6 +4221,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#071" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#070" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4333,6 +4372,45 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#071" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.7.1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.7.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fixed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changed
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#070" class="md-nav__link">
@@ -4459,6 +4537,20 @@
 
 <h1 id="release-notes">Release notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>All notable changes to CrewKube, starting with its first public release. Each release lists what was added, changed, fixed, and removed; see <a href="https://crewkube.com/reference/versioning/">API versioning</a> for what each version number promises. The release workflow takes a release's notes from its section here.</p>
+<h2 id="071">0.7.1<a class="headerlink" href="#071" title="Permanent link">&para;</a></h2>
+<p>Fixes from the first weeks on 0.7.0. Nothing to change before upgrading; if a script waits for an Agent's <code>Ready</code> after changing it, wait for <code>WorkloadReady</code> instead (see below).</p>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An AgentEvaluation's candidate never reads or writes live knowledge or memory: its knowledge and memory tools take mocks like any other tool, answer as an empty store without one, and appear in <code>run.toolCalls</code>. Before, a mock for such a tool ended the run in <code>Error</code>, and the candidate searched the live records.</li>
+<li>A Flow's <code>route</code> step needs no case for an option its <code>when</code> skips, in the forms <code>steps.&lt;step&gt;.output.decision != '&lt;option&gt;'</code> and <code>!(steps.&lt;step&gt;.output.decision in [...])</code>. Before, the Flow was not Ready without a <code>default</code> that was never called.</li>
+<li>An Agent stays <code>Ready</code> during a rollout while a replica serves calls. Before, every change and every upgrade turned <code>Ready</code> False with <code>RollingOut</code> for a few seconds, while calls kept succeeding. <code>WorkloadReady</code> still reports <code>RollingOut</code> until the new revision has rolled out: wait for it after a change.</li>
+<li>A call that reached an agent Pod while it stopped, in a rollout, an upgrade, or a node drain, could fail with <code>500</code> "the runner did not answer": the runner stopped at once while the gate still took calls for its 5 s drain delay. The runner now gets <code>SIGTERM</code> 6 seconds later (a <code>preStop</code> sleep); every agent Pod rolls once.</li>
+<li>The Temporal blueprint updates grpc-gateway (HTTP method override, critical) and x/net; <code>make vulncheck</code> now scans its module.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Docs: an evaluation's candidate and what it keeps, when a changed <code>casesFrom</code> ConfigMap counts, and Flow <code>retries</code> (each retry has its own idempotency key).</li>
+</ul>
 <h2 id="070">0.7.0<a class="headerlink" href="#070" title="Permanent link">&para;</a></h2>
 <p>The first public release: the <code>crewkube.com/v1beta1</code> API, runtime contract 1.0.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>

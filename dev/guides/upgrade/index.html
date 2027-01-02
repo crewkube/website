@@ -4548,7 +4548,7 @@
 <p>Enter the version to upgrade to; every command on this page follows it, so you can copy them as they are.</p>
 <div class="ck-version">
 <label for="ck-version">Upgrade to version</label>
-<input id="ck-version" type="text" value="0.7.0" data-default="0.7.0" spellcheck="false" autocomplete="off">
+<input id="ck-version" type="text" value="0.7.1" data-default="0.7.1" spellcheck="false" autocomplete="off">
 </div>
 
 <h2 id="1-check-where-you-are">1. Check where you are<a class="headerlink" href="#1-check-where-you-are" title="Permanent link">&para;</a></h2>
@@ -4560,13 +4560,13 @@
 <p>Every Agent should be <code>Ready</code> before you start, so that a problem after the upgrade is clearly the upgrade's.</p>
 <h2 id="2-apply-the-new-crds">2. Apply the new CRDs<a class="headerlink" href="#2-apply-the-new-crds" title="Permanent link">&para;</a></h2>
 <p>Helm installs a chart's CRDs only on the first install and never updates them on <code>helm upgrade</code>. Apply them yourself, before the operator that needs them:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.7.0<span class="w"> </span>--untar<span class="w"> </span>--untardir<span class="w"> </span>/tmp/crewkube-0.7.0
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>--force-conflicts<span class="w"> </span>-f<span class="w"> </span>/tmp/crewkube-0.7.0/crewkube/crds/
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.7.1<span class="w"> </span>--untar<span class="w"> </span>--untardir<span class="w"> </span>/tmp/crewkube-0.7.1
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>--force-conflicts<span class="w"> </span>-f<span class="w"> </span>/tmp/crewkube-0.7.1/crewkube/crds/
 </span></code></pre></div>
 <p>Within the API version <code>crewkube.com/v1beta1</code>, new releases only add fields and kinds, so your existing resources stay valid.</p>
 <h2 id="3-upgrade-the-operator">3. Upgrade the operator<a class="headerlink" href="#3-upgrade-the-operator" title="Permanent link">&para;</a></h2>
 <p><code>--reset-then-reuse-values</code> keeps the values you set at install and takes the defaults of the new chart for everything else. Plain <code>--reuse-values</code> fails, because it leaves out the new chart's defaults.</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.7.0<span class="w"> </span><span class="se">\</span>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>helm<span class="w"> </span>upgrade<span class="w"> </span>crewkube<span class="w"> </span>oci://ghcr.io/crewkube/charts/crewkube<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.7.1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--namespace<span class="w"> </span>crewkube-system<span class="w"> </span>--reset-then-reuse-values<span class="w"> </span>--wait
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>crewkube-system<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/crewkube-controller-manager
 </span></code></pre></div>
@@ -4576,8 +4576,8 @@
 <p>A gate also runs runners of the previous minor contract version, so an agent with a custom <code>spec.runner.image</code> keeps working across one upgrade; move it to the new contract version before the next one. A runner older than that does not become ready on the new Pods, and the old ones keep serving.</p>
 <h2 id="4-upgrade-the-plugin">4. Upgrade the plugin<a class="headerlink" href="#4-upgrade-the-plugin" title="Permanent link">&para;</a></h2>
 <p>Download the new archive, as in <a href="../../getting-started/install/#install-the-kubectl-plugin">Install</a>:</p>
-<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.7.0/kubectl-crewkube_0.7.0_linux_amd64.tar.gz
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.7.0_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-sSfLO<span class="w"> </span>https://github.com/crewkube/crewkube/releases/download/v0.7.1/kubectl-crewkube_0.7.1_linux_amd64.tar.gz
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>kubectl-crewkube_0.7.1_linux_amd64.tar.gz<span class="w"> </span>kubectl-crewkube
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>kubectl-crewkube<span class="w"> </span>/usr/local/bin/
 </span></code></pre></div>
 <p>If you installed the <a href="../../reference/assistants/">coding assistant files</a>, download them again too.</p>

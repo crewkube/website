@@ -4673,7 +4673,7 @@
 <tr>
 <td><code>Ready</code></td>
 <td><code>Ready</code></td>
-<td>The agent accepts calls.</td>
+<td>The agent accepts calls. During a rollout it stays True while a replica serves; <code>WorkloadReady</code> turns True when the new revision has rolled out.</td>
 </tr>
 <tr>
 <td><code>LastConfiguration</code></td>
@@ -4698,7 +4698,7 @@
 <tr>
 <td><code>RollingOut</code>, <code>Available</code></td>
 <td><code>WorkloadReady</code></td>
-<td>The Deployment is rolling out, or all replicas are available.</td>
+<td>The Deployment is rolling out, or all replicas are available. After a change, wait for <code>WorkloadReady</code> before calling what the change added. On <code>Ready</code>, <code>RollingOut</code> means no replica is available yet.</td>
 </tr>
 <tr>
 <td><code>ScaledToZero</code></td>
